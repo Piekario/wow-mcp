@@ -27,3 +27,9 @@ func (s *Store) RecordSample(ctx context.Context, sample app.SharedSample) error
 func (s *Store) SampleIdentities(ctx context.Context) ([]sharedump.Identity, error) {
 	return s.identities(ctx, `SELECT identity FROM samples ORDER BY recorded_at, key`)
 }
+
+func (s *Store) HasSample(ctx context.Context, key string) (bool, error) {
+	var found int
+	err := s.db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM samples WHERE key = ?)`, key).Scan(&found)
+	return found == 1, err
+}

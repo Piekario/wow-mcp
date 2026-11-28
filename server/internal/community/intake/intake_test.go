@@ -184,3 +184,24 @@ func TestUnsafe(t *testing.T) {
 		}
 	}
 }
+
+// A dump the addon built inside the game (/mcp share) has its own envelope: "source" instead of "about".
+func TestDumpsMadeInTheGameAreAccepted(t *testing.T) {
+	for _, name := range []string{"WowMcp.json", "WowMcp_legacy.json", "WowMcp_forever.json", "WowMcp_dede.json"} {
+		file := readTestdata(t, filepath.Join("ingame", name))
+		if a := Assess(file); a.Verdict != Accepted {
+			t.Errorf("%s: verdict %v (%s)", name, a.Verdict, a.Reason)
+		}
+		for what, change := range map[string]func(map[string]any){
+			"another source":   func(e map[string]any) { e["source"] = "call me at home" },
+			"source and about": func(e map[string]any) { e["about"] = encodedAbout() },
+			"a name put back": func(e map[string]any) {
+				e["snapshot"].(map[string]any)["character"].(map[string]any)["name"] = "Realname"
+			},
+		} {
+			if a := Assess(edit(t, file, change)); a.Verdict != Tampered {
+				t.Errorf("%s with %s: verdict %v, want Tampered", name, what, a.Verdict)
+			}
+		}
+	}
+}

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Piekasz (GitHub: Piekario). Author attribution must be kept: see NOTICE.
 
-// Package github reads the project's releases from the GitHub REST API.
+// Package github reads the project's releases, shared-dump issues and their gists from the GitHub REST API.
 package github
 
 import (
@@ -31,6 +31,8 @@ type Client struct {
 	BaseURL string
 	Repo    string
 	Token   string
+	// rawHost replaces GitHub's raw-file host in tests.
+	rawHost string
 
 	mu   sync.Mutex
 	etag string
@@ -92,16 +94,20 @@ func (c *Client) newRequest(ctx context.Context) (*http.Request, error) {
 	if err != nil {
 		return nil, fmt.Errorf("github releases: %w", err)
 	}
+	c.setHeaders(req)
+	if c.etag != "" && c.last != nil {
+		req.Header.Set("If-None-Match", c.etag)
+	}
+	return req, nil
+}
+
+func (c *Client) setHeaders(req *http.Request) {
 	req.Header.Set("Accept", "application/vnd.github+json")
 	req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
 	req.Header.Set("User-Agent", userAgent)
 	if c.Token != "" {
 		req.Header.Set("Authorization", "Bearer "+c.Token)
 	}
-	if c.etag != "" && c.last != nil {
-		req.Header.Set("If-None-Match", c.etag)
-	}
-	return req, nil
 }
 
 func decode(body io.Reader) ([]releases.Release, error) {
