@@ -62,7 +62,7 @@ and compare them with the code. The project is intended for personal use on your
 - Reads `WowMcp.lua` from SavedVariables (it checks its modification time every 5 seconds to record every save, and
   reads it again only when it changed). It does not touch the game process, its memory, network traffic or the screen.
 - Reads, when a tool asks for it, the SavedVariables file another addon of the player wrote in the same account folder
-  (owner's decision, 2026-11-28): today `Questie.lua` for `wow_quest_story`, and `TomTom.lua` and `OpenMap.lua` for `wow_map_pins`. These are the same kind of file as the
+  (owner's decision, 2026-11-28): today `Questie.lua` for `wow_quest_story`, `TomTom.lua` and `OpenMap.lua` for `wow_map_pins`, and `Profiteer.lua` for `wow_economy`, `wow_price` and `wow_export_csv`. These are the same kind of file as the
   dump: plain text the game writes on `/reload` and logout. The reader takes a bare `.lua` file name only, never a
   path and never the `.lua.bak` copies, opens nothing for writing, and treats a missing file as "addon not installed".
   Every answer built from such a file names the file and its age.

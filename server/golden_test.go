@@ -470,6 +470,23 @@ func goldenCases() []goldenCase {
 	add(characterVariants("wow_guide")...)
 	add(characterVariants("wow_quest_story")...)
 	add(characterVariants("wow_map_pins")...)
+	add(characterVariants("wow_economy")...)
+	add(
+		tc("wow_economy", "curve", args{"view": "curve", "days": 7}),
+		tc("wow_economy", "auctions", args{"view": "auctions"}),
+		tc("wow_economy", "inventory", args{"view": "inventory"}),
+		tc("wow_economy", "recipes", args{"view": "recipes"}),
+		tc("wow_economy", "bad_view", args{"view": "zzz"}),
+		tc("wow_economy", "all_args", args{"character": charKnown, "view": "ledger", "days": 3, "limit": 2}),
+		tc("wow_price", "by_id", args{"item": "2589"}),
+		tc("wow_price", "unknown_item", args{"item": "Zzzz"}),
+		tc("wow_price", "no_args", args{}),
+		tc("wow_price", "unknown_character", args{"character": charUnknown, "item": "2589"}),
+		tc("wow_price", "all_args", args{"character": charKnown, "item": "2589", "days": 3}),
+		tc("wow_export_csv", "default", args{}),
+		tc("wow_export_csv", "unknown_character", args{"character": charUnknown}),
+		tc("wow_export_csv", "all_args", args{"character": charKnown, "view": "curve", "days": 7, "limit": 5}),
+	)
 	add(
 		tc("wow_quest_story", "limit", args{"limit": 2}),
 		tc("wow_quest_story", "level", args{"level": 3}),
@@ -814,7 +831,7 @@ func newGoldenEnv(t *testing.T, sc goldenScenario) *goldenEnv {
 		}
 	}
 	shareDir := filepath.Join(tmp, "shared")
-	options := []func(*mcpserver.Config){withShares(shareDir)}
+	options := []func(*mcpserver.Config){withShares(shareDir), withExports(filepath.Join(tmp, "exports"))}
 	if sc.ledger {
 		long := seedLedger(t, file)
 		options = append(options, func(c *mcpserver.Config) { c.Ledger = long })
