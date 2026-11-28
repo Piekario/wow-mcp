@@ -1264,6 +1264,38 @@
   },
   {
     "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false,
+      "title": "Send a shared dump to the project"
+    },
+    "description": "Sends an anonymized dump written by wow_share_dump to the wow-mcp project's upload endpoint, which checks the anonymization again and publishes it in a PUBLIC GitHub issue (the file as a linked gist), so nobody needs a GitHub account. This is the server's only network connection. Call it ONLY after the player read the file and said they want it published, and pass confirmed=true; never on your own initiative. The file is sent exactly as it is on disk. The answer gives the issue address; when the endpoint refuses or cannot be reached, it gives the issue form to attach the file by hand instead.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmed": {
+          "description": "true only when the player said in this conversation that they read the file and want it published",
+          "type": "boolean"
+        },
+        "file": {
+          "description": "the file name wow_share_dump wrote (only the name, from its answer), e.g. wow-mcp-dump-warlock-31-enUS-20261124-161500.json",
+          "type": "string"
+        },
+        "note": {
+          "description": "optional words from the player for the issue (what was wrong for their class), published as written; at most 1000 characters",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "type": "object"
+    },
+    "name": "wow_send_shared_dump"
+  },
+  {
+    "annotations": {
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true,
@@ -1290,7 +1322,7 @@
       "readOnlyHint": false,
       "title": "Share an anonymized dump"
     },
-    "description": "Writes an anonymized copy of the character's latest dump to a file in the server's own directory, so the player can share it with the wow-mcp project and help it support their class, client version and language. Names of the character, realm, guild, guild members, friends, group members and mail senders are replaced or removed, together with the note, macro bodies and mail subjects; class, race, level, client version, language, all game data and the /mcp probe result stay. NOTHING is sent anywhere: the server makes no network connection. The answer gives the file path, what was removed and kept, and the address of the issue form the player can attach the file to after reading it. Call it only when the player asks to share or export a dump; it changes nothing in the game or in the game directory.",
+    "description": "Writes an anonymized copy of the character's latest dump to a file in the server's own directory, so the player can share it with the wow-mcp project and help it support their class, client version and language. Names of the character, realm, guild, guild members, friends, group members and mail senders are replaced or removed, together with the note, macro bodies and mail subjects; class, race, level, client version, language, all game data and the /mcp probe result stay. This tool sends NOTHING anywhere. The answer gives the file path, what was removed and kept, and the address of the issue form the player can attach the file to after reading it; after reading it the player may also ask to send it with wow_send_shared_dump. Call it only when the player asks to share or export a dump; it changes nothing in the game or in the game directory.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {

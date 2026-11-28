@@ -8,7 +8,8 @@
 // the WTF directory of the game. The only thing it writes is the snapshot history
 // in its own directory (by default "history" next to wow-mcp.exe, or in <user config>/wow-mcp
 // when the exe directory is not writable), from which it computes changes between snapshots, the goals file and,
-// when the player asks for one, an anonymized copy of a dump to share. It makes no network connections.
+// when the player asks for one, an anonymized copy of a dump to share. Its only network connection sends such a copy
+// to the project's upload endpoint, and only after the player agreed (wow_send_shared_dump, --share-dump --send).
 //
 // Launch (done by the MCP client, e.g. your MCP client):
 //
@@ -18,6 +19,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"flag"
 	"fmt"
@@ -33,6 +35,7 @@ import (
 	"wowmcp/internal/ledger"
 	"wowmcp/internal/mcpserver"
 	"wowmcp/internal/sharedump"
+	"wowmcp/internal/shareupload"
 	"wowmcp/internal/snapshot"
 	"wowmcp/internal/storage"
 )
@@ -65,12 +68,7 @@ func main() {
 		"file the server appends errors and startup information to (a relative path is resolved from the server directory: the exe directory, or <user config>/wow-mcp when it is not writable; never inside the game directory)")
 	goalsFile := flag.String("goals-file", "",
 		"goals file (wow_goal_set); defaults to goals.json next to the history directory (a relative path is resolved from the server directory; never inside the game directory). The server also reads an optional weights.json next to it")
-	shareDir := flag.String("share-dir", "",
-		"directory for anonymized dumps (wow_share_dump, --share-dump); defaults to shared next to the history directory (a relative path is resolved from the server directory; never inside the game directory)")
-	shareDump := flag.Bool("share-dump", false,
-		"write an anonymized copy of the latest dump into --share-dir, print what was removed and exit; nothing is uploaded")
-	shareCharacter := flag.String("share-character", "",
-		"character for --share-dump; empty = the most recently dumped character")
+	share := defineShareFlags()
 	maxResponseKB := flag.Int("max-response-kb", mcpserver.DefaultMaxResponseKB,
 		"limit of one tool answer in KB: a bigger answer is replaced by a compact envelope with a hint on how to ask for less; 0 = no limit")
 	staleMinutes := flag.Int("stale-minutes", 120, "after how many minutes tools warn that the snapshot is stale; 0 disables")
@@ -97,7 +95,7 @@ func main() {
 	store := &storage.Store{WowDir: *wowDir, Client: *client, File: *file, Account: *account}
 	history := newHistory(*historyDir, *historyKeep, *historyMaxMB, *historyCompressDays)
 
-	sharePath := resolveShareDir(*shareDir, *historyDir)
+	sharePath := resolveShareDir(*share.dir, *historyDir)
 	err = requireOutsideGame(gameDirs, map[string]string{
 		"goals file (--goals-file)": goalsPath, "directory for shared dumps (--share-dir)": sharePath,
 	})
@@ -105,13 +103,18 @@ func main() {
 	case err != nil:
 	case *check:
 		err = runCheck(store, history, fresh)
-	case *shareDump:
-		err = runShareDump(os.Stdout, store, *shareCharacter, sharePath)
+	case *share.dump:
+		err = share.run(store, sharePath)
 	default:
 		log.Printf("start: version %s, game directory %q, client %q, history %q", serverVersion, *wowDir, *client, *historyDir)
+		if *share.auto {
+			log.Printf("auto-share is on: new anonymized dumps go to %s and are published without being read first", *share.endpoint)
+		}
 		err = serve(store, history, fresh, goalsPath, func(c *mcpserver.Config) {
 			c.MaxResponseKB = *maxResponseKB
 			withShares(sharePath)(c)
+			c.Sender = newSender(*share.endpoint)
+			c.AutoShare = *share.auto
 		})
 	}
 	if err != nil {
@@ -224,23 +227,83 @@ func withShares(dir string) func(*mcpserver.Config) {
 }
 
 // runShareDump writes the anonymized dump and prints where it is, what was removed and how to share it (--share-dump).
-func runShareDump(w io.Writer, store *storage.Store, character, dir string) error {
+// It returns the file name.
+func runShareDump(w io.Writer, store *storage.Store, character, dir string) (string, error) {
 	if dir == "" {
-		return fmt.Errorf("no directory for shared dumps: give one with --share-dir")
+		return "", fmt.Errorf("no directory for shared dumps: give one with --share-dir")
 	}
 	db, err := store.Load()
 	if err != nil {
-		return err
+		return "", err
 	}
 	answer, err := mcpserver.ShareDump(db, character, serverVersion, storage.ShareDir{Dir: dir})
 	if err != nil {
-		return err
+		return "", err
 	}
-	fmt.Fprintln(w, "Anonymized dump written to:", answer["file"])
+	path, _ := answer["file"].(string)
+	fmt.Fprintln(w, "Anonymized dump written to:", path)
 	printList(w, "Removed or replaced:", sharedump.Removed)
 	printList(w, "Kept:", sharedump.Kept)
 	fmt.Fprintln(w, "Nothing was sent anywhere. Read the file, and if you want to share it, attach it to a new issue:")
 	fmt.Fprintln(w, " ", sharedump.IssueURL)
+	return filepath.Base(path), nil
+}
+
+// shareFlags are the flags of --share-dump and of sending a shared dump.
+type shareFlags struct {
+	dir, character, endpoint *string
+	dump, send, auto         *bool
+}
+
+func defineShareFlags() shareFlags {
+	return shareFlags{
+		dir: flag.String("share-dir", "",
+			"directory for anonymized dumps (wow_share_dump, --share-dump); defaults to shared next to the history directory (a relative path is resolved from the server directory; never inside the game directory)"),
+		dump: flag.Bool("share-dump", false,
+			"write an anonymized copy of the latest dump into --share-dir, print what was removed and exit; nothing is uploaded unless --send is given and you type yes"),
+		character: flag.String("share-character", "",
+			"character for --share-dump; empty = the most recently dumped character"),
+		send: flag.Bool("send", false,
+			"with --share-dump: after writing the file, ask whether to send it to the project's upload endpoint, which publishes it in a public GitHub issue; nothing is sent without typing yes"),
+		auto: flag.Bool("auto-share", false,
+			"send a new anonymized dump to the project by itself (from the save watcher) when it adds something new or once a week per character; off by default, nothing is read by a person before it is published"),
+		endpoint: flag.String("share-endpoint", shareupload.DefaultEndpoint,
+			"upload endpoint for --send and wow_send_shared_dump; empty turns sending off"),
+	}
+}
+
+// run writes the anonymized dump and, with --send, offers to send it (--share-dump).
+func (f shareFlags) run(store *storage.Store, dir string) error {
+	name, err := runShareDump(os.Stdout, store, *f.character, dir)
+	if err != nil || !*f.send {
+		return err
+	}
+	return offerToSend(os.Stdin, os.Stdout, storage.ShareDir{Dir: dir}, newSender(*f.endpoint), name)
+}
+
+// newSender is the upload client for the endpoint; nil when sending is off.
+func newSender(endpoint string) mcpserver.Sender {
+	if endpoint == "" {
+		return nil
+	}
+	return shareupload.New(endpoint, serverName+"/"+serverVersion)
+}
+
+// offerToSend asks on the terminal before sending the file just written (--share-dump --send).
+func offerToSend(in io.Reader, w io.Writer, shares storage.ShareDir, sender mcpserver.Sender, name string) error {
+	fmt.Fprintln(w)
+	fmt.Fprintln(w, "Read the file first. Sending publishes it in a PUBLIC GitHub issue of the wow-mcp project.")
+	fmt.Fprint(w, "Type yes to send it now, anything else to keep it only on your disk: ")
+	line, _ := bufio.NewReader(in).ReadString('\n')
+	if !strings.EqualFold(strings.TrimSpace(line), "yes") {
+		fmt.Fprintln(w, "Not sent.")
+		return nil
+	}
+	answer, err := mcpserver.SendSharedDump(context.Background(), shares, sender, name, "", true)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintln(w, "Sent. Thank you! The issue:", answer["issue"])
 	return nil
 }
 

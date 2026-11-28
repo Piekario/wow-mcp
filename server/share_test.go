@@ -16,6 +16,7 @@ import (
 	"wowmcp/internal/fixtures"
 	"wowmcp/internal/mcpserver"
 	"wowmcp/internal/sharedump"
+	"wowmcp/internal/shareupload"
 	"wowmcp/internal/storage"
 )
 
@@ -104,12 +105,13 @@ func needsArguments(tool *mcp.Tool) bool {
 func TestRunShareDump(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "shared")
 	var out bytes.Buffer
-	if err := runShareDump(&out, &storage.Store{File: fixtures.Testdata("WowMcp_forever.lua")}, "", dir); err != nil {
+	name, err := runShareDump(&out, &storage.Store{File: fixtures.Testdata("WowMcp_forever.lua")}, "", dir)
+	if err != nil {
 		t.Fatal(err)
 	}
 	written, _ := filepath.Glob(filepath.Join(dir, "wow-mcp-dump-hunter-*.json"))
-	if len(written) != 1 {
-		t.Fatalf("files in the share directory: %v", written)
+	if len(written) != 1 || filepath.Base(written[0]) != name {
+		t.Fatalf("files in the share directory: %v, returned %q", written, name)
 	}
 	data, _ := os.ReadFile(written[0])
 	if bytes.Contains(data, []byte("Piekasz")) {
@@ -117,11 +119,39 @@ func TestRunShareDump(t *testing.T) {
 	}
 	fixtures.WantAll(t, "--share-dump output", out.String(), written[0], "Removed or replaced:", "Kept:", "Nothing was sent anywhere", sharedump.IssueURL)
 
-	if err := runShareDump(&out, &storage.Store{File: fixtures.Testdata("WowMcp_forever.lua")}, "Nobody", dir); err == nil {
+	if _, err := runShareDump(&out, &storage.Store{File: fixtures.Testdata("WowMcp_forever.lua")}, "Nobody", dir); err == nil {
 		t.Error("an unknown character was accepted")
 	}
-	if err := runShareDump(&out, &storage.Store{File: fixtures.Testdata("WowMcp_forever.lua")}, "", ""); err == nil {
+	if _, err := runShareDump(&out, &storage.Store{File: fixtures.Testdata("WowMcp_forever.lua")}, "", ""); err == nil {
 		t.Error("no share directory was accepted")
+	}
+}
+
+type fakeSender struct{ sent []byte }
+
+func (f *fakeSender) Send(_ context.Context, dump []byte, _ string) (shareupload.Receipt, error) {
+	f.sent = dump
+	return shareupload.Receipt{Issue: "https://github.com/o/r/issues/1"}, nil
+}
+
+// Nothing leaves the computer unless the player types yes; then the file goes exactly as it is on disk.
+func TestOfferToSendNeedsYes(t *testing.T) {
+	shares := storage.ShareDir{Dir: t.TempDir()}
+	if _, err := shares.Save("dump.json", []byte(`{"a":1}`)); err != nil {
+		t.Fatal(err)
+	}
+	for answer, wantSent := range map[string]bool{"yes\n": true, "YES\r\n": true, "\n": false, "y\n": false, "": false} {
+		sender := &fakeSender{}
+		var out bytes.Buffer
+		if err := offerToSend(strings.NewReader(answer), &out, shares, sender, "dump.json"); err != nil {
+			t.Fatal(err)
+		}
+		if sent := sender.sent != nil; sent != wantSent || (sent && string(sender.sent) != `{"a":1}`) {
+			t.Errorf("answer %q: sent %q", answer, sender.sent)
+		}
+		if wantSent && !strings.Contains(out.String(), "issues/1") {
+			t.Errorf("answer %q: output %q", answer, out.String())
+		}
 	}
 }
 

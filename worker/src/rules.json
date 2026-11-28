@@ -1,0 +1,191 @@
+{
+  "format": "wow-mcp-shared-dump",
+  "formatVersion": 1,
+  "removedText": "[removed]",
+  "aliasPattern": "^(Player|Guild|Sender|Pet|Macro|Set)( \\d+)?$",
+  "knownSections": [
+    "achievements",
+    "actionBars",
+    "auctions",
+    "auras",
+    "bags",
+    "bank",
+    "beasts",
+    "buyback",
+    "character",
+    "classBuffGroups",
+    "collections",
+    "completedQuests",
+    "cooldowns",
+    "currencies",
+    "deaths",
+    "dungeonLoot",
+    "dungeons",
+    "equipment",
+    "equipmentSets",
+    "eventLog",
+    "flightPaths",
+    "friends",
+    "group",
+    "guide",
+    "guild",
+    "inspect",
+    "legacy",
+    "lookups",
+    "loot",
+    "macros",
+    "mail",
+    "note",
+    "pet",
+    "played",
+    "probe",
+    "professions",
+    "pvp",
+    "questDb",
+    "questLookups",
+    "questOffer",
+    "questTurnIn",
+    "quests",
+    "recipes",
+    "reputation",
+    "spells",
+    "stable",
+    "statistics",
+    "stats",
+    "talents",
+    "titles",
+    "trainer",
+    "trainers",
+    "vendor",
+    "vendors",
+    "xpGains",
+    "zoneQuests"
+  ],
+  "metaFields": [
+    "addonVersion",
+    "clientUnloaded",
+    "disabledSections",
+    "dumpedAt",
+    "dumpedAtText",
+    "errors",
+    "lastSkippedLogoutAt",
+    "reason",
+    "timings"
+  ],
+  "pathRules": [
+    {
+      "path": "character.name",
+      "treat": "playerName"
+    },
+    {
+      "path": "character.guild",
+      "treat": "guildName"
+    },
+    {
+      "path": "character.title",
+      "treat": "freeText"
+    },
+    {
+      "path": "friends.friends[].name",
+      "treat": "playerName"
+    },
+    {
+      "path": "friends.friends[].notes",
+      "treat": "freeText"
+    },
+    {
+      "path": "guild.name",
+      "treat": "guildName"
+    },
+    {
+      "path": "guild.motd",
+      "treat": "freeText"
+    },
+    {
+      "path": "guild.info",
+      "treat": "freeText"
+    },
+    {
+      "path": "guild.members[].name",
+      "treat": "playerName"
+    },
+    {
+      "path": "guild.members[].note",
+      "treat": "freeText"
+    },
+    {
+      "path": "group.leader",
+      "treat": "playerName"
+    },
+    {
+      "path": "group.members[].name",
+      "treat": "playerName"
+    },
+    {
+      "path": "inspect.*.name",
+      "treat": "playerName"
+    },
+    {
+      "path": "inspect.*.guild",
+      "treat": "guildName"
+    },
+    {
+      "path": "mail.messages[].sender",
+      "treat": "correspondent"
+    },
+    {
+      "path": "mail.messages[].subject",
+      "treat": "freeText"
+    },
+    {
+      "path": "note.text",
+      "treat": "freeText"
+    },
+    {
+      "path": "macros[].name",
+      "treat": "label"
+    },
+    {
+      "path": "macros[].body",
+      "treat": "freeText"
+    },
+    {
+      "path": "equipmentSets[].name",
+      "treat": "label"
+    },
+    {
+      "path": "pet.name",
+      "treat": "petName",
+      "unless": "family"
+    },
+    {
+      "path": "stable.pets[].name",
+      "treat": "petName",
+      "unless": "family"
+    },
+    {
+      "path": "collections.companions.list[].name",
+      "treat": "petName",
+      "unless": "species",
+      "needsSibling": true
+    }
+  ],
+  "keyRules": {
+    "bidder": "correspondent",
+    "guid": "drop",
+    "guildName": "guildName",
+    "motd": "freeText",
+    "officerNote": "freeText",
+    "owner": "correspondent",
+    "playerName": "playerName",
+    "publicNote": "freeText",
+    "realm": "drop",
+    "realmId": "drop",
+    "realmName": "drop",
+    "seller": "correspondent",
+    "sender": "correspondent"
+  },
+  "playerKeyed": [
+    "inspect"
+  ]
+}

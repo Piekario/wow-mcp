@@ -4,7 +4,7 @@ The community bot is a second program in the same Go module as the MCP server. I
 and does three things: it shows character cards built from shared dumps, announces project releases, and answers common
 questions from canned Markdown files.
 
-The MCP server is unchanged by it: `wow-mcp` still makes no network connection. The bot never touches the game. It reads
+The MCP server does not depend on it: `wow-mcp` connects only to the upload endpoint, to send a dump the player agreed to share. The bot never touches the game. It reads
 only what members post in the sharing channel, the commands they type, and the project's public GitHub releases.
 
 - Source: `server/cmd/community-bot` (entry point, settings, health endpoint) and `server/internal/community/` (rules,

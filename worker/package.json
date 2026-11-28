@@ -1,0 +1,10 @@
+{
+  "name": "wow-mcp-share",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}

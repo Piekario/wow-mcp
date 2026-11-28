@@ -147,7 +147,8 @@ func Answer(s Shared, path string) map[string]any {
 			"Open the file and read it: it is plain JSON on your own disk, and nothing has been sent anywhere.",
 			"If anything in it still looks personal, do not publish it; say what it was in the issue instead, so the rule can be fixed.",
 			"To share it, attach the file to a new issue: " + IssueURL,
+			"Or, after reading it, say you want it sent: the wow_send_shared_dump tool (or wow-mcp --share-dump --send) publishes it in a public issue for you, without a GitHub account.",
 		},
-		"note": "The server only wrote this file in its own directory. It made no network connection and never uploads anything; publishing the file is the player's own step.",
+		"note": "This only wrote the file in the server's own directory and made no network connection. Publishing it is the player's own step: attach it to the issue form, or say it should be sent.",
 	}
 }

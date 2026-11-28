@@ -114,3 +114,13 @@ func ReagentName(reagent map[string]any) string {
 	}
 	return ""
 }
+
+// MetaFieldNames lists the fields IsMetaField accepts, sorted.
+func MetaFieldNames() []string {
+	names := make([]string, 0, len(metaFields))
+	for name := range metaFields {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
+}
