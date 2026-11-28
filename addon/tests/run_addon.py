@@ -2769,6 +2769,17 @@ def check_passed_guide_steps() -> None:
     assert [values(s["quests"])[0]["id"] for s in steps[5:]] == [62000, 62001]
 
 
+def check_surname() -> None:
+    """Forever: UnitNameUnmodified gives the surname that tells same-named characters apart; other clients give none."""
+    runtime, g, _ = load_addon("forever")
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    g.SlashCmdList["WOWMCP"]("")
+    assert g.WowMcpDB["characters"][g.WowMcpDB["last"]]["character"]["surname"] is None
+    runtime.execute('function UnitNameUnmodified(unit) if unit == "player" then return "Piekasz", "Tv" end end')
+    g.SlashCmdList["WOWMCP"]("")
+    assert g.WowMcpDB["characters"][g.WowMcpDB["last"]]["character"]["surname"] == "Tv"
+
+
 def check_realmless_key() -> None:
     """Addon 0.14.1: a client build that gives no realm name keeps the character's saved "Name-Realm" key."""
     runtime, g, addon_ns = load_addon("forever")
@@ -3903,6 +3914,7 @@ def main() -> int:
         check_passed_guide_steps()
         check_legacy_scan_only_when_needed()
         check_realmless_key()
+        check_surname()
         check_dungeon_loot_targets()
         check_beast_store_edges()
         check_class_buff_group_edges()

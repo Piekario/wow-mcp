@@ -78,7 +78,7 @@ var playerKeyed = map[string]bool{"inspect": true}
 // keyRules apply to a field of that name anywhere in the dump: a second net for fields the path rules do not
 // list yet (a new addon version, a section that grew).
 var keyRules = map[string]treatment{
-	"guid": drop, "realm": drop, "realmId": drop, "realmName": drop,
+	"guid": drop, "surname": drop, "realm": drop, "realmId": drop, "realmName": drop,
 	"officerNote": freeText, "publicNote": freeText, "motd": freeText,
 	"sender": correspondent, "owner": correspondent, "seller": correspondent, "bidder": correspondent,
 	"guildName": guildName, "playerName": playerName,

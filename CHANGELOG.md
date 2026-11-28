@@ -9,6 +9,17 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- **The server can read other addons' SavedVariables files, read-only** (#34; owner's decision of 2026-11-28, which
+  changes the rule "the server reads only the WowMcp dump"). `storage.AddonFiles` reads a file of the account or of one
+  character by a bare `.lua` name, never a `.lua.bak` copy and never for writing; a missing file means "addon not
+  installed", and every answer names the file and its age. `game/charkey` finds a dump character in another addon's
+  data ("Name Surname" on Forever, AceDB's "Name - Realm" elsewhere) and never answers one namesake with another's data.
+  The dump now carries `character.surname` (Forever's second name part, from `UnitNameUnmodified`), a character can be
+  chosen by it (`tv`, `Piekasz Tv`), and shared dumps drop it. Idea and file formats from Alfredo Enrione's fork.
+- New tool `wow_quest_story` (#35): when the character accepted, finished and abandoned its quests and at which level,
+  and when it levelled up, from the journey Questie keeps in `Questie.lua`. Filters `limit`, `since`, `level`; quest
+  names come from the dump and an unknown quest is shown by its ID only. From Alfredo Enrione's fork, rewritten on the
+  typed read / render split.
 - Fixed: `wow_quest_rewards` ranks weapon rewards by what the character can wield today. Stat weights that name none
   of the stats a reward changes (a level 4 Rogue's rewards differ only in DPS, the weights only know agility) used to
   score every weapon 0, so the highest vendor value won; such a reward is now scored by item level and DPS against the

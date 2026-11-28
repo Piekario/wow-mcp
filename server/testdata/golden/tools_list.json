@@ -1081,6 +1081,38 @@
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true,
+      "title": "Quest history (Questie)"
+    },
+    "description": "When the character accepted, finished and abandoned its quests and at which level, and when it levelled up: the journey the Questie addon keeps in its own SavedVariables file. Newest entries (limit, default 100), optionally since a Unix time or at one level; completedQuests is how many quests Questie marks as done. USE THIS for \"when did I do that quest\" or \"what did I do at level 20\". The server only reads the file; source says which file and how old it is (the game writes it on /reload and logout). Needs the Questie addon. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character",
+          "type": "string"
+        },
+        "level": {
+          "description": "only entries recorded at this character level",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "journey entries to return, the newest ones (default 100)",
+          "type": "integer"
+        },
+        "since": {
+          "description": "only entries at or after this Unix time",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wow_quest_story"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
       "title": "Quest log"
     },
     "description": "Quest log: title, ID, level, zone, whether completed, and the progress of every objective. Use it for questions about quests, missing prerequisite quests, or what to turn in. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",

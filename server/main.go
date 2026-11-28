@@ -322,6 +322,7 @@ func newServer(store *storage.Store, history *storage.History, fresh snapshot.Fr
 
 func serverConfig(store *storage.Store, history *storage.History, fresh snapshot.Freshness, goalsPath string, options ...func(*mcpserver.Config)) mcpserver.Config {
 	cfg := mcpserver.Config{Name: serverName, Version: serverVersion, Snapshots: store, Freshness: fresh}
+	cfg.AddonFiles = storage.AddonFiles{Store: store}
 	if goalsPath != "" {
 		cfg.Goals = storage.OwnFile{Path: goalsPath}
 		cfg.GoalsFile = goalsPath

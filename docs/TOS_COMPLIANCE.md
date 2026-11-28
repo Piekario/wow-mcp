@@ -30,7 +30,7 @@ and compare them with the code. The project is intended for personal use on your
   text at the moment a guide addon registers it, observed with `hooksecurefunc`, and the per-character progress table). WowMcp only
   reads: it registers no corrections, changes no data of those addons and calls nothing that acts in the game. It ships no quest database and
   no guide text of its own; the dump holds the locations of the player's current quests and the next steps of the player's own guide, and
-  stays on the player's computer. The server still reads only the WowMcp dump, never another addon's files.
+  stays on the player's computer.
 - With the TomTom addon installed (since addon 0.18.0), the coordinates in `/mcp quest` answers are chat links. Only a click on a link
   passes its map and coordinates to TomTom (`TomTom:AddWaypoint`, the same call Questie makes), which shows a waypoint and its arrow.
   Nothing is set without that click, the character is not moved or steered, and without TomTom the coordinates stay plain text.
@@ -59,8 +59,13 @@ and compare them with the code. The project is intended for personal use on your
 
 ## What the wow-mcp server does
 
-- Reads one file: `WowMcp.lua` from SavedVariables (it checks its modification time every 5 seconds to record every save, and
+- Reads `WowMcp.lua` from SavedVariables (it checks its modification time every 5 seconds to record every save, and
   reads it again only when it changed). It does not touch the game process, its memory, network traffic or the screen.
+- Reads, when a tool asks for it, the SavedVariables file another addon of the player wrote in the same account folder
+  (owner's decision, 2026-11-28): today `Questie.lua` for `wow_quest_story`. These are the same kind of file as the
+  dump: plain text the game writes on `/reload` and logout. The reader takes a bare `.lua` file name only, never a
+  path and never the `.lua.bak` copies, opens nothing for writing, and treats a missing file as "addon not installed".
+  Every answer built from such a file names the file and its age.
 - Writes only in its own directory: the dump history (`--history-dir`, by default `history` next to the exe file; since 0.9.0 it
   compresses old dumps with gzip and enforces a size limit, only inside that directory), the long history database
   `history.db` (SQLite, in the history directory: one row per dump and the addon's event log), an optional log

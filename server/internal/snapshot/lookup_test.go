@@ -67,3 +67,20 @@ func TestParseKey(t *testing.T) {
 		t.Error("the realm of a key with a character id is the realm number: auction prices are kept per realm")
 	}
 }
+
+func TestLookupBySurname(t *testing.T) {
+	character := func(surname string) Snapshot {
+		return Snapshot{"character": map[string]any{"surname": surname, "classToken": "ROGUE"}}
+	}
+	db := &Database{Characters: map[string]Snapshot{
+		"Ana-6842-00AA11": character("Tv"), "Ana-6842-00BB22": character("Bank"),
+	}}
+	for _, query := range []string{"tv", "Ana Tv", "ana tv"} {
+		if name, _, err := db.Lookup(query); err != nil || name != "Ana-6842-00AA11" {
+			t.Errorf("%q: %v %v", query, name, err)
+		}
+	}
+	if _, _, err := db.Lookup("ana"); err == nil {
+		t.Error("the shared name alone must stay ambiguous")
+	}
+}

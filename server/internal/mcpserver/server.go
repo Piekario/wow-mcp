@@ -40,13 +40,21 @@ type Ledger interface {
 	Record(db *snapshot.Database, files progress.History)
 }
 
+// AddonFiles reads the SavedVariables files other addons keep next to the dump: Account the file of the whole
+// account, Character the one in the first of the given character directories that exists. Read-only.
+type AddonFiles interface {
+	Account(file string) (snapshot.AddonFile, error)
+	Character(directories []string, file string) (snapshot.AddonFile, error)
+}
+
 // Config holds the server dependencies, wired in main.
 type Config struct {
 	Name, Version string
 	Snapshots     Snapshots
-	History       History // nil = history disabled
-	Ledger        Ledger  // nil = no long history
-	HistoryDir    string  // shown in wow_status; "" when history is disabled
+	AddonFiles    AddonFiles // nil = the tools that read other addons' files return an error
+	History       History    // nil = history disabled
+	Ledger        Ledger     // nil = no long history
+	HistoryDir    string     // shown in wow_status; "" when history is disabled
 	Freshness     snapshot.Freshness
 	Goals         goals.Store        // nil = goals disabled (wow_goals and wow_goal_set return an error)
 	GoalsFile     string             // shown in wow_status
@@ -78,7 +86,7 @@ const instructions = "The tools read World of Warcraft: Forever character state 
 	"goals: wow_goals (goal progress and ETA), wow_goal_set (adds or removes a goal in the server's goals file); " +
 	"bags: wow_bag_plan (what to do with full bags: keep, bank, sell, auction; destroys nothing); " +
 	"account and search: wow_account, wow_find_item, wow_search (text across one character's whole snapshot), wow_lookup (what an item or spell really does in this game: the description the player saved with /mcp item and /mcp spell plus everything else the dump knows; use it instead of describing items and spells from memory), wow_leftovers (leftover quest items), wow_compare_characters (two characters side by side), wow_alt_mail (what to mail between characters), wow_account_crafting (what the account can craft from combined materials), wow_make_or_buy (craft or buy on the auction house); " +
-	"auras and flight: wow_buffs (buffs, debuffs, missing class buffs), wow_flights (flight points versus quest zones), wow_quest_route (suggested order of zones with quests); quest locations and guide: wow_quest_lookup (where a quest starts and ends, from the quest database installed in the game; always use it instead of answering quest locations from memory), wow_guide (next steps of the player's Guidelime / TUGs leveling guide); zone quest progress: wow_zone_progress (how many of a zone's quests are done, in the log and left, and unfinished quest chains, from the quest database installed in the game); friends and guild: wow_social; " +
+	"auras and flight: wow_buffs (buffs, debuffs, missing class buffs), wow_flights (flight points versus quest zones), wow_quest_route (suggested order of zones with quests); quest locations and guide: wow_quest_lookup (where a quest starts and ends, from the quest database installed in the game; always use it instead of answering quest locations from memory), wow_guide (next steps of the player's Guidelime / TUGs leveling guide), wow_quest_story (when each quest was accepted and finished and at which level, from the Questie addon's own file); zone quest progress: wow_zone_progress (how many of a zone's quests are done, in the log and left, and unfinished quest chains, from the quest database installed in the game); friends and guild: wow_social; " +
 	"wow_export (a summary to paste elsewhere). " +
 	"Ready-made prompts: session_plan, trainer_shopping, what_to_sell, gear_upgrades, session_summary, account_overview, " +
 	"profession_progress, talent_planning, what_to_auction, dungeon_finder, before_logout, first_run, pet_care, week_in_game. " +

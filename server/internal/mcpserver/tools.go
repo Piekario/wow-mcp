@@ -44,6 +44,7 @@ import (
 	"wowmcp/internal/game/questrewards"
 	"wowmcp/internal/game/questroute"
 	"wowmcp/internal/game/quests"
+	"wowmcp/internal/game/queststory"
 	"wowmcp/internal/game/reagents"
 	"wowmcp/internal/game/reputation"
 	"wowmcp/internal/game/rested"
@@ -421,6 +422,13 @@ func (s *service) questingTools() []tool {
 			characterOf,
 			func(_ string, snap snapshot.Snapshot, _ characterArgs) (map[string]any, error) {
 				return questguide.Guide(snap), nil
+			}),
+
+		characterTool(s, "wow_quest_story", "Quest history (Questie)",
+			"When the character accepted, finished and abandoned its quests and at which level, and when it levelled up: the journey the Questie addon keeps in its own SavedVariables file. Newest entries (limit, default 100), optionally since a Unix time or at one level; completedQuests is how many quests Questie marks as done. USE THIS for \"when did I do that quest\" or \"what did I do at level 20\". The server only reads the file; source says which file and how old it is (the game writes it on /reload and logout). Needs the Questie addon."+freshness,
+			func(a queststory.Query) string { return a.Character },
+			func(character string, snap snapshot.Snapshot, args queststory.Query) (map[string]any, error) {
+				return s.questStory(character, snap, args)
 			}),
 	}
 }

@@ -128,6 +128,7 @@ ns.ShareRules = {
         ["realmName"] = { treat = "drop" },
         ["seller"] = { treat = "correspondent" },
         ["sender"] = { treat = "correspondent" },
+        ["surname"] = { treat = "drop" },
     },
     pathRules = {
         { path = "character.name", treat = "playerName" },

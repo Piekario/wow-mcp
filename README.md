@@ -497,7 +497,7 @@ has no case). A new addon section is a file in `Sections/`, a registry call and 
 
 1. The addon only reads state through the official API.
 2. No actions in the game without a player click.
-3. The server reads only the file written by the game; it writes only the history, log, goals file (through `wow_goal_set`) and anonymized dumps you ask for (`wow_share_dump`) in its own directory, never in the game directory.
+3. The server reads only files written by the game (the WowMcp dump and, for the tools that say so, the SavedVariables file of another addon you have installed, such as Questie); it writes only the history, log, goals file (through `wow_goal_set`) and anonymized dumps you ask for (`wow_share_dump`) in its own directory, never in the game directory.
 4. Zero contact with the game process, its memory and network traffic. The server's only network connection sends an anonymized dump you read and agreed to share to the project's upload endpoint.
 
 ## What the addon dumps (v0.10.0)
