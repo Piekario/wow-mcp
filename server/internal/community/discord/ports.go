@@ -22,6 +22,11 @@ type characters interface {
 	Coverage(ctx context.Context) (card.Coverage, error)
 }
 
+type boardStore interface {
+	BoardMessage(ctx context.Context, channelID string) (string, bool, error)
+	SaveBoardMessage(ctx context.Context, channelID, messageID string) error
+}
+
 type releaseFeed interface {
 	Prime(ctx context.Context) error
 	Due(ctx context.Context) ([]releases.Announcement, error)

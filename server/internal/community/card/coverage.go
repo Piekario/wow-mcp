@@ -32,6 +32,9 @@ type Coverage struct {
 // playableClasses is the class list of this client, in the order the Discord class roles use.
 var playableClasses = []string{"Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid"}
 
+// Covered is the number of classes with at least one dump.
+func (c Coverage) Covered() int { return len(c.Classes) - len(c.Missing()) }
+
 // Missing returns the classes without a dump.
 func (c Coverage) Missing() []string {
 	var out []string

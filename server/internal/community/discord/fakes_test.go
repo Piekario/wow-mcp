@@ -5,6 +5,7 @@ package discord
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"log/slog"
 	"testing"
@@ -31,6 +32,10 @@ type fakeSession struct {
 	deleted   []string
 	sendErr   error
 	order     []string
+	statuses  []string
+	boardEdit []*discordgo.MessageEdit
+	editErr   error
+	pinned    []string
 }
 
 func (f *fakeSession) AppID() string         { return "app" }
@@ -67,7 +72,37 @@ func (f *fakeSession) ChannelMessageSendComplex(ch string, d *discordgo.MessageS
 	}
 	f.order = append(f.order, "send")
 	f.sent = append(f.sent, sentMessage{ch, d})
-	return &discordgo.Message{}, nil
+	return &discordgo.Message{ID: fmt.Sprintf("sent%d", len(f.sent))}, nil
+}
+
+func (f *fakeSession) ChannelMessageEditComplex(m *discordgo.MessageEdit, _ ...discordgo.RequestOption) (*discordgo.Message, error) {
+	if f.editErr != nil {
+		return nil, f.editErr
+	}
+	f.boardEdit = append(f.boardEdit, m)
+	return &discordgo.Message{ID: m.ID}, nil
+}
+
+func (f *fakeSession) ChannelMessagePin(ch, id string, _ ...discordgo.RequestOption) error {
+	f.pinned = append(f.pinned, ch+"/"+id)
+	return nil
+}
+
+func (f *fakeSession) UpdateCustomStatus(state string) error {
+	f.statuses = append(f.statuses, state)
+	return nil
+}
+
+type fakeBoard struct{ ids map[string]string }
+
+func (f *fakeBoard) BoardMessage(_ context.Context, ch string) (string, bool, error) {
+	id, ok := f.ids[ch]
+	return id, ok, nil
+}
+
+func (f *fakeBoard) SaveBoardMessage(_ context.Context, ch, id string) error {
+	f.ids[ch] = id
+	return nil
 }
 
 func (f *fakeSession) ChannelMessageDelete(ch, id string, _ ...discordgo.RequestOption) error {

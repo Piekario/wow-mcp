@@ -17,6 +17,9 @@ type session interface {
 	InteractionResponseDelete(i *discordgo.Interaction, opts ...discordgo.RequestOption) error
 	FollowupMessageCreate(i *discordgo.Interaction, wait bool, data *discordgo.WebhookParams, opts ...discordgo.RequestOption) (*discordgo.Message, error)
 	ChannelMessageSendComplex(channelID string, data *discordgo.MessageSend, opts ...discordgo.RequestOption) (*discordgo.Message, error)
+	ChannelMessageEditComplex(m *discordgo.MessageEdit, opts ...discordgo.RequestOption) (*discordgo.Message, error)
+	ChannelMessagePin(channelID, messageID string, opts ...discordgo.RequestOption) error
+	UpdateCustomStatus(state string) error
 	ChannelMessageDelete(channelID, messageID string, opts ...discordgo.RequestOption) error
 }
 
@@ -30,7 +33,7 @@ func (s liveSession) AppID() string {
 }
 
 // RequiredPermissions is the permission set of the invite link: View Channel, Send Messages, Embed Links, Read Message History, and
-// Manage Messages in the sharing channel only. The Message Content intent must be enabled in the Developer Portal.
+// Manage Messages in the sharing channel only (removing raw dumps, pinning the coverage board). The Message Content intent must be enabled in the Developer Portal.
 const RequiredPermissions = discordgo.PermissionViewChannel |
 	discordgo.PermissionSendMessages |
 	discordgo.PermissionEmbedLinks |
