@@ -59,7 +59,7 @@ database in place. Delete the PVC by hand only when the data is not needed.
 | `image.tag` | `""` | Image tag; empty uses `appVersion` |
 | `image.pullPolicy` | `IfNotPresent` | |
 | `imagePullSecrets` | `[]` | Names of docker-registry Secrets (the image is public) |
-| `existingSecret` | `wow-mcp-community-bot` | Existing Secret with `DISCORD_BOT_TOKEN` (required) and `GITHUB_TOKEN` (optional) |
+| `existingSecret` | `wow-mcp-community-bot` | Existing Secret with `DISCORD_BOT_TOKEN` (required), `GITHUB_TOKEN` (optional) and `GITHUB_ISSUE_TOKEN` (optional, turns `/issue` on) |
 | `config.discordGuildId` | `""` | `DISCORD_GUILD_ID`. Required: rendering fails when empty |
 | `config.announcementsChannelId` | `""` | `ANNOUNCEMENTS_CHANNEL_ID` |
 | `config.shareDumpsChannelId` | `""` | `SHARE_DUMPS_CHANNEL_ID` |

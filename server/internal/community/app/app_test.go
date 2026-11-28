@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"wowmcp/internal/community/app"
+	"wowmcp/internal/community/card"
 	"wowmcp/internal/community/releases"
 	"wowmcp/internal/community/store"
 	"wowmcp/internal/fixtures"
@@ -108,5 +109,21 @@ func TestReleaseFeedAnnouncesOnlyNewReleases(t *testing.T) {
 	}
 	if latest, found, _ := feed.Lookup(ctx, ""); !found || latest.Release.Tag != "v0.22.0" {
 		t.Errorf("lookup = %v %v", latest.Release.Tag, found)
+	}
+}
+
+func TestRankingSkipsUnacceptedDumps(t *testing.T) {
+	ctx := context.Background()
+	db := openStore(t)
+	characters := app.Characters{Store: db, Samples: db, Now: func() time.Time { return time.Unix(1_800_000_000, 0) }}
+	if _, err := characters.Link(ctx, "user", sharedFile(t)); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveCharacter(ctx, app.LinkedCharacter{UserID: "junk", Dump: []byte("not a dump"), LinkedAt: time.Unix(1, 0)}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := characters.Ranking(ctx, card.ByLevel, 10)
+	if err != nil || len(got) != 1 || got[0].ID != "user" || got[0].Rank != 1 || got[0].Value != got[0].Card.Level {
+		t.Fatalf("ranking = %+v err=%v", got, err)
 	}
 }

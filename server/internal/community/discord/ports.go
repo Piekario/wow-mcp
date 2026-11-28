@@ -20,6 +20,12 @@ type characters interface {
 	Unlink(ctx context.Context, userID string) (bool, error)
 	Posted(ctx context.Context, key string, file []byte) (app.Submission, error)
 	Coverage(ctx context.Context) (card.Coverage, error)
+	Ranking(ctx context.Context, by card.Metric, limit int) ([]card.Standing, error)
+}
+
+// issueTracker opens an issue in the project's repository for a member.
+type issueTracker interface {
+	Open(ctx context.Context, userID string, draft app.IssueDraft) (app.IssueResult, error)
 }
 
 type sharedIssues interface {

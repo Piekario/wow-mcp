@@ -28,6 +28,8 @@ type Card struct {
 	Achievements         Achievements
 	Client               Client
 	DumpedAt             int64
+	// PlayedSeconds is 0 when the dump has no play time.
+	PlayedSeconds int64
 }
 
 // Talents is the point split per tree, in the client's tree order, and the tree with the most points.
@@ -81,6 +83,7 @@ func Build(s snapshot.Snapshot) Card {
 	c.Achievements = readAchievements(s)
 	c.Client = readClient(s)
 	c.DumpedAt, _ = s.DumpedAt()
+	c.PlayedSeconds, _ = snapshot.AsInt(s.Map("played")["totalSeconds"])
 	return c
 }
 

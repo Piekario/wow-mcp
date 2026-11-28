@@ -211,15 +211,20 @@ func TestAutocomplete(t *testing.T) {
 
 func TestCommandDefinitionsAreValid(t *testing.T) {
 	names := map[string]bool{}
-	for _, c := range commandDefinitions() {
+	for _, c := range commandDefinitions(true) {
 		names[c.Name] = true
 		if c.Description == "" {
 			t.Errorf("%s: bad definition", c.Name)
 		}
 	}
-	for _, want := range []string{cmdCharacter, cmdCoverage, cmdRelease, cmdFAQ, cmdInstall, cmdTool} {
+	for _, want := range []string{cmdCharacter, cmdCoverage, cmdRelease, cmdFAQ, cmdInstall, cmdTool, cmdCompare, cmdLeaderboard, cmdIssue} {
 		if !names[want] {
 			t.Errorf("missing command %s", want)
+		}
+	}
+	for _, c := range commandDefinitions(false) {
+		if c.Name == cmdIssue {
+			t.Error("/issue registered without a tracker")
 		}
 	}
 }

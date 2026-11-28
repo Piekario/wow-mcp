@@ -9,6 +9,12 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Community bot: three new commands (#22). `/compare user [other]` shows two members' linked characters side by side.
+  `/leaderboard [by]` ranks the linked characters by level, achievement points or play time (top 10, equal values share
+  a place, a character whose dump lacks the value is left out). `/issue` opens a GitHub issue from a short form; it is
+  registered only when `GITHUB_ISSUE_TOKEN` is set (a token limited to writing issues), labels the issue `from-discord`,
+  writes no Discord name to GitHub, defuses `@` mentions and allows one issue per member every 10 minutes and 20 a day
+  in total. The character card now also reads the play time of the dump.
 - Community bot: dumps shared through the web page are now counted. The bot reads the `shared-dump` issues of the
   repository on its poll interval, fetches the gist of each new one, runs it through the same check as a posted file,
   stores an accepted dump once, posts a summary in the sharing channel and refreshes the coverage. Only issues opened by

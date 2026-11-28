@@ -42,10 +42,9 @@ func (s *Store) FindCharacter(ctx context.Context, userID string) (app.LinkedCha
 	if err != nil {
 		return app.LinkedCharacter{}, false, err
 	}
-	if err := json.Unmarshal([]byte(identity), &c.Identity); err != nil {
-		return app.LinkedCharacter{}, false, fmt.Errorf("stored identity of user %s: %w", userID, err)
+	if err := decodeLinked(&c, identity, linked); err != nil {
+		return app.LinkedCharacter{}, false, err
 	}
-	c.LinkedAt = time.Unix(linked, 0).UTC()
 	return c, true, nil
 }
 
@@ -81,4 +80,37 @@ func (s *Store) identities(ctx context.Context, query string) ([]sharedump.Ident
 		out = append(out, id)
 	}
 	return out, rows.Err()
+}
+
+// Characters returns every linked character, oldest link first.
+func (s *Store) Characters(ctx context.Context) ([]app.LinkedCharacter, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT user_id, dump, identity, linked_at FROM characters ORDER BY linked_at, user_id`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []app.LinkedCharacter{}
+	for rows.Next() {
+		var (
+			c        app.LinkedCharacter
+			identity string
+			linked   int64
+		)
+		if err := rows.Scan(&c.UserID, &c.Dump, &identity, &linked); err != nil {
+			return nil, err
+		}
+		if err := decodeLinked(&c, identity, linked); err != nil {
+			return nil, err
+		}
+		out = append(out, c)
+	}
+	return out, rows.Err()
+}
+
+func decodeLinked(c *app.LinkedCharacter, identity string, linked int64) error {
+	if err := json.Unmarshal([]byte(identity), &c.Identity); err != nil {
+		return fmt.Errorf("stored identity of user %s: %w", c.UserID, err)
+	}
+	c.LinkedAt = time.Unix(linked, 0).UTC()
+	return nil
 }
