@@ -91,6 +91,10 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
   - Not recovered: sections the old shared dump carried for a character other than the last one to log in (bank,
     mail, death counter) start again at that character's next visit or death.
   Issue #42.
+- Fixed: `/mcp share` could fail with "integer overflow" on the Forever client, whose `string.format("%d")` takes a
+  signed 32-bit integer and raises from 2^31. Whole-number table keys of the shared copy are now written with `%.0f`
+  (#40). The addon harness applies the client's limit in the Forever modes, so a new `%d` on a large number fails the
+  tests. Found by Alfredo Enrione in his fork.
 - Community bot: three new commands (#22). `/compare user [other]` shows two members' linked characters side by side.
   `/leaderboard [by]` ranks the linked characters by level, achievement points or play time (top 10, equal values share
   a place, a character whose dump lacks the value is left out). `/issue` opens a GitHub issue from a short form; it is
