@@ -110,7 +110,7 @@ func (d *IssueDesk) release(userID string) {
 
 // plain keeps a member's text from mentioning GitHub accounts.
 func plain(text string) string {
-	return strings.ReplaceAll(text, "@", "@​")
+	return strings.ReplaceAll(text, "@", "@\u200b")
 }
 
 func clip(text string, limit int) string {
