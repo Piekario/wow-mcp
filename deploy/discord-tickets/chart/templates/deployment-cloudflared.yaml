@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudflared
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: discord-tickets
+      component: cloudflared
+  template:
+    metadata:
+      labels:
+        app: discord-tickets
+        component: cloudflared
+    spec:
+      containers:
+        - name: cloudflared
+          image: {{ .Values.cloudflared.image | quote }}
+          args: [tunnel, --no-autoupdate, run]
+          env:
+            - name: TUNNEL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.cloudflared.secretName }}
+                  key: TUNNEL_TOKEN
+          resources:
+            {{- toYaml .Values.resources.cloudflared | nindent 12 }}

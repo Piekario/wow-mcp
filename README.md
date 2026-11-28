@@ -6,6 +6,7 @@
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1824883?logo=curseforge&label=CurseForge)](https://www.curseforge.com/projects/1824883)
 [![CurseForge version](https://img.shields.io/curseforge/v/1824883?logo=curseforge&label=addon)](https://www.curseforge.com/projects/1824883)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+[![Discord](https://img.shields.io/badge/chat-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/5595CW6yY8)
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/Piekario?logo=githubsponsors&label=Sponsors)](https://github.com/sponsors/Piekario)
 [![Donate with PayPal](https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/piekasz)
 
@@ -435,6 +436,7 @@ python3 addon/tests/run_addon.py forever server/testdata/WowMcp_forever.lua
 
 ## Community and contributing
 
+- **Chat:** join the [wow-mcp Discord](https://discord.gg/5595CW6yY8) for help, ideas, release announcements and talk about every class.
 - **Questions and ideas:** [Discussions](https://github.com/Piekario/wow-mcp/discussions). Where to get help: [SUPPORT.md](SUPPORT.md).
 - **Have an idea?** [Suggest a feature](https://github.com/Piekario/wow-mcp/issues/new?template=feature_request.yml): a short form, no technical knowledge needed. Vote with a 👍 on
   [existing suggestions](https://github.com/Piekario/wow-mcp/issues?q=is%3Aissue+label%3Aenhancement); the most wanted ones are picked up first.
@@ -481,13 +483,13 @@ has no case). A new addon section is a file in `Sections/`, a registry call and 
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
+- [GitHub project](https://github.com/users/Piekario/projects/5): open work, bugs and what is planned next
 - [ROADMAP.md](ROADMAP.md): plan and rejected ideas
 - [docs/FIRST_RUN.md](docs/FIRST_RUN.md): checklist after deployment
 - [docs/HOW_TO_ASK.md](docs/HOW_TO_ASK.md): example questions for your assistant
 - [docs/TOS_COMPLIANCE.md](docs/TOS_COMPLIANCE.md): what the addon and server do, and what they will never do
 - [docs/DUMP_FORMAT.md](docs/DUMP_FORMAT.md): the sections and fields of the dump
 - [docs/PUBLISHING.md](docs/PUBLISHING.md): what the owner has to do to publish the project
-- [TASKS.md](TASKS.md): the roadmap as a checklist
 
 ## Principles the project follows
 

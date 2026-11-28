@@ -1,6 +1,7 @@
 name: Share a dump from your class
 description: Attach an anonymized dump of your character so wow-mcp can be tested with your class, client version and language.
 labels: [shared-dump]
+projects: ["Piekario/5"]
 body:
   - type: markdown
     attributes:

@@ -1,0 +1,73 @@
+# SQLite lives on a ReadWriteOnce volume, so two pods must never run at once: Recreate, one replica.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bot
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: discord-tickets
+      component: bot
+  template:
+    metadata:
+      labels:
+        app: discord-tickets
+        component: bot
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: bot
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - name: http
+              containerPort: 8169
+          env:
+            - name: DB_PROVIDER
+              value: sqlite
+            - name: DB_CONNECTION_URL
+              value: file:/home/container/user/database.db
+            - name: HTTP_EXTERNAL
+              value: {{ required "externalUrl is required" .Values.externalUrl | quote }}
+            - name: HTTP_HOST
+              value: 0.0.0.0
+            - name: HTTP_PORT
+              value: "8169"
+            - name: HTTP_TRUST_PROXY
+              value: "true"
+            - name: PUBLIC_BOT
+              value: "false"
+            - name: PUBLISH_COMMANDS
+              value: "true"
+          envFrom:
+            - secretRef:
+                name: {{ .Values.secretName }}
+          volumeMounts:
+            - name: data
+              mountPath: /home/container/user
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /status
+              port: http
+            initialDelaySeconds: 90
+            periodSeconds: 30
+            failureThreshold: 4
+          resources:
+            {{- toYaml .Values.resources.bot | nindent 12 }}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: discord-tickets-data

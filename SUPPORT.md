@@ -10,5 +10,7 @@
    `wow_doctor` output, `/mcp status` from the game and your versions.
 4. **Security problems:** never in public; see [SECURITY.md](SECURITY.md).
 
+For a quicker chat with other players, ask in `#help` on the [wow-mcp Discord](https://discord.gg/5595CW6yY8).
+
 wow-mcp is maintained in spare time, so answers may take a few days. Help from other users in Discussions is very welcome.
 If you want to support the work: [GitHub Sponsors](https://github.com/sponsors/Piekario) or [PayPal](https://paypal.me/piekasz).

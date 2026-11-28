@@ -9,19 +9,37 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
-- **Added**
-  - Sending a shared dump without a GitHub account. After the player read the file `wow_share_dump` wrote and said yes,
-    the new tool `wow_send_shared_dump` (`confirmed=true`, an optional `note`) or `wow-mcp --share-dump --send` (asks to
-    type `yes`) posts that file unchanged to the project's upload endpoint (`--share-endpoint`; empty turns sending off).
-    It is the server's only network connection and the only open-world tool. The endpoint (`worker/`, a Cloudflare
-    Worker) checks the anonymization again with the server's own rules (`worker/src/rules.json`, generated and compared
-    by `go test ./internal/sharedump`), accepts at most 5 MB, two dumps a minute from one address and a daily total,
-    answers a repeated file with the first issue, publishes the file as a gist, opens a `shared-dump` issue and adds it
-    to the project board. When sending fails, the answer points to the issue form, which stays as it was.
-  - `--auto-share` (off by default): the save watcher sends a character's anonymized dump by itself when it adds
-    something new (first time, class, client build or version, language, addon version, a new section) and otherwise
-    at most once a week. Sent files stay in the shared dumps directory, `auto-share.json` records the issues, the log
-    and `wow_status` say it is on.
+- Deployment: `deploy/discord-tickets/` runs Discord Tickets for the community server on k3s (Helm chart with SQLite and its
+  own Cloudflare Tunnel, Terraform for the namespace, tunnel, DNS record and Secrets).
+- Documentation: the project's Discord server (https://discord.gg/5595CW6yY8) is linked from the README (badge and "Community and
+  contributing"), SUPPORT.md and the issue form's contact links.
+- Open work moved to the [wow-mcp GitHub project](https://github.com/users/Piekario/projects/5) (board, roadmap by
+  priority, bug tracker, items waiting on a check in the game, shared dumps). The three items still open in the roadmap
+  are issues #11 (roadmap 4), #12 (104) and #13 (99). Issues opened from the bug, feature and shared dump forms are added
+  to the project.
+- `TASKS.md` and `scripts/tasks.py` removed: the project replaces the checklist.
+- **Community Discord bot** (`server/cmd/community-bot`, a separate program; the MCP server is unchanged). `/character link|show|unlink` shows a character card built from an anonymized dump written by
+  `wow_share_dump` (class, level, item level, talents, professions, gear; never a character, guild or realm name);
+  files posted in the sharing channel are checked by running the anonymizer again, summarized when clean and removed
+  when they are raw dumps; `/coverage` lists which classes, languages and client builds have been shared; new GitHub
+  releases are announced once with their notes, and `/release`, `/faq`, `/install` and `/tool` answer from the project's
+  own texts. Ships with a Dockerfile, an image workflow (`ghcr.io/piekario/wow-mcp-community-bot`) and a Helm chart in
+  `deploy/`. See [docs/COMMUNITY_BOT.md](docs/COMMUNITY_BOT.md). Not yet run against a real Discord server.
+- **Community bot: live coverage.** The bot's status line shows how much has been shared (`3/9 classes · 12 dumps`), and
+  a pinned message in the sharing channel holds the `/coverage` table. Both update by themselves when a dump is posted,
+  linked or unlinked, and when the bot starts.
+- Sending a shared dump without a GitHub account. After the player read the file `wow_share_dump` wrote and said yes,
+  the new tool `wow_send_shared_dump` (`confirmed=true`, an optional `note`) or `wow-mcp --share-dump --send` (asks to
+  type `yes`) posts that file unchanged to the project's upload endpoint (`--share-endpoint`; empty turns sending off).
+  It is the server's only network connection and the only open-world tool. The endpoint (`worker/`, a Cloudflare
+  Worker) checks the anonymization again with the server's own rules (`worker/src/rules.json`, generated and compared
+  by `go test ./internal/sharedump`), accepts at most 5 MB, two dumps a minute from one address and a daily total,
+  answers a repeated file with the first issue, publishes the file as a gist, opens a `shared-dump` issue and adds it
+  to the project board. When sending fails, the answer points to the issue form, which stays as it was.
+- `--auto-share` (off by default): the save watcher sends a character's anonymized dump by itself when it adds
+  something new (first time, class, client build or version, language, addon version, a new section) and otherwise
+  at most once a week. Sent files stay in the shared dumps directory, `auto-share.json` records the issues, the log
+  and `wow_status` say it is on.
 
 ## 0.22.0 (2026-11-28)
 
