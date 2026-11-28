@@ -76,6 +76,10 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
     and from `history.db` the points and events up to each of those dumps (what happened before a dump was saved
     with it). It works in any login order and also when an older server already recorded the new key; the shared
     history itself is left as it is. The character's history directory remembers the keys it took in `adopted.txt`.
+    A server from before this change, still running when the new addon first saved, copied the shared history whole
+    to that character (seen in the real client on 2026-11-29: a Rogue's new key held 33 Warlock dumps); the dumps of
+    another class or race are removed from such a key again, while the shared key still has them, and its long
+    history is rebuilt.
   - The realm of the new key is still the realm number, so auction prices stay under the same realm.
   - A character can be chosen by class (`rogue`), and a name that fits several characters lists them with class
     and level.

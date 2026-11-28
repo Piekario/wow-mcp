@@ -18,11 +18,13 @@ type keyedHistory interface {
 	Keys() ([]string, error)
 	HasAdopted(to, from string) bool
 	Adopt(from, to string, times []int64) error
+	Expel(key string, times []int64) error
 }
 
 type adoptingLedger interface {
 	Adopt(from, to string, spans []progress.Span) error
 	Import(character string, files progress.History) error
+	Forget(character string) error
 }
 
 // adoptFormerKeys gives every character that has a realm in its key the history kept under its former keys.
@@ -40,6 +42,7 @@ func adoptFormerKeys(db *snapshot.Database, history History, ledger Ledger) {
 		if snapshot.RealmOf(key) == "" {
 			continue
 		}
+		expelStrangers(key, db.Characters[key], keys, history, files, ledger)
 		adopted := false
 		for _, old := range formerKeys(db, key, keys, history, files) {
 			adopted = adoptShare(shareOf(db.Characters[key], history, old), key, files, ledger) || adopted
@@ -130,4 +133,46 @@ func adoptShare(s share, key string, files keyedHistory, ledger Ledger) bool {
 		}
 	}
 	return len(s.times) > 0
+}
+
+// expelStrangers undoes what a server from before the character id did: it copied a shared history whole to the
+// first character that logged in under a new key. A key with a character id holds one character, so the dumps of
+// another class or race are removed from it, as long as the shared key still has them, and its long history is
+// built again by the adoption that follows.
+func expelStrangers(key string, character snapshot.Snapshot, keys []string, history History, files keyedHistory, ledger Ledger) {
+	own := snapshot.ParseKey(key)
+	class, race := character.ClassAndRace()
+	if own.ID == "" || class == "" || race == "" {
+		return
+	}
+	shared := map[int64]bool{}
+	for _, old := range keys {
+		if was := snapshot.ParseKey(old); was.Name == own.Name && was.Realm == own.Realm && was.SharedByNamesakes() {
+			times, _ := history.List(old)
+			for _, at := range times {
+				shared[at] = true
+			}
+		}
+	}
+	var strangers []int64
+	times, _ := history.List(key)
+	for _, at := range times {
+		if s, err := history.Load(key, at); err == nil && shared[at] {
+			if c, r := s.ClassAndRace(); c != "" && (c != class || r != race) {
+				strangers = append(strangers, at)
+			}
+		}
+	}
+	if len(strangers) == 0 {
+		return
+	}
+	if err := files.Expel(key, strangers); err != nil {
+		log.Printf("history: removing foreign dumps from %q: %v", key, err)
+		return
+	}
+	if long, ok := ledger.(adoptingLedger); ok {
+		if err := long.Forget(key); err != nil {
+			log.Printf("history database: forgetting %q: %v", key, err)
+		}
+	}
 }
