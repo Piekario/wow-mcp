@@ -7,6 +7,7 @@
 package mcpserver
 
 import (
+	"strings"
 	"sync"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -131,6 +132,23 @@ func (s *service) loadDatabase() (*snapshot.Database, error) {
 		s.Ledger.Record(db, s.progress.History)
 	}
 	return db, nil
+}
+
+// scoring says where the character's stat weights come from. The dump is read again, without recording history,
+// to learn whether another character shares the name.
+func (s *service) scoring(character string) items.Scoring {
+	sc := items.Scoring{Store: s.Weights, Key: character}
+	db, err := s.Snapshots.Load()
+	if err != nil {
+		return sc
+	}
+	name := snapshot.ParseKey(character).Name
+	for key := range db.Characters {
+		if key != character && strings.EqualFold(snapshot.ParseKey(key).Name, name) {
+			sc.Namesakes = true
+		}
+	}
+	return sc
 }
 
 // pricePast is the long price history of the character's realm; empty without a ledger.

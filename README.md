@@ -367,6 +367,8 @@ The optional `weights.json` file (next to the goals file) sets stat weights for 
 {"characters":{"Thrall":{"agility":1,"attackPower":0.5}},"classes":{"HUNTER":{"agility":1}}}
 ```
 
+A character's entry is found by its full key from the dump (as `wow_status` lists it, e.g. `Thrall-6842-0A1B2C3D`) or by its name. When several characters of the dump share a name, an entry under the bare name is skipped (`weightsNote` says so) and the class entry applies; use the full key to give each of them its own weights.
+
 ### Server flags
 
 | Flag | Default | What it does |
