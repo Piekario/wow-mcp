@@ -10,10 +10,10 @@ PROJECT_NUMBER = "5"
 DAILY_LIMIT = "50"
 FORM_URL = "https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml"
 
-# npx wrangler@4 kv namespace create SHARES
+# Created with: npx wrangler@4 kv namespace create SHARES
 [[kv_namespaces]]
 binding = "SHARES"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "a376b9f286a74b158b234fa64931caac"
 
 [[ratelimits]]
 name = "PER_IP"
