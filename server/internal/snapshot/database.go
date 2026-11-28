@@ -59,19 +59,22 @@ func (db *Database) Lookup(character string) (string, Snapshot, error) {
 	return "", nil, fmt.Errorf("no character %q in the snapshot. Available: %v", name, db.CharacterNames())
 }
 
-// match returns the sorted keys the query names: by full key, else by name part, else by class.
+// match returns the sorted keys the query names: by full key or "Name Surname", else by name part, else by surname
+// or class.
 func (db *Database) match(query string) []string {
 	low := strings.ToLower(strings.TrimSpace(query))
 	var full, short, class []string
 	for _, key := range db.CharacterNames() {
 		token, _ := db.Characters[key].ClassAndRace()
 		localized, _ := db.Characters[key].Character()["class"].(string)
+		surname, _ := db.Characters[key].Character()["surname"].(string)
+		surname = strings.ToLower(surname)
 		switch {
-		case strings.ToLower(key) == low:
+		case strings.ToLower(key) == low || (surname != "" && strings.ToLower(ParseKey(key).Name)+" "+surname == low):
 			full = append(full, key)
 		case strings.ToLower(ParseKey(key).Name) == low:
 			short = append(short, key)
-		case low != "" && (strings.ToLower(token) == low || strings.ToLower(localized) == low):
+		case low != "" && (surname == low || strings.ToLower(token) == low || strings.ToLower(localized) == low):
 			class = append(class, key)
 		}
 	}

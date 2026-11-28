@@ -6,7 +6,8 @@ code are all welcome. This file says how to send a change so it can be merged qu
 ## Ground rules
 
 - **Read-only, always.** The addon only reads game state through the official addon API and never automates gameplay.
-  The server only reads the SavedVariables file and never writes inside the game directory. Changes that break these
+  The server only reads SavedVariables files (the dump, and other addons' files through `storage.AddonFiles`) and never
+  writes inside the game directory. Changes that break these
   rules cannot be accepted, see [docs/TOS_COMPLIANCE.md](docs/TOS_COMPLIANCE.md).
 - **English everywhere:** code, comments, tool descriptions and outputs, addon messages, documentation, commit messages.
 - **Vendor-neutral:** the project works with any MCP client; do not tie features or docs to one product.

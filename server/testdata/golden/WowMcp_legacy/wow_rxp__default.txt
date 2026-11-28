@@ -1,0 +1,12 @@
+# tool wow_rxp variant=default
+# args: {}
+# isError: false
+--- content[0] ---
+{
+  "note": "The dump has no rxp section: it needs the RXPGuides addon with a guide selected and a /mcp reload with a WowMcp addon that reads it.",
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  }
+}
