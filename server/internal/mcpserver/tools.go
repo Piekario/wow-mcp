@@ -326,14 +326,14 @@ func (s *service) shoppingTools() []tool {
 			"Assessment of the quest reward choices against the equipped gear: for the quest being turned in or currently offered by an NPC (questTurnIn, questOffer; at the top when the window is fresh) and for quests in the log. Each reward has the slot, the stat differences, a score (from stat weights: the weights argument or weights.json; without them item level + DPS) and the vendor value; best points to a choice with a justification (an upgrade, and when there is none, the highest vendor price). It also lists fixed rewards, gold and XP. WARNING: the addon reads rewards by quest ID; when several quests in the log have an identical reward list they are marked suspect and have no recommendation (the client may have returned another quest's rewards). The quest filter: name or ID."+freshness,
 			func(a questrewards.Query) string { return a.Character },
 			func(name string, snap snapshot.Snapshot, q questrewards.Query) (map[string]any, error) {
-				return questrewards.View(snap, q, items.Scoring{Store: s.Weights, Key: name}, fresh)
+				return questrewards.View(snap, q, s.scoring(name), fresh)
 			}),
 
 		characterTool(s, "wow_compare_item", "Item comparison",
 			"Compares an item from the bags, bank or a vendor with what the character has equipped in the matching slot (rings, trinkets and one-handed weapons in both slots; a two-handed weapon against the sum of mainHand + offHand). Returns the difference in stats, DPS, armor and item level, the required level, the price and the character's weapon skill. Give the item as a name, a name fragment or an ID. Optional weights (e.g. {\"agility\":1,\"attackPower\":0.5}) or a weights.json file next to the goals file add weightedDelta: the sum of stat differences times weights; the server has no built-in class builds."+freshness,
 			func(a items.CompareQuery) string { return a.Character },
 			func(name string, snap snapshot.Snapshot, q items.CompareQuery) (map[string]any, error) {
-				return items.CompareViewScored(snap, q, items.Scoring{Store: s.Weights, Key: name})
+				return items.CompareViewScored(snap, q, s.scoring(name))
 			}),
 
 		accountTool(s, "wow_cooldowns", "Cooldowns",
@@ -378,7 +378,7 @@ func (s *service) questingTools() []tool {
 			"Which items from a dungeon would be upgrades for the character, grouped by dungeon and boss, with the stat differences against the equipped item in that slot (the same comparison as wow_compare_item; a weights.json file adds stat weights). Items the class cannot use (armor or weapon type, by the classic rules) are left out and counted in skipped. The drop lists come only from the game's Encounter Journal, read by the addon when the player types /mcp loot <dungeon> (then /mcp reload); without that the answer says what to type, and the server never guesses drop tables. When the last /mcp loot read nothing the answer shows lastAttempt (outcome, what the journal offered) and journalOffers, the dungeon names to type. dungeon: a name fragment; slot: e.g. head, finger, mainHand; upgradesOnly=false lists every item with its verdict."+freshness,
 			func(a dungeonloot.Query) string { return a.Character },
 			func(name string, snap snapshot.Snapshot, q dungeonloot.Query) (map[string]any, error) {
-				return dungeonloot.View(snap, q, items.Scoring{Store: s.Weights, Key: name})
+				return dungeonloot.View(snap, q, s.scoring(name))
 			}),
 
 		characterTool(s, "wow_group", "Group and raid",
