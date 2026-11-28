@@ -1,5 +1,8 @@
 # wow-mcp roadmap
 
+Open work is tracked in the [wow-mcp GitHub project](https://github.com/users/Piekario/projects/5). This file keeps
+the history of earlier items and the rejected ideas.
+
 As of 2026-11-16: WowMcp addon 0.12.0, wow-mcp server 0.13.0 (verified in the game so far: addon 0.11.0 with server 0.12.2, 2026-11-16) (changes in `CHANGELOG.md`). Addon 0.5.0 and server 0.6.0
 were verified in a real Forever 1.60.1 client that day (zero section errors, dump 18 ms), and the real dump is
 now in the tests (the `real` scenario). **Addon 0.6.0 / 0.7.0 and server 0.7.0 / 0.8.0 / 0.9.0 had not yet been run in the game.**
