@@ -1,0 +1,73 @@
+# tool wow_economy variant=inventory
+# args: {"view":"inventory"}
+# isError: false
+--- content[0] ---
+{
+  "inventory": [
+    {
+      "itemsTotal": 4,
+      "realm": "",
+      "scanned": "2025-11-17 17:11",
+      "topItems": [
+        {
+          "bags": 60,
+          "bank": 40,
+          "id": 2589,
+          "name": "Linen Cloth",
+          "priceSource": "auction",
+          "unitPrice": "45c",
+          "value": "45s 0c"
+        },
+        {
+          "bags": 0,
+          "bank": 15,
+          "id": 2840,
+          "name": "Copper Bar",
+          "priceSource": "auction",
+          "unitPrice": "1s 20c",
+          "value": "18s 0c"
+        },
+        {
+          "bags": 12,
+          "bank": 0,
+          "id": 2318,
+          "name": "Light Leather",
+          "priceSource": "vendor",
+          "unitPrice": "7c",
+          "value": "84c"
+        },
+        {
+          "bags": 2,
+          "bank": 0,
+          "id": 8831,
+          "name": "Purple Lotus",
+          "priceSource": "none"
+        }
+      ],
+      "totalValue": "63s 84c",
+      "unpricedItems": 1,
+      "valueNote": "totalValue counts only the items with a price; the unpriced ones have an unknown value."
+    }
+  ],
+  "realms": [
+    {
+      "lastScan": "2025-11-17 17:20",
+      "pricesKnown": 2,
+      "realm": ""
+    }
+  ],
+  "sessions": 12,
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "sourceNote": "Numbers come from Profiteer's own records (its auction scans and ledger), not from the WowMcp dump: they can differ from wow_auctions and wow_gold_history and are as old as Profiteer's last save.",
+  "view": "inventory"
+}

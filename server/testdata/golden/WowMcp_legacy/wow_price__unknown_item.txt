@@ -1,0 +1,21 @@
+# tool wow_price variant=unknown_item
+# args: {"item":"Zzzz"}
+# isError: false
+--- content[0] ---
+{
+  "found": false,
+  "note": "Profiteer knows no item matching the query; its prices appear after scanning the auction house in game.",
+  "query": "Zzzz",
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "sourceNote": "Numbers come from Profiteer's own records (its auction scans), not from the WowMcp dump: they can differ from wow_auctions and are as old as the last scan."
+}

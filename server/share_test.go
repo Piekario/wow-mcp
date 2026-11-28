@@ -93,8 +93,8 @@ func everyToolAnswers(t *testing.T, lua []byte) {
 	}
 }
 
-// expectedRefusal: tools that answer an empty call with an error by design (no goal given, one character only).
-var expectedRefusal = map[string]bool{"wow_goal_set": true, "wow_compare_characters": true}
+// expectedRefusal: tools that answer an empty call with an error by design (no goal given, no export directory, one character only).
+var expectedRefusal = map[string]bool{"wow_goal_set": true, "wow_export_csv": true, "wow_compare_characters": true}
 
 func needsArguments(tool *mcp.Tool) bool {
 	schema, _ := tool.InputSchema.(map[string]any)

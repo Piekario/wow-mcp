@@ -1,0 +1,44 @@
+# tool wow_economy variant=curve
+# args: {"days":7,"view":"curve"}
+# isError: false
+--- content[0] ---
+{
+  "curve": [
+    {
+      "points": [
+        {
+          "day": "2026-11-16",
+          "end": "1g 52s 0c",
+          "start": "1g 40s 0c"
+        },
+        {
+          "day": "2026-11-17",
+          "end": "2g 1s 0c",
+          "start": "1g 52s 0c"
+        }
+      ],
+      "realm": ""
+    }
+  ],
+  "realms": [
+    {
+      "lastScan": "2025-11-17 17:20",
+      "pricesKnown": 2,
+      "realm": ""
+    }
+  ],
+  "sessions": 12,
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "sourceNote": "Numbers come from Profiteer's own records (its auction scans and ledger), not from the WowMcp dump: they can differ from wow_auctions and wow_gold_history and are as old as Profiteer's last save.",
+  "view": "curve"
+}

@@ -527,6 +527,38 @@
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true,
+      "title": "Gold ledger and trade records (Profiteer)"
+    },
+    "description": "What the Profiteer addon recorded about the player's economy. view: ledger (default; gold earned and spent by day and category, for all characters of the realm), curve (the character's gold per day), auctions (the character's own auctions), inventory (scanned bags and bank with values) or recipes (recipes the character has not learned). days and limit narrow the answer. For prices of the last auction house visit seen by WowMcp itself use wow_auctions, and for the gold history from WowMcp dumps wow_gold_history; this tool is the longer record Profiteer keeps. The numbers are Profiteer's own records, read from its SavedVariables file (source says which file and how old; the game writes it on /reload and logout); the server only reads it. Needs the Profiteer addon. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character",
+          "type": "string"
+        },
+        "days": {
+          "description": "ledger and curve window in days, counted back from the newest ledger day (default 14)",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "most rows to return (default depends on the view)",
+          "type": "integer"
+        },
+        "view": {
+          "description": "ledger (default: gold by day and category), curve (the character's gold per day), auctions (own auctions), inventory (scanned bags and bank with values) or recipes (unlearned recipes)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wow_economy"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
       "title": "Equipment"
     },
     "description": "Equipped gear: slot, ID, name, quality, durability, type, item level, stats and the full in-game tooltip text (tooltip field: damage, speed, DPS, bonuses); the ammo slot is the ammunition with its count. The durability field summarizes durability (lowest percentage, items close to breaking) and the repair cost from the last vendor who repairs. The equipmentSets section (from addon 0.7.0) holds the in-game equipment sets: name, isEquipped (the set is currently worn), missing (how many items are missing) and items (slot, ID, name). To compare with an item from the bags, also use wow_bags. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
@@ -577,6 +609,39 @@
       "type": "object"
     },
     "name": "wow_export"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Export Profiteer records as CSV"
+    },
+    "description": "Writes one view of wow_economy (ledger, curve, auctions, inventory or recipes) as a CSV file in the server's own export directory and answers with the file path, so the player can open it in a spreadsheet. Call it only when the player asks for a file. It sends nothing anywhere and changes nothing in the game or in the game directory; an earlier export of the same view is replaced. The numbers are Profiteer's own records, read from its SavedVariables file (source says which file and how old; the game writes it on /reload and logout); the server only reads it. Needs the Profiteer addon.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character",
+          "type": "string"
+        },
+        "days": {
+          "description": "ledger and curve window in days, counted back from the newest ledger day (default 14)",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "most rows to return (default depends on the view)",
+          "type": "integer"
+        },
+        "view": {
+          "description": "ledger (default: gold by day and category), curve (the character's gold per day), auctions (own auctions), inventory (scanned bags and bank with values) or recipes (unlearned recipes)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wow_export_csv"
   },
   {
     "annotations": {
@@ -934,6 +999,34 @@
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true,
+      "title": "Saved map pins and waypoints"
+    },
+    "description": "The waypoints and pins the player saved on the map in other addons: TomTom's persistent waypoints and OpenMap's pins and seen flight points, each with its map ID and coordinates in map percent. Filter with source (tomtom or openmap); limit defaults to 100. USE THIS when the player refers to a pin or waypoint they set. The server only reads these files: it never sets, moves or clears a waypoint. sources says which files were read and how old they are (the game writes them on /reload and logout); the server has no world map, so a map is named only when the dump knows it. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character",
+          "type": "string"
+        },
+        "limit": {
+          "description": "pins to return (default 100)",
+          "type": "integer"
+        },
+        "source": {
+          "description": "only this addon: tomtom or openmap",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wow_map_pins"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
       "title": "Pet"
     },
     "description": "The active Hunter pet: name, level, family, happiness (1-3), loyalty, training points (trainingPointsFree = free), experience, food types, the pet action bar (autoCast = whether the ability is cast automatically) and learned abilities with ranks. exists=false means no pet is summoned. Extras derived from snapshot data: rankReview (ranks the Hunter knows from the Beast Training window that the pet lacks; ranks from trainer offers the Hunter does not know yet), trainingPlan (which lessons fit into the free training points), bagFood (which bag food the pet can eat, as the game client answered it, with feedings = items it can eat; without that answer in the dump, food by item subtype to match to the diet by name), whereToTame (ability ranks seen on beasts this account tamed or examined with Beast Lore in Forever, ranks the Hunter does not know from the Beast Training window first, with the beasts' zone, level and coordinates; only observed beasts, never a table) and stable (stabled pets compared with the active one by level and family; data from the Stable Master window). Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
@@ -948,6 +1041,37 @@
       "type": "object"
     },
     "name": "wow_pet"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Item price check (Profiteer)"
+    },
+    "description": "The price of one item (name, name fragment or item ID) in Profiteer's auction scans: the lowest price, the vendor price, the price history of the last days with its trend, an estimated sales rate when enough was observed, and whether selling at auction beats the vendor after the auction cut. A price that was never scanned is unknown, never zero. The numbers are Profiteer's own records, read from its SavedVariables file (source says which file and how old; the game writes it on /reload and logout); the server only reads it. Needs the Profiteer addon. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character; only used to show the character's own auctions of the item",
+          "type": "string"
+        },
+        "days": {
+          "description": "price history window in days, counted back from the newest scan (default 14)",
+          "type": "integer"
+        },
+        "item": {
+          "description": "item name, name fragment or numeric item id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "type": "object"
+    },
+    "name": "wow_price"
   },
   {
     "annotations": {

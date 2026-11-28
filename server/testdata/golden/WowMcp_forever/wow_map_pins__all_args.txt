@@ -1,0 +1,39 @@
+# tool wow_map_pins variant=all_args
+# args: {"character":"Piekasz","limit":1,"source":"openmap"}
+# isError: false
+--- content[0] ---
+{
+  "matching": 2,
+  "note": "Read-only: the server never sets or clears waypoints or pins. x and y are percent of the map.",
+  "pins": [
+    {
+      "at": "2025-11-16 13:50",
+      "kind": "pin",
+      "mapID": 1429,
+      "source": "openmap",
+      "x": 33.4,
+      "y": 35.1
+    }
+  ],
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "sources": [
+    {
+      "ageMinutes": 29,
+      "file": "TomTom.lua",
+      "found": true,
+      "modified": "2026-11-15 16:26"
+    },
+    {
+      "ageMinutes": 29,
+      "file": "OpenMap.lua",
+      "found": true,
+      "modified": "2026-11-15 16:26"
+    }
+  ],
+  "tomtomProfile": "Piekasz",
+  "truncatedNote": "Only the first pins by map are shown; filter with source or raise limit."
+}

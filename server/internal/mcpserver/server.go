@@ -61,6 +61,7 @@ type Config struct {
 	Weights       items.WeightsStore // nil = no weights file (wow_compare_item)
 	Shares        Shares             // nil = sharing disabled (wow_share_dump returns an error)
 	ShareDir      string             // shown in wow_status
+	Exports       Exports            // nil = exporting disabled (wow_export_csv returns an error)
 	Sender        Sender             // nil = sending disabled (wow_send_shared_dump returns an error)
 	AutoShare     bool               // --auto-share: the save watcher sends new dumps itself (the player's standing consent)
 	// MaxResponseKB caps the size of one tool answer (flag --max-response-kb); bigger answers become a compact
@@ -86,12 +87,12 @@ const instructions = "The tools read World of Warcraft: Forever character state 
 	"goals: wow_goals (goal progress and ETA), wow_goal_set (adds or removes a goal in the server's goals file); " +
 	"bags: wow_bag_plan (what to do with full bags: keep, bank, sell, auction; destroys nothing); " +
 	"account and search: wow_account, wow_find_item, wow_search (text across one character's whole snapshot), wow_lookup (what an item or spell really does in this game: the description the player saved with /mcp item and /mcp spell plus everything else the dump knows; use it instead of describing items and spells from memory), wow_leftovers (leftover quest items), wow_compare_characters (two characters side by side), wow_alt_mail (what to mail between characters), wow_account_crafting (what the account can craft from combined materials), wow_make_or_buy (craft or buy on the auction house); " +
-	"auras and flight: wow_buffs (buffs, debuffs, missing class buffs), wow_flights (flight points versus quest zones), wow_quest_route (suggested order of zones with quests); quest locations and guide: wow_quest_lookup (where a quest starts and ends, from the quest database installed in the game; always use it instead of answering quest locations from memory), wow_guide (next steps of the player's Guidelime / TUGs leveling guide), wow_quest_story (when each quest was accepted and finished and at which level, from the Questie addon's own file); zone quest progress: wow_zone_progress (how many of a zone's quests are done, in the log and left, and unfinished quest chains, from the quest database installed in the game); friends and guild: wow_social; " +
+	"auras and flight: wow_buffs (buffs, debuffs, missing class buffs), wow_flights (flight points versus quest zones), wow_quest_route (suggested order of zones with quests); quest locations and guide: wow_quest_lookup (where a quest starts and ends, from the quest database installed in the game; always use it instead of answering quest locations from memory), wow_guide (next steps of the player's Guidelime / TUGs leveling guide), wow_quest_story (when each quest was accepted and finished and at which level, from the Questie addon's own file), wow_map_pins (waypoints and pins the player saved in TomTom and OpenMap; read-only), wow_economy and wow_price (the Profiteer addon's own records: gold ledger, own auctions, scanned inventories, an item's price history), wow_export_csv (only when the player asks for a file: writes one wow_economy view as CSV in the server's own directory); zone quest progress: wow_zone_progress (how many of a zone's quests are done, in the log and left, and unfinished quest chains, from the quest database installed in the game); friends and guild: wow_social; " +
 	"wow_export (a summary to paste elsewhere). " +
 	"Ready-made prompts: session_plan, trainer_shopping, what_to_sell, gear_upgrades, session_summary, account_overview, " +
 	"profession_progress, talent_planning, what_to_auction, dungeon_finder, before_logout, first_run, pet_care, week_in_game. " +
 	"Answer in the user's language and keep in-game names (items, spells, zones) in English. " +
-	"The server performs no actions in the game; it writes only in its own directory: the snapshot history, the goals file (wow_goal_set) and anonymized dumps (wow_share_dump). Its only network connection is wow_send_shared_dump, on the player's explicit request."
+	"The server performs no actions in the game; it writes only in its own directory: the snapshot history, the goals file (wow_goal_set), anonymized dumps (wow_share_dump) and CSV exports (wow_export_csv). Its only network connection is wow_send_shared_dump, on the player's explicit request."
 
 func New(cfg Config) *mcp.Server {
 	server := mcp.NewServer(&mcp.Implementation{Name: cfg.Name, Version: cfg.Version}, &mcp.ServerOptions{

@@ -9,6 +9,21 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- New tools for players who use the Profiteer addon (#36), read from its `Profiteer.lua`: `wow_economy` (views `ledger`:
+  gold by day and category, `curve`: the character's gold per day, `auctions`: own auctions, `inventory`: scanned bags
+  and bank with values, `recipes`: unlearned recipes), `wow_price` (an item's lowest price, history with trend, an
+  estimated sales rate and whether auctioning beats the vendor; a price never scanned is `unknown`, never 0) and
+  `wow_export_csv`, which writes one `wow_economy` view as a CSV file into the server's own export directory (new flag
+  `--export-dir`, default `exports` next to the history, rejected inside the game directory; the fourth tool that
+  writes a file). Every answer carries `sourceNote`, so the numbers are not confused with `wow_auctions` and
+  `wow_gold_history`, and a character Profiteer cannot be tied to gets `found: false` instead of a namesake's data.
+  From Alfredo Enrione's fork; Profiteer's file format is known only from the fork's tests and has not been checked
+  against a real file.
+- New tool `wow_map_pins` (#37): the waypoints and pins the player saved in other addons, read from their
+  SavedVariables files: TomTom's persistent waypoints (`TomTom.lua`, the character's own profile) and OpenMap's pins
+  and seen flight points (`OpenMap.lua`). Map ID and coordinates in map percent; filter `source`, `limit`. Read-only:
+  the tool never sets or clears a waypoint. OpenMap's file format is known only from Alfredo Enrione's fork, where the
+  tool comes from, and has not been checked against a real file.
 - **The server can read other addons' SavedVariables files, read-only** (#34; owner's decision of 2026-11-28, which
   changes the rule "the server reads only the WowMcp dump"). `storage.AddonFiles` reads a file of the account or of one
   character by a bare `.lua` name, never a `.lua.bak` copy and never for writing; a missing file means "addon not
