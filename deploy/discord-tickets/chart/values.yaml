@@ -1,0 +1,27 @@
+image:
+  repository: eartharoid/discord-tickets
+  tag: "4.0"
+
+podAnnotations: {}
+
+# Set by Terraform: the public URL of the settings panel (https://<hostname>).
+externalUrl: ""
+
+# Secret created by Terraform with DISCORD_TOKEN, DISCORD_SECRET, ENCRYPTION_KEY and SUPER.
+secretName: discord-tickets
+
+storage:
+  size: 1Gi
+  storageClassName: local-path
+
+cloudflared:
+  image: cloudflare/cloudflared:2026.10.4
+  secretName: discord-tickets-tunnel
+
+resources:
+  bot:
+    requests: { cpu: 50m, memory: 192Mi }
+    limits: { memory: 512Mi }
+  cloudflared:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { memory: 128Mi }

@@ -9,6 +9,8 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Deployment: `deploy/discord-tickets/` runs Discord Tickets for the community server on k3s (Helm chart with SQLite and its
+  own Cloudflare Tunnel, Terraform for the namespace, tunnel, DNS record and Secrets).
 - Documentation: the project's Discord server (https://discord.gg/5595CW6yY8) is linked from the README (badge and "Community and
   contributing"), SUPPORT.md and the issue form's contact links.
 - Open work moved to the [wow-mcp GitHub project](https://github.com/users/Piekario/projects/5) (board, roadmap by
