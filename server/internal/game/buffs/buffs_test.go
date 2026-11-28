@@ -186,3 +186,13 @@ func TestSelfBuffsWithoutNames(t *testing.T) {
 		t.Error("English client with rules: no selfBuffsNotActive list")
 	}
 }
+
+func TestNoLocaleNoteForAClassWithoutBuffGroups(t *testing.T) {
+	s := snapshot.Snapshot{
+		"character": map[string]any{"classToken": "ROGUE", "locale": "esES"},
+		"auras":     []any{}, "spells": spells("Sigilo"),
+	}
+	if note, ok := View(s, fixtures.At(0))["localeNote"]; ok {
+		t.Errorf("a Rogue has no class buff groups to match by English names: %v", note)
+	}
+}
