@@ -9,6 +9,11 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- New tool `wow_map_pins` (#37): the waypoints and pins the player saved in other addons, read from their
+  SavedVariables files: TomTom's persistent waypoints (`TomTom.lua`, the character's own profile) and OpenMap's pins
+  and seen flight points (`OpenMap.lua`). Map ID and coordinates in map percent; filter `source`, `limit`. Read-only:
+  the tool never sets or clears a waypoint. OpenMap's file format is known only from Alfredo Enrione's fork, where the
+  tool comes from, and has not been checked against a real file.
 - **The server can read other addons' SavedVariables files, read-only** (#34; owner's decision of 2026-11-28, which
   changes the rule "the server reads only the WowMcp dump"). `storage.AddonFiles` reads a file of the account or of one
   character by a bare `.lua` name, never a `.lua.bak` copy and never for writing; a missing file means "addon not

@@ -934,6 +934,34 @@
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true,
+      "title": "Saved map pins and waypoints"
+    },
+    "description": "The waypoints and pins the player saved on the map in other addons: TomTom's persistent waypoints and OpenMap's pins and seen flight points, each with its map ID and coordinates in map percent. Filter with source (tomtom or openmap); limit defaults to 100. USE THIS when the player refers to a pin or waypoint they set. The server only reads these files: it never sets, moves or clears a waypoint. sources says which files were read and how old they are (the game writes them on /reload and logout); the server has no world map, so a map is named only when the dump knows it. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character",
+          "type": "string"
+        },
+        "limit": {
+          "description": "pins to return (default 100)",
+          "type": "integer"
+        },
+        "source": {
+          "description": "only this addon: tomtom or openmap",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wow_map_pins"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
       "title": "Pet"
     },
     "description": "The active Hunter pet: name, level, family, happiness (1-3), loyalty, training points (trainingPointsFree = free), experience, food types, the pet action bar (autoCast = whether the ability is cast automatically) and learned abilities with ranks. exists=false means no pet is summoned. Extras derived from snapshot data: rankReview (ranks the Hunter knows from the Beast Training window that the pet lacks; ranks from trainer offers the Hunter does not know yet), trainingPlan (which lessons fit into the free training points), bagFood (which bag food the pet can eat, as the game client answered it, with feedings = items it can eat; without that answer in the dump, food by item subtype to match to the diet by name), whereToTame (ability ranks seen on beasts this account tamed or examined with Beast Lore in Forever, ranks the Hunter does not know from the Beast Training window first, with the beasts' zone, level and coordinates; only observed beasts, never a table) and stable (stabled pets compared with the active one by level and family; data from the Stable Master window). Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",

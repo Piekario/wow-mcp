@@ -1,0 +1,63 @@
+# tool wow_map_pins variant=default
+# args: {}
+# isError: false
+--- content[0] ---
+{
+  "matching": 4,
+  "note": "Read-only: the server never sets or clears waypoints or pins. x and y are percent of the map.",
+  "pins": [
+    {
+      "at": "2025-11-16 13:50",
+      "kind": "pin",
+      "mapID": 1429,
+      "source": "openmap",
+      "x": 33.4,
+      "y": 35.1
+    },
+    {
+      "kind": "waypoint",
+      "mapID": 1429,
+      "source": "tomtom",
+      "title": "Mine",
+      "x": 48.2,
+      "y": 61.2
+    },
+    {
+      "kind": "waypoint",
+      "mapID": 1453,
+      "source": "tomtom",
+      "title": "Bank",
+      "x": 62,
+      "y": 71
+    },
+    {
+      "at": "2025-11-16 13:33",
+      "kind": "pin",
+      "mapID": 1453,
+      "source": "openmap",
+      "title": "Auction house",
+      "x": 62.1,
+      "y": 70.8
+    }
+  ],
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
+    "dumpedAt": "2026-11-15 23:43:01"
+  },
+  "sources": [
+    {
+      "ageMinutes": 29,
+      "file": "TomTom.lua",
+      "found": true,
+      "modified": "2026-11-15 22:43"
+    },
+    {
+      "ageMinutes": 29,
+      "file": "OpenMap.lua",
+      "found": true,
+      "modified": "2026-11-15 22:43"
+    }
+  ],
+  "tomtomProfile": "Piekasz"
+}

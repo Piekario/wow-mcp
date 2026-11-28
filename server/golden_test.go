@@ -469,9 +469,12 @@ func goldenCases() []goldenCase {
 	)
 	add(characterVariants("wow_guide")...)
 	add(characterVariants("wow_quest_story")...)
+	add(characterVariants("wow_map_pins")...)
 	add(
 		tc("wow_quest_story", "limit", args{"limit": 2}),
 		tc("wow_quest_story", "level", args{"level": 3}),
+		tc("wow_map_pins", "tomtom", args{"source": "tomtom"}),
+		tc("wow_map_pins", "all_args", args{"character": charKnown, "source": "openmap", "limit": 1}),
 		tc("wow_quest_story", "all_args", args{"character": charKnown, "limit": 5, "since": 1763203900, "level": 3}),
 	)
 	add(characterVariants("wow_achievements")...)
