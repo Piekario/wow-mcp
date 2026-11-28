@@ -12,6 +12,14 @@
       }
     },
     "beastLore": {
+      "auras": {
+        "count": 1,
+        "directLookup": "noFunction",
+        "secret": 0,
+        "spellIDs": [
+          1462
+        ]
+      },
       "hasAura": true,
       "lines": [
         "Elder Nightsaber",
