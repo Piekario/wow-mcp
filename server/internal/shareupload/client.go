@@ -18,7 +18,7 @@ import (
 )
 
 // DefaultEndpoint is the project's upload endpoint; --share-endpoint "" turns sending off.
-const DefaultEndpoint = "https://wow-mcp-share.jakub-wachowiak.workers.dev/dumps"
+const DefaultEndpoint = "https://share.piekasz.tv/dumps"
 
 // Receipt is where the shared dump was published.
 type Receipt struct {

@@ -1,6 +1,9 @@
 name = "wow-mcp-share"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+# Served only on the project's own address; the account's workers.dev name stays off.
+workers_dev = false
+routes = [{ pattern = "share.piekasz.tv", custom_domain = true }]
 
 [vars]
 REPO = "Piekario/wow-mcp"
