@@ -3,6 +3,11 @@
 
 package card
 
+import (
+	"sort"
+	"strings"
+)
+
 // Sample is what one shared dump covers.
 type Sample struct {
 	Class, Locale, ClientBuild string
@@ -24,12 +29,47 @@ type Coverage struct {
 	Total   int
 }
 
+// playableClasses is the class list of this client, in the order the Discord class roles use.
+var playableClasses = []string{"Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid"}
+
 // Missing returns the classes without a dump.
 func (c Coverage) Missing() []string {
-	panic("not implemented")
+	var out []string
+	for _, class := range c.Classes {
+		if class.Dumps == 0 {
+			out = append(out, class.Class)
+		}
+	}
+	return out
 }
 
 // Cover summarizes the samples. Class tokens are compared case-insensitively.
 func Cover(samples []Sample) Coverage {
-	panic("not implemented")
+	cov := Coverage{Total: len(samples)}
+	for _, class := range playableClasses {
+		cov.Classes = append(cov.Classes, ClassCoverage{Class: class})
+	}
+	locales, builds := map[string]bool{}, map[string]bool{}
+	for _, sample := range samples {
+		for i := range cov.Classes {
+			if strings.EqualFold(cov.Classes[i].Class, sample.Class) {
+				cov.Classes[i].Dumps++
+				cov.Classes[i].MaxLevel = max(cov.Classes[i].MaxLevel, sample.Level)
+			}
+		}
+		locales[sample.Locale], builds[sample.ClientBuild] = true, true
+	}
+	cov.Locales, cov.Builds = sortedValues(locales), sortedValues(builds)
+	return cov
+}
+
+func sortedValues(set map[string]bool) []string {
+	var out []string
+	for v := range set {
+		if v != "" {
+			out = append(out, v)
+		}
+	}
+	sort.Strings(out)
+	return out
 }

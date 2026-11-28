@@ -1,0 +1,6 @@
+apiVersion: v2
+name: community-bot
+description: wow-mcp Discord community bot. One replica, SQLite on a volume, outbound connections only.
+type: application
+version: 0.1.0
+appVersion: "latest"

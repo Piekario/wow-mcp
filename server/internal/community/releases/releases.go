@@ -26,21 +26,3 @@ type Announcement struct {
 	Links         []Link
 	MentionTester bool
 }
-
-// Pending returns the published releases that are not in announced, oldest first. Drafts are never returned.
-// With firstRun set nothing is pending: a new installation must not replay the whole release history.
-func Pending(all []Release, announced map[string]bool, firstRun bool) []Release {
-	panic("not implemented")
-}
-
-// Announce shapes one release: notes cut at a line boundary to at most limit runes, download links
-// (GitHub release, CurseForge, npm), and MentionTester for a prerelease.
-func Announce(r Release, limit int) Announcement {
-	panic("not implemented")
-}
-
-// Find returns the release for a version written as "0.22.0" or "v0.22.0"; an empty version means the newest
-// published non-prerelease.
-func Find(all []Release, version string) (Release, bool) {
-	panic("not implemented")
-}

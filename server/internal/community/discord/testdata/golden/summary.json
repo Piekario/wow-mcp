@@ -1,0 +1,36 @@
+{
+  "title": "Dump accepted",
+  "color": 3055195,
+  "fields": [
+    {
+      "name": "Class",
+      "value": "Mage",
+      "inline": true
+    },
+    {
+      "name": "Race",
+      "value": "Gnome",
+      "inline": true
+    },
+    {
+      "name": "Level",
+      "value": "70",
+      "inline": true
+    },
+    {
+      "name": "Client build",
+      "value": "12340",
+      "inline": true
+    },
+    {
+      "name": "Locale",
+      "value": "enUS",
+      "inline": true
+    },
+    {
+      "name": "Sections",
+      "value": "3",
+      "inline": true
+    }
+  ]
+}

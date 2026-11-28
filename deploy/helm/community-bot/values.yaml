@@ -1,0 +1,45 @@
+# wow-mcp community bot. The image is public; the Discord token lives in an existing Secret
+# (see README.md), never in this file.
+
+image:
+  repository: ghcr.io/piekario/wow-mcp-community-bot
+  # Empty = the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# Only needed if the image is made private: names of existing docker-registry Secrets.
+imagePullSecrets: []
+
+# Existing Secret (the chart never creates it) with the keys:
+#   DISCORD_BOT_TOKEN  required
+#   GITHUB_TOKEN       optional: raises the GitHub API rate limit for release polling
+existingSecret: wow-mcp-community-bot
+
+config:
+  # Required: the Discord server the bot works in. The template fails while this is empty.
+  discordGuildId: ""
+  announcementsChannelId: ""
+  shareDumpsChannelId: ""
+  testerRoleId: ""
+  githubRepo: "Piekario/wow-mcp"
+  releasePollInterval: "5m"
+  databasePath: "/data/community.db"
+  healthAddr: ":8080"
+
+persistence:
+  # Empty = the cluster's default storage class.
+  storageClass: ""
+  size: 1Gi
+
+resources:
+  requests:
+    cpu: 20m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+# Needs a CNI that enforces NetworkPolicy (k3s ships one unless started with
+# --disable-network-policy). Denies all ingress; egress only to DNS and TCP 443.
+networkPolicy:
+  enabled: true

@@ -5,7 +5,15 @@
 // into the coverage table (which classes, languages and client builds have been shared).
 package card
 
-import "wowmcp/internal/snapshot"
+import (
+	"strings"
+
+	"wowmcp/internal/game/character"
+	"wowmcp/internal/game/legacy"
+	"wowmcp/internal/game/professions"
+	"wowmcp/internal/game/talents"
+	"wowmcp/internal/snapshot"
+)
 
 // Card is everything /character shows. It never holds a character, guild or realm name.
 type Card struct {
@@ -60,5 +68,54 @@ type Client struct {
 
 // Build reads a card from an anonymized dump. Sections the dump lacks leave their part of the card empty.
 func Build(s snapshot.Snapshot) Card {
-	panic("not implemented")
+	c := Card{}
+	token, _ := s.ClassAndRace()
+	c.Class = titleCase(token)
+	c.Level, _ = s.LevelAndMoney()
+	c.Race, c.Faction = readIdentity(s)
+	c.ItemLevel, c.HasItemLevel = character.AverageItemLevel(s)
+	c.Talents = buildTalents(s)
+	c.Gear = readGear(s)
+	c.Professions = buildProfessions(s)
+	c.Legacy = buildLegacy(s)
+	c.Achievements = readAchievements(s)
+	c.Client = readClient(s)
+	c.DumpedAt, _ = s.DumpedAt()
+	return c
+}
+
+func titleCase(token string) string {
+	if token == "" {
+		return ""
+	}
+	return strings.ToUpper(token[:1]) + strings.ToLower(token[1:])
+}
+
+func buildTalents(s snapshot.Snapshot) Talents {
+	report := talents.Analyse(s, talents.Query{})
+	var t Talents
+	for _, tree := range report.Sheet.Trees {
+		t.Trees = append(t.Trees, TalentTree{Name: tree.Name, Points: tree.Points})
+	}
+	t.MainTree = report.MainTree
+	return t
+}
+
+func buildProfessions(s snapshot.Snapshot) []Profession {
+	var out []Profession
+	for _, p := range professions.Known(s) {
+		out = append(out, Profession{Name: p.Name, Rank: p.Rank, Max: p.MaxRank})
+	}
+	return out
+}
+
+func buildLegacy(s snapshot.Snapshot) Legacy {
+	report := legacy.Analyse(s, legacy.Query{})
+	if !report.Found || !report.Points.Present {
+		return Legacy{}
+	}
+	main := report.Points.Main
+	earned, _ := snapshot.AsInt(main.TotalEarned)
+	spent, _ := snapshot.AsInt(main.Spent)
+	return Legacy{Known: true, Earned: earned, Spent: spent}
 }

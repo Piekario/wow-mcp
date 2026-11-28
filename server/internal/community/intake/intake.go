@@ -38,6 +38,51 @@ type Assessment struct {
 }
 
 // Assess classifies the bytes of one posted file.
-func Assess(file []byte) Assessment {
-	panic("not implemented")
+func Assess(file []byte) (result Assessment) {
+	defer func() {
+		// A crash inside the anonymizer must not take the bot down, and it must never end in Accepted.
+		if recover() != nil {
+			result = Assessment{Verdict: Tampered, Reason: reasonUnreadable}
+		}
+	}()
+	return assess(file)
 }
+
+func assess(file []byte) Assessment {
+	if len(file) > MaxFileBytes {
+		return verdict(TooLarge, reasonTooLarge)
+	}
+	if isSavedVariables(file) {
+		return verdict(RawDump, reasonSavedVariables)
+	}
+	decoded, err := decodeJSON(file)
+	root, isObject := decoded.(map[string]any)
+	if claimsSharedFormat(file, root) {
+		if err != nil || !isObject {
+			return verdict(Tampered, reasonUnreadable)
+		}
+		return assessShared(root)
+	}
+	if err == nil && isObject && looksLikeDump(root) {
+		return verdict(RawDump, reasonRawJSON)
+	}
+	return verdict(NotADump, reasonNotADump)
+}
+
+func assessShared(root map[string]any) Assessment {
+	env, reason := readEnvelope(root)
+	if reason != "" {
+		return verdict(Tampered, reason)
+	}
+	shared, reason := reanonymize(env.snapshot)
+	if reason != "" {
+		return verdict(Tampered, reason)
+	}
+	canonical, err := sharedump.Encode(shared, env.serverVersion)
+	if err != nil {
+		return verdict(Tampered, reasonUnreadable)
+	}
+	return Assessment{Verdict: Accepted, Reason: reasonAccepted, Dump: shared, Canonical: canonical}
+}
+
+func verdict(v Verdict, reason string) Assessment { return Assessment{Verdict: v, Reason: reason} }
