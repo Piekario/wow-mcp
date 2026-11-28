@@ -88,3 +88,26 @@ func (h *History) markAdopted(dir, from string) error {
 	}
 	return writeAtomic(path, append(data, []byte(from+"\n")...))
 }
+
+// Expel removes the snapshots of the given times from the key's directory and forgets what the key adopted, so
+// the adoption runs again. Only for snapshots that are copies: the caller checks that another key still has them.
+func (h *History) Expel(key string, times []int64) error {
+	h.writeMu.Lock()
+	defer h.writeMu.Unlock()
+	kept, err := h.entries(key)
+	if err != nil {
+		return err
+	}
+	for _, e := range kept {
+		if slices.Contains(times, e.dumpedAt) {
+			if err := os.Remove(e.path); err != nil {
+				return err
+			}
+		}
+	}
+	err = os.Remove(filepath.Join(h.characterDir(key), adoptedFile))
+	if os.IsNotExist(err) {
+		return nil
+	}
+	return err
+}

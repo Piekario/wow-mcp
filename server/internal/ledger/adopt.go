@@ -42,3 +42,18 @@ func (l *Ledger) Adopt(from, to string, spans []progress.Span) error {
 func (l *Ledger) Import(character string, files progress.History) error {
 	return l.add(character, pointsFromFiles(character, files))
 }
+
+// Forget removes the points and events kept under the character key; prices belong to the realm and stay.
+func (l *Ledger) Forget(character string) error {
+	tx, err := l.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, table := range []string{"points", "events"} {
+		if _, err := tx.Exec(`DELETE FROM `+table+` WHERE character = ?`, character); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
