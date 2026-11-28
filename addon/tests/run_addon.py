@@ -1731,6 +1731,26 @@ def event_dispatcher(g):
     return on_event
 
 
+# The Forever client's string.format("%d") takes a signed 32-bit integer and raises from 2^31 (issue 40).
+INT32_FORMAT_STUB = r"""
+local realFormat = string.format
+string.format = function(fmt, ...)
+    if type(fmt) == "string" and fmt:find("%%[%d%-%+ #]*[di]") then
+        for index = 1, select("#", ...) do
+            local value = select(index, ...)
+            if type(value) == "number" and math.abs(value) >= 2147483648 then error("integer overflow", 2) end
+        end
+    end
+    return realFormat(fmt, ...)
+end
+"""
+
+
+def check_large_integer_keys(runtime, addon_ns) -> None:
+    copied = addon_ns.ShareTables.copy(runtime.eval("{ [2147483648] = 1, [9007199254740992] = 2, [-3] = 3, [1.5] = 4 }"))
+    assert sorted(copied.keys()) == ["-3", "1.5", "2147483648", "9007199254740992"], sorted(copied.keys())
+
+
 def load_addon(mode: str, before_addon: str = ""):
     """Loads the stubs for the mode, then `before_addon` (Lua), then the addon files; returns (runtime, globals, addon ns)."""
     runtime = lua51.LuaRuntime(unpack_returned_tuples=True)
@@ -1742,6 +1762,7 @@ def load_addon(mode: str, before_addon: str = ""):
         # Events the real Forever 1.60.1 client did not accept (/mcp probe from 2026-11-15).
         runtime.execute("for _, e in ipairs({ " + ", ".join(f'"{e}"' for e in FOREVER_REJECTED_EVENTS) + " }) do rejectedEvents[e] = true end")
         runtime.execute(localize(mode, FOREVER_STUBS))
+        runtime.execute(INT32_FORMAT_STUB)
         runtime.execute(localize(mode, FOREVER_V4_STUBS))
         runtime.execute(QUEST_SOURCES_STUBS)
         runtime.execute(LEGACY_TREE_STUBS)
@@ -3003,6 +3024,7 @@ def check_sharing() -> None:
 def write_ingame_share(runtime, g, addon_ns, output: Path) -> None:
     """The copy /mcp share builds from the dump just written. The server's parity test compares the file with what
     its own anonymizer makes of the same dump, so the two cannot drift apart."""
+    check_large_integer_keys(runtime, addon_ns)
     text = addon_ns.ShareBlob.json()
     assert isinstance(text, str), text
     shared = json.loads(text)
