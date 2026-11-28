@@ -1,0 +1,22 @@
+{
+  "url": "https://example.test/releases/v0.22.0",
+  "title": "0.22.0",
+  "description": "- Added the community bot\n- Fixed a crash\n\n[Read the full notes](https://example.test/releases/v0.22.0)",
+  "timestamp": "2026-05-01T12:00:00Z",
+  "color": 14254635,
+  "footer": {
+    "text": "Prerelease"
+  },
+  "fields": [
+    {
+      "name": "GitHub",
+      "value": "https://example.test/releases/v0.22.0",
+      "inline": true
+    },
+    {
+      "name": "npm",
+      "value": "https://example.test/npm",
+      "inline": true
+    }
+  ]
+}

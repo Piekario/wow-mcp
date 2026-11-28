@@ -11,6 +11,14 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 - Deployment: `deploy/discord-tickets/` runs Discord Tickets for the community server on k3s (Helm chart with SQLite and its
   own Cloudflare Tunnel, Terraform for the namespace, tunnel, DNS record and Secrets).
+- **Community Discord bot** (`server/cmd/community-bot`, a separate program; the MCP server is unchanged and still makes
+  no network connections). `/character link|show|unlink` shows a character card built from an anonymized dump written by
+  `wow_share_dump` (class, level, item level, talents, professions, gear; never a character, guild or realm name);
+  files posted in the sharing channel are checked by running the anonymizer again, summarized when clean and removed
+  when they are raw dumps; `/coverage` lists which classes, languages and client builds have been shared; new GitHub
+  releases are announced once with their notes, and `/release`, `/faq`, `/install` and `/tool` answer from the project's
+  own texts. Ships with a Dockerfile, an image workflow (`ghcr.io/piekario/wow-mcp-community-bot`) and a Helm chart in
+  `deploy/`. See [docs/COMMUNITY_BOT.md](docs/COMMUNITY_BOT.md). Not yet run against a real Discord server.
 
 ## 0.22.0 (2026-11-28)
 

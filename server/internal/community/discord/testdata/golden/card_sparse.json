@@ -1,0 +1,17 @@
+{
+  "title": "Tomek",
+  "color": 3898845,
+  "footer": {},
+  "fields": [
+    {
+      "name": "Class",
+      "value": "Priest",
+      "inline": true
+    },
+    {
+      "name": "Level",
+      "value": "12",
+      "inline": true
+    }
+  ]
+}

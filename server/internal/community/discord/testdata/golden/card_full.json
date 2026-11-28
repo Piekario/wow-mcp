@@ -1,0 +1,57 @@
+{
+  "title": "Kasia",
+  "color": 3898845,
+  "footer": {
+    "text": "3.3.5 build 12340 · enUS · dump from 2026-01-01"
+  },
+  "fields": [
+    {
+      "name": "Class",
+      "value": "Warlock",
+      "inline": true
+    },
+    {
+      "name": "Race",
+      "value": "Orc",
+      "inline": true
+    },
+    {
+      "name": "Faction",
+      "value": "Horde",
+      "inline": true
+    },
+    {
+      "name": "Level",
+      "value": "80",
+      "inline": true
+    },
+    {
+      "name": "Average item level",
+      "value": "245.4",
+      "inline": true
+    },
+    {
+      "name": "Talents",
+      "value": "12/5/0 Affliction",
+      "inline": true
+    },
+    {
+      "name": "Professions",
+      "value": "Alchemy 375/450"
+    },
+    {
+      "name": "Legacy points",
+      "value": "12 earned, 7 spent",
+      "inline": true
+    },
+    {
+      "name": "Achievements",
+      "value": "1210 points, 133 completed",
+      "inline": true
+    },
+    {
+      "name": "Gear",
+      "value": "Head: Helm of Testing (251)\nBack: Plain Cloak"
+    }
+  ]
+}
