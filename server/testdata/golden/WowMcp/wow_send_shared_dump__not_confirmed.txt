@@ -1,0 +1,5 @@
+# tool wow_send_shared_dump variant=not_confirmed
+# args: {"file":"wow-mcp-dump-hunter-24.json","note":"hi"}
+# isError: true
+--- content[0] ---
+nothing was sent: the player has to read the file and agree first (confirmed=true)

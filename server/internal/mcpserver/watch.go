@@ -70,6 +70,9 @@ func (w *watcher) record() error {
 	if w.cfg.Ledger != nil {
 		w.cfg.Ledger.Record(db, w.cfg.History)
 	}
+	if w.cfg.AutoShare && w.cfg.Shares != nil && w.cfg.Sender != nil {
+		return autoShare(context.Background(), w.cfg, db, w.cfg.Freshness.Now())
+	}
 	return nil
 }
 

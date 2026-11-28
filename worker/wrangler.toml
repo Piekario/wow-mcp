@@ -1,0 +1,24 @@
+name = "wow-mcp-share"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+# Served only on the project's own address; the account's workers.dev name stays off.
+workers_dev = false
+routes = [{ pattern = "share.piekasz.tv", custom_domain = true }]
+
+[vars]
+REPO = "Piekario/wow-mcp"
+LABEL = "shared-dump"
+PROJECT_OWNER = "Piekario"
+PROJECT_NUMBER = "5"
+DAILY_LIMIT = "50"
+FORM_URL = "https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml"
+
+# Created with: npx wrangler@4 kv namespace create SHARES
+[[kv_namespaces]]
+binding = "SHARES"
+id = "a376b9f286a74b158b234fa64931caac"
+
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "1001"
+simple = { limit = 2, period = 60 }

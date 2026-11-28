@@ -18,9 +18,15 @@ func TestShareDirSavesOnlyPlainFileNames(t *testing.T) {
 	if data, _ := os.ReadFile(path); path != filepath.Join(dir, "dump.json") || string(data) != "{}" {
 		t.Errorf("saved %q with %q", path, data)
 	}
+	if data, err := (ShareDir{Dir: dir}).Read("dump.json"); err != nil || string(data) != "{}" {
+		t.Errorf("read %q, %v", data, err)
+	}
 	for _, name := range []string{"", "../escape.json", filepath.Join("sub", "dump.json")} {
 		if _, err := (ShareDir{Dir: dir}).Save(name, nil); err == nil {
 			t.Errorf("%q was accepted as a file name", name)
+		}
+		if _, err := (ShareDir{Dir: dir}).Read(name); err == nil {
+			t.Errorf("%q was accepted as a file name to read", name)
 		}
 	}
 }

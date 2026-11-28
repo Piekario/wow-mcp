@@ -280,7 +280,7 @@ func TestCorruptGoalsFileIsReportedNotOverwritten(t *testing.T) {
 	// The writing tools have no read-only marker; the others do.
 	tools, _ := cs.ListTools(ctx, nil)
 	for _, tl := range tools.Tools {
-		if (tl.Name == "wow_goal_set" || tl.Name == "wow_share_dump") == tl.Annotations.ReadOnlyHint {
+		if (tl.Name == "wow_goal_set" || tl.Name == "wow_share_dump" || tl.Name == "wow_send_shared_dump") == tl.Annotations.ReadOnlyHint {
 			t.Errorf("%s: ReadOnlyHint = %v", tl.Name, tl.Annotations.ReadOnlyHint)
 		}
 	}

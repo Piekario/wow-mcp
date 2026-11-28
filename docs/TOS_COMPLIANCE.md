@@ -68,5 +68,8 @@ and compare them with the code. The project is intended for personal use on your
 - The goals file is changed by a single tool, `wow_goal_set`, and only at the player's request (atomic write: temporary file and rename).
   The server only reads the optional `weights.json` next to it; the player writes it themselves.
 - `wow_share_dump` (and `--share-dump`) writes an anonymized copy of a dump into `--share-dir` (by default `shared` next to
-  the history), only at the player's request. Nothing is uploaded: the player reads the file and attaches it to an issue
-  themselves. See [SHARING_DUMPS.md](SHARING_DUMPS.md).
+  the history), only at the player's request. The player reads the file and attaches it to an issue themselves, or, after
+  reading it, asks for it to be sent: `wow_send_shared_dump` (and `--share-dump --send`, which waits for a typed `yes`)
+  posts that file unchanged to the project's upload endpoint. This is the server's only network connection; it has
+  nothing to do with the game. With `--auto-share`, which the player turns on themselves, the save watcher sends a new
+  dump the same way when it adds something new, at most once a week otherwise. See [SHARING_DUMPS.md](SHARING_DUMPS.md).

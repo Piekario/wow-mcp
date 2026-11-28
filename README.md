@@ -31,7 +31,7 @@ Everything is read-only. The addon uses the official API and clicks nothing in t
 The server opens one text file from the `WTF` directory (`WowMcp.lua` in SavedVariables) and does not touch the game
 process, its memory, network traffic or pixels. The server writes only in its own directory (never in the game directory):
 the dump history with its long history database (`history.db`), an optional log, the goals file (changed only by `wow_goal_set`) and, only when you ask for one, an anonymized copy of a dump
-to share (`wow_share_dump`). It makes no network connections and uploads nothing.
+to share (`wow_share_dump`). Its only network connection sends that copy to the project, and only after you read it and said yes (`wow_send_shared_dump`).
 What the addon and the server do, and what they will never do, is described in [docs/TOS_COMPLIANCE.md](docs/TOS_COMPLIANCE.md).
 That document is a description by the project author, not an approval from Blizzard and not legal advice.
 
@@ -224,6 +224,7 @@ After login (and after every `/reload`) the addon asks the game for play time, l
 | `wow_status` | server and addon versions, file path, list of characters, data age, the player's note, disabled sections and `alerts` (expiring mail and auctions, damaged gear, full bags, slow dump, addon errors) |
 | `wow_doctor` | one diagnostic report: ordered checks (dump file, account, age, addon version, section errors, windows never opened, client language, history) with a fix for each and the next step |
 | `wow_share_dump` | writes an anonymized copy of the dump to a local file (names of the character, realm, guild, friends, group and mail senders replaced or removed; note, macros and mail subjects removed) that you can read and attach to an issue yourself; nothing is uploaded, see [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) |
+| `wow_send_shared_dump` | after you read that file and say yes, sends it to the project, which checks it again and publishes it in a public issue; no GitHub account needed |
 | `wow_character` | level, class, gold, XP, zone and coordinates, `resting`, Hearthstone location (`bindLocation`), professions, talents, note, deaths and PvP (`pvp`: honor, kills, rank) |
 | `wow_quests` | the quest log with objective progress |
 | `wow_bags` | bags, free slots, items |
@@ -383,7 +384,9 @@ The optional `weights.json` file (next to the goals file) sets stat weights for 
 | `--account` (`WOW_ACCOUNT`) | newest dump | pins the account folder under `WTF/Account` when there are several |
 | `--client` (`WOW_CLIENT`) | newest dump | pins the client folder (`_forever_`, `_classic_`, ...) inside the game directory |
 | `--share-dir` | `shared` next to the history | where anonymized dumps are written (`wow_share_dump`, `--share-dump`); a path in the game directory is rejected |
-| `--share-dump` | | writes an anonymized copy of the latest dump, prints what was removed and exits; `--share-character <name>` picks the character. See [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) |
+| `--share-dump` | | writes an anonymized copy of the latest dump, prints what was removed and exits; `--share-character <name>` picks the character; with `--send` it then asks whether to send the file (type `yes`). See [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) |
+| `--auto-share` | off | the server sends a new anonymized dump to the project by itself when it adds something (a new class, client, language, addon version or section) or once a week per character; nobody reads the file before it is published, see [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md#automatic-sharing) |
+| `--share-endpoint` | the project's endpoint | where `--send` and `wow_send_shared_dump` send a shared dump; empty turns sending off |
 | `--check` | | checks the dump file and exits |
 | `--version` | | prints the version and exits |
 
@@ -493,7 +496,7 @@ has no case). A new addon section is a file in `Sections/`, a registry call and 
 1. The addon only reads state through the official API.
 2. No actions in the game without a player click.
 3. The server reads only the file written by the game; it writes only the history, log, goals file (through `wow_goal_set`) and anonymized dumps you ask for (`wow_share_dump`) in its own directory, never in the game directory.
-4. Zero contact with the game process, its memory and network traffic. The server opens no network connection; sharing a dump is a file you attach yourself.
+4. Zero contact with the game process, its memory and network traffic. The server's only network connection sends an anonymized dump you read and agreed to share to the project's upload endpoint.
 
 ## What the addon dumps (v0.10.0)
 

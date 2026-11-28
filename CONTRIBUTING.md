@@ -24,7 +24,8 @@ Questions and ideas that are not yet a concrete request fit better in
 
 No code needed: a dump from a class, faction, client or language nobody has tested yet is one of the most useful
 contributions. `wow_share_dump` (or `wow-mcp --share-dump`) writes an anonymized file on your disk; you read it and attach
-it to a [Share a dump from your class](https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml) issue.
+it to a [Share a dump from your class](https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml) issue, or
+let the server send it for you (`wow_send_shared_dump`, `wow-mcp --share-dump --send`) without a GitHub account.
 [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) lists what is removed and kept and how an accepted dump becomes test data
 in `server/testdata/shared/`.
 
@@ -76,7 +77,8 @@ every test run, against baselines in `server/testdata/architecture/` that may on
   consumer-side interfaces for I/O, functional options for optional settings. No pattern for one case.
 - **A new dump section needs privacy rules.** `wow_share_dump` leaves out every section that is not in `knownSections`
   (`server/internal/sharedump/rules.go`). Add the section there with a rule for each field holding a player's name or
-  free text, and a case in `sharedump_test.go`.
+  free text, and a case in `sharedump_test.go`. Then run `go test ./internal/sharedump -run EndpointFiles -update`: the
+  upload endpoint in `worker/` checks shared dumps with the same rules (`cd worker && npm test`).
 - A new tool is a function in its context, an entry in the matching group in `mcpserver/tools.go` and cases in
   `golden_test.go`. Unit tests live next to the code. Run `gofmt`, `go vet` and `staticcheck` (CI runs all three).
 
