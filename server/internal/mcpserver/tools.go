@@ -163,6 +163,7 @@ func characterOf(a characterArgs) string { return a.Character }
 func (s *service) tools() []tool {
 	return slices.Concat(
 		s.addonFileTools(),
+		s.profiteerTools(),
 		s.statusTools(),
 		s.characterTools(),
 		s.windowTools(),

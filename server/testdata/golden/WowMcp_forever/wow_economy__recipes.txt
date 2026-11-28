@@ -1,0 +1,51 @@
+# tool wow_economy variant=recipes
+# args: {"view":"recipes"}
+# isError: false
+--- content[0] ---
+{
+  "realms": [
+    {
+      "lastScan": "2025-11-17 17:20",
+      "pricesKnown": 2,
+      "realm": ""
+    }
+  ],
+  "recipes": {
+    "recipes": [
+      {
+        "id": 2330,
+        "name": "Minor Healing Potion",
+        "profession": "Alchemy",
+        "realm": ""
+      },
+      {
+        "id": 2963,
+        "name": "Bolt of Linen Cloth",
+        "profession": "Tailoring",
+        "realm": ""
+      },
+      {
+        "id": 3277,
+        "name": "Heavy Linen Bandage",
+        "profession": "Tailoring",
+        "realm": ""
+      }
+    ],
+    "shown": 3,
+    "total": 3
+  },
+  "sessions": 12,
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "sourceNote": "Numbers come from Profiteer's own records (its auction scans and ledger), not from the WowMcp dump: they can differ from wow_auctions and wow_gold_history and are as old as Profiteer's last save.",
+  "view": "recipes"
+}

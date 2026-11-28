@@ -96,8 +96,10 @@ func main() {
 	history := newHistory(*historyDir, *historyKeep, *historyMaxMB, *historyCompressDays)
 
 	sharePath := resolveShareDir(*share.dir, *historyDir)
+	exportPath := resolveOwnDir(*share.exportDir, *historyDir, "exports")
 	err = requireOutsideGame(gameDirs, map[string]string{
 		"goals file (--goals-file)": goalsPath, "directory for shared dumps (--share-dir)": sharePath,
+		"directory for exports (--export-dir)": exportPath,
 	})
 	switch {
 	case err != nil:
@@ -113,6 +115,7 @@ func main() {
 		err = serve(store, history, fresh, goalsPath, func(c *mcpserver.Config) {
 			c.MaxResponseKB = *maxResponseKB
 			withShares(sharePath)(c)
+			withExports(exportPath)(c)
 			c.Sender = newSender(*share.endpoint)
 			c.AutoShare = *share.auto
 		})
@@ -204,6 +207,11 @@ func resolveGoalsFile(flagValue, historyDir string) string {
 // resolveShareDir picks the directory for shared dumps: the given one (a relative path is resolved from the server
 // directory) or "shared" next to the history directory, or in the server directory when there is no history.
 func resolveShareDir(flagValue, historyDir string) string {
+	return resolveOwnDir(flagValue, historyDir, "shared")
+}
+
+// resolveOwnDir is a directory the server writes to: the given one, or name next to the history directory.
+func resolveOwnDir(flagValue, historyDir, name string) string {
 	if flagValue != "" {
 		return storage.ResolveBeside(flagValue, ownDir())
 	}
@@ -214,7 +222,16 @@ func resolveShareDir(flagValue, historyDir string) string {
 	if dir == "" {
 		return ""
 	}
-	return filepath.Join(dir, "shared")
+	return filepath.Join(dir, name)
+}
+
+// withExports gives the server the directory wow_export_csv writes to; "" leaves exporting off.
+func withExports(dir string) func(*mcpserver.Config) {
+	return func(c *mcpserver.Config) {
+		if dir != "" {
+			c.Exports = storage.ShareDir{Dir: dir}
+		}
+	}
 }
 
 // withShares gives the server the directory wow_share_dump writes to; "" leaves sharing off.
@@ -251,12 +268,13 @@ func runShareDump(w io.Writer, store *storage.Store, character, dir string) (str
 
 // shareFlags are the flags of --share-dump and of sending a shared dump.
 type shareFlags struct {
-	dir, character, endpoint *string
-	dump, send, auto         *bool
+	dir, character, endpoint, exportDir *string
+	dump, send, auto                    *bool
 }
 
 func defineShareFlags() shareFlags {
 	return shareFlags{
+		exportDir: flag.String("export-dir", "", "directory for CSV exports (wow_export_csv); defaults to exports next to the history directory (a relative path is resolved from the server directory; never inside the game directory)"),
 		dir: flag.String("share-dir", "",
 			"directory for anonymized dumps (wow_share_dump, --share-dump); defaults to shared next to the history directory (a relative path is resolved from the server directory; never inside the game directory)"),
 		dump: flag.Bool("share-dump", false,
