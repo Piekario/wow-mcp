@@ -478,6 +478,7 @@ has no case). A new addon section is a file in `Sections/`, a registry call and 
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
+- [GitHub project](https://github.com/users/Piekario/projects/5): open work, bugs and what is planned next
 - [ROADMAP.md](ROADMAP.md): plan and rejected ideas
 - [docs/FIRST_RUN.md](docs/FIRST_RUN.md): checklist after deployment
 - [docs/HOW_TO_ASK.md](docs/HOW_TO_ASK.md): example questions for your assistant
