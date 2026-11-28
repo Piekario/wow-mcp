@@ -20,23 +20,34 @@ local FILTERS = { "HARMFUL", "HELPFUL" }
 local lastLines = {} -- npcId -> the joined lines saved last in this session, so a repeated event writes nothing
 
 -- Scans the auras one by one: C_UnitAuras.GetAuraDataByIndex (a table), otherwise UnitAura (spell ID is return 10).
-local function auraByIndex(unit)
+-- seen, when given, collects what the scan met, for /mcp probe.
+local function auraByIndex(unit, seen)
+    local found = false
     for _, filter in ipairs(FILTERS) do
         for i = 1, MAX_AURAS do
             local result = callFirst({ "C_UnitAuras.GetAuraDataByIndex", "UnitAura" }, unit, i, filter)
             if not result or result[1] == nil then break end
             local spellID = result[10]
             if type(result[1]) == "table" then spellID = result[1].spellId end
-            if plain(spellID) == BeastLore.SPELL_ID then return true end
+            spellID = plain(spellID)
+            if seen then
+                seen.count = seen.count + 1
+                if spellID == nil then seen.secret = seen.secret + 1 else seen.spellIDs[#seen.spellIDs + 1] = spellID end
+            end
+            if spellID == BeastLore.SPELL_ID then
+                if not seen then return true end
+                found = true
+            end
         end
     end
-    return false
+    return found
 end
 
--- The direct lookup when the client has it (one call; UNIT_AURA fires often), otherwise the scan.
+-- The direct lookup first (one call; UNIT_AURA fires often). It answers nothing for some units, so no answer
+-- is not "no aura": the scan decides.
 function BeastLore.hasAura(unit)
     local result = callFirst({ "C_UnitAuras.GetUnitAuraBySpellID" }, unit, BeastLore.SPELL_ID)
-    if result then return type(result[1]) == "table" end
+    if result and type(result[1]) == "table" then return true end
     return auraByIndex(unit)
 end
 
@@ -66,6 +77,9 @@ function BeastLore.probeTarget()
     local info = Beasts.unitInfo("target")
     local out = { target = true, npcId = info and info.npcId, name = ns.Compat.firstValue({ "UnitName" }, "target") }
     out.hasAura = BeastLore.hasAura("target")
+    local direct = callFirst({ "C_UnitAuras.GetUnitAuraBySpellID" }, "target", BeastLore.SPELL_ID)
+    out.auras = { count = 0, secret = 0, spellIDs = {}, directLookup = direct and type(direct[1]) or "noFunction" }
+    auraByIndex("target", out.auras)
     if out.hasAura then out.lines = BeastLore.tooltipLines("target") end
     return out
 end

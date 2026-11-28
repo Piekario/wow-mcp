@@ -9,6 +9,11 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Fixed: Beast Lore observations could be missed. When the client's direct aura lookup
+  (`C_UnitAuras.GetUnitAuraBySpellID`) answered nothing for the target, the addon took that as "no aura" and never
+  scanned the target's auras; now the scan decides. Seen with a Hunter in the real client on 2026-11-29: Beast Lore on
+  a beast saved nothing. `/mcp probe` now also records what the aura scan of the target met (`probe.beastLore.auras`),
+  so the next real run shows whether the client hides the aura. Not yet confirmed in the real client.
 - Community bot: three new commands (#22). `/compare user [other]` shows two members' linked characters side by side.
   `/leaderboard [by]` ranks the linked characters by level, achievement points or play time (top 10, equal values share
   a place, a character whose dump lacks the value is left out). `/issue` opens a GitHub issue from a short form; it is
