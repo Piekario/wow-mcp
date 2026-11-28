@@ -5,8 +5,10 @@ package mcpserver
 
 import (
 	"path/filepath"
+	"slices"
 	"testing"
 
+	"wowmcp/internal/game/progress"
 	"wowmcp/internal/ledger"
 	"wowmcp/internal/snapshot"
 	"wowmcp/internal/storage"
@@ -164,4 +166,50 @@ func sameTimes(got, want []int64) bool {
 		}
 	}
 	return true
+}
+
+// A server from before the character id copied the shared history whole to the first character with a new key.
+func TestForeignDumpsLeaveAKeyWithACharacterID(t *testing.T) {
+	dir := t.TempDir()
+	files := storage.NewHistory(dir, 50)
+	long, err := ledger.Open(filepath.Join(dir, "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer long.Close()
+	rogue, warlock := "Ana-6842-00AA11", "Ana-6842-00BB22"
+	for at, class := range map[int64]string{100: "WARLOCK", 200: "WARLOCK", 300: "ROGUE"} {
+		race := map[string]string{"WARLOCK": "Scourge", "ROGUE": "Orc"}[class]
+		for _, key := range []string{"Ana-6842", rogue} {
+			if err := files.Save(key, dumpOf(at, class, race)); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	shared := &snapshot.Database{Characters: map[string]snapshot.Snapshot{"Ana-6842": dumpOf(300, "ROGUE", "Orc")}}
+	long.Record(shared, files)
+	if err := long.Adopt("Ana-6842", rogue, []progress.Span{{After: 0, Until: 300}}); err != nil {
+		t.Fatal(err)
+	}
+
+	db := &snapshot.Database{Characters: map[string]snapshot.Snapshot{
+		rogue: dumpOf(400, "ROGUE", "Orc"), warlock: dumpOf(410, "WARLOCK", "Scourge"),
+	}}
+	for range 2 {
+		adoptFormerKeys(db, files, long)
+		files.Record(db)
+		long.Record(db, files)
+	}
+
+	for key, want := range map[string][]int64{rogue: {300, 400}, warlock: {100, 200, 410}, "Ana-6842": {100, 200, 300}} {
+		kept, _ := files.List(key)
+		if !slices.Equal(kept, want) {
+			t.Errorf("files of %s = %v, want %v", key, kept, want)
+		}
+	}
+	for key, want := range map[string]int{rogue: 2, warlock: 3} {
+		if points, _ := long.Points(key); len(points) != want {
+			t.Errorf("ledger points of %s = %d, want %d", key, len(points), want)
+		}
+	}
 }
