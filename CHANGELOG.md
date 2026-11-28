@@ -18,6 +18,10 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
   are issues #11 (roadmap 4), #12 (104) and #13 (99). Issues opened from the bug, feature and shared dump forms are added
   to the project.
 - `TASKS.md` and `scripts/tasks.py` removed: the project replaces the checklist.
+- The project's board has a Deployed column after Done. On a release tag (not a prerelease) the `Project deployed`
+  workflow runs `scripts/project-deployed.sh`, which moves Done items whose pull request is in the tag to Deployed (an
+  issue counts through the pull requests that closed it). It needs the `PROJECT_TOKEN` secret, a classic token with the
+  `project` scope.
 - **Community Discord bot** (`server/cmd/community-bot`, a separate program; the MCP server is unchanged and still makes
   no network connections). `/character link|show|unlink` shows a character card built from an anonymized dump written by
   `wow_share_dump` (class, level, item level, talents, professions, gear; never a character, guild or realm name);

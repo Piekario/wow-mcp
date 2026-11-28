@@ -1,0 +1,30 @@
+# On a release tag, moves Done items of the GitHub project whose pull requests are in the tag to Deployed.
+# The default token cannot edit a user's project, so this needs the PROJECT_TOKEN secret (a classic token with the
+# `project` scope); without it the job only prints a notice.
+name: Project deployed
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '!v*-*'
+
+permissions:
+  contents: read
+
+jobs:
+  deployed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Move released items to Deployed
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::PROJECT_TOKEN is not set, the project was not updated"
+            exit 0
+          fi
+          scripts/project-deployed.sh "$GITHUB_REF_NAME"
