@@ -1,0 +1,21 @@
+name = "wow-mcp-share"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+REPO = "Piekario/wow-mcp"
+LABEL = "shared-dump"
+PROJECT_OWNER = "Piekario"
+PROJECT_NUMBER = "5"
+DAILY_LIMIT = "50"
+FORM_URL = "https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml"
+
+# npx wrangler@4 kv namespace create SHARES
+[[kv_namespaces]]
+binding = "SHARES"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "1001"
+simple = { limit = 2, period = 60 }

@@ -4,8 +4,8 @@ wow-mcp reads whatever the game client gives the addon, and that differs between
 languages. Only a Hunter and a Warlock on an English WoW: Forever client have been checked in the real game. A dump from
 your character lets every later change be tested against your class too.
 
-Sharing is your decision and your own step. The server **never uploads anything and makes no network connection**; it only
-writes a file on your disk.
+Sharing is your decision. Making the file only writes it on your disk. Nothing leaves your computer until you have read
+it and said yes: then you either attach it to an issue yourself or let the server send it for you (no GitHub account needed).
 
 ## How
 
@@ -23,8 +23,29 @@ writes a file on your disk.
 3. The answer names the file, for example `shared/wow-mcp-dump-warlock-31-enUS-20261124-161500.json`, next to the server's
    history directory (`--share-dir` changes the place; a path inside the game directory is rejected).
 4. **Open the file and read it.** It is plain JSON.
-5. Attach it to a new [Share a dump from your class](https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml)
-   issue. The issue is public.
+5. Share it in one of two ways. Either way the result is public.
+   - **Send it from the server:** tell your assistant you read the file and want it sent (`wow_send_shared_dump`), or
+     run `wow-mcp --share-dump --send`, which asks you to type `yes` after writing the file. See
+     [Sending without a GitHub account](#sending-without-a-github-account).
+   - **Attach it yourself** to a new [Share a dump from your class](https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml)
+     issue. This always works, also when sending fails.
+
+## Sending without a GitHub account
+
+The server sends the file exactly as it is on your disk to the project's upload endpoint (`--share-endpoint`; an empty
+value turns sending off). It is the only network connection the server ever makes, and only on your explicit yes. The
+endpoint ([`worker/`](../worker) in this repository, a Cloudflare Worker):
+
+- checks the anonymization again with the same rules the server used (`worker/src/rules.json` is generated from
+  `server/internal/sharedump`), and refuses a file with a known section missing its rules, a name that is not an alias,
+  a note or macro body that was not removed, a realm field or a player GUID;
+- accepts at most 5 MB, two dumps a minute from one address and a fixed number a day in total, and answers a file sent
+  twice with the first issue;
+- publishes the file as a gist, opens a `shared-dump` issue that links it (with your optional note, quoted) and adds it
+  to the project board, then answers with the issue address.
+
+Nothing else is stored: the endpoint keeps only a hash of each file (30 days, to spot a repeat) and a daily counter.
+Your IP address is used for the per-minute limit and is not saved.
 
 ## From inside the game: the client report
 

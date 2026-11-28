@@ -96,6 +96,10 @@ func goldenCases() []goldenCase {
 	add(tcs("wow_status", "default", args{}))
 	add(characterVariants("wow_doctor")...)
 	add(characterVariants("wow_share_dump")...)
+	add(
+		tc("wow_send_shared_dump", "not_confirmed", args{"file": "wow-mcp-dump-hunter-24.json", "note": "hi"}),
+		tc("wow_send_shared_dump", "confirmed_sending_off", args{"file": "wow-mcp-dump-hunter-24.json", "confirmed": true}),
+	)
 	for _, n := range []string{"wow_character", "wow_quests", "wow_bags", "wow_equipment", "wow_spells", "wow_pet", "wow_trainer"} {
 		add(characterVariants(n)...)
 	}

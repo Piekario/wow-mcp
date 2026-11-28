@@ -14,6 +14,14 @@ type ShareDir struct {
 	Dir string
 }
 
+// Read returns a file written by Save, so the player can send exactly what they read. The name must be a bare file name.
+func (d ShareDir) Read(name string) ([]byte, error) {
+	if name == "" || filepath.Base(name) != name {
+		return nil, fmt.Errorf("%q is not a plain file name", name)
+	}
+	return readLimited(filepath.Join(d.Dir, name), MaxDumpBytes)
+}
+
 // Save writes one file into the directory and returns its full path. The name must be a bare file name.
 func (d ShareDir) Save(name string, data []byte) (string, error) {
 	if name == "" || filepath.Base(name) != name {

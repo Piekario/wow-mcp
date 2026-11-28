@@ -7,6 +7,18 @@ errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section error
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
 based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
 
+## Unreleased
+
+- **Added**
+  - Sending a shared dump without a GitHub account. After the player read the file `wow_share_dump` wrote and said yes,
+    the new tool `wow_send_shared_dump` (`confirmed=true`, an optional `note`) or `wow-mcp --share-dump --send` (asks to
+    type `yes`) posts that file unchanged to the project's upload endpoint (`--share-endpoint`; empty turns sending off).
+    It is the server's only network connection and the only open-world tool. The endpoint (`worker/`, a Cloudflare
+    Worker) checks the anonymization again with the server's own rules (`worker/src/rules.json`, generated and compared
+    by `go test ./internal/sharedump`), accepts at most 5 MB, two dumps a minute from one address and a daily total,
+    answers a repeated file with the first issue, publishes the file as a gist, opens a `shared-dump` issue and adds it
+    to the project board. When sending fails, the answer points to the issue form, which stays as it was.
+
 ## 0.22.0 (2026-11-28)
 
 Pet food the client checks, where to tame missing ranks, and class buffs by spell ID, for the addon and the server

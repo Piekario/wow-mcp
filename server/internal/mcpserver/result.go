@@ -58,3 +58,10 @@ func ownFileAdder(title string) *mcp.ToolAnnotations {
 	closedWorld, destructive := false, false
 	return &mcp.ToolAnnotations{Title: title, ReadOnlyHint: false, DestructiveHint: &destructive, IdempotentHint: true, OpenWorldHint: &closedWorld}
 }
+
+// publisher marks a tool that sends something the player agreed to out of the server: it changes nothing locally,
+// and sending the same file again is answered with the earlier result.
+func publisher(title string) *mcp.ToolAnnotations {
+	openWorld, destructive := true, false
+	return &mcp.ToolAnnotations{Title: title, ReadOnlyHint: false, DestructiveHint: &destructive, IdempotentHint: true, OpenWorldHint: &openWorld}
+}

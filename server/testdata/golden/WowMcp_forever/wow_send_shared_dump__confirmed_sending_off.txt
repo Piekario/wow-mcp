@@ -1,0 +1,5 @@
+# tool wow_send_shared_dump variant=confirmed_sending_off
+# args: {"confirmed":true,"file":"wow-mcp-dump-hunter-24.json"}
+# isError: true
+--- content[0] ---
+sending is disabled (--share-endpoint is empty); attach the file to the issue form instead: https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml

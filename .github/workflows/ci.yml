@@ -1,4 +1,4 @@
-# CI: server tests (Go, three operating systems), addon tests (Lua), shell script lint and the Windows installer test.
+# CI: server tests (Go, three operating systems), upload endpoint tests (Node), addon tests (Lua), shell script lint and the Windows installer test.
 name: CI
 
 on:
@@ -31,6 +31,19 @@ jobs:
         run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
       - name: 'go test (with the race detector: tool calls may run concurrently)'
         run: go test -race ./...
+
+  worker:
+    name: Upload endpoint (Worker)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
 
   addon:
     name: Addon (Lua)

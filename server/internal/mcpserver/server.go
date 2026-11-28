@@ -52,6 +52,7 @@ type Config struct {
 	Weights       items.WeightsStore // nil = no weights file (wow_compare_item)
 	Shares        Shares             // nil = sharing disabled (wow_share_dump returns an error)
 	ShareDir      string             // shown in wow_status
+	Sender        Sender             // nil = sending disabled (wow_send_shared_dump returns an error)
 	// MaxResponseKB caps the size of one tool answer (flag --max-response-kb); bigger answers become a compact
 	// envelope with a narrowing hint. 0 = no cap.
 	MaxResponseKB int
@@ -63,7 +64,7 @@ const instructions = "The tools read World of Warcraft: Forever character state 
 	"If a tool errors, returns nothing or the data looks wrong, call wow_doctor (or wow_status) first. " +
 	"An answer over the size limit comes back as {truncated: true, hint, topLevel, partial}: follow the hint and ask for less. " +
 	"Tools: " +
-	"status and version: wow_status (also alerts: mail, auctions, gear, bags and which account was read), wow_doctor (the first thing to call when something looks wrong: ordered checks with fixes), wow_section (any section, big ones in pieces with path and limit), wow_share_dump (only when the player asks: writes an anonymized copy of the dump to a local file they can review and attach to an issue themselves; nothing is uploaded); " +
+	"status and version: wow_status (also alerts: mail, auctions, gear, bags and which account was read), wow_doctor (the first thing to call when something looks wrong: ordered checks with fixes), wow_section (any section, big ones in pieces with path and limit), wow_share_dump (only when the player asks: writes an anonymized copy of the dump to a local file they can review; nothing is uploaded), wow_send_shared_dump (only after the player read that file and said yes: sends it to the project, which publishes it in a public issue); " +
 	"character: wow_character (with the player's note and deaths), wow_equipment, wow_bags, wow_spells, wow_talents, wow_legacy (Legacy perks, points and challenges), wow_achievements (points, dates, closest to done), wow_statistics (the game's counters), wow_collections (titles, mounts, companions), " +
 	"wow_reputation, wow_pet (also missing ranks, training point plan and stable), wow_quests; " +
 	"windows from the last visit: wow_trainer and wow_vendor (optionally npc: up to 10 remembered), wow_bank, wow_mail, wow_auctions, wow_recipes; " +
@@ -80,7 +81,7 @@ const instructions = "The tools read World of Warcraft: Forever character state 
 	"Ready-made prompts: session_plan, trainer_shopping, what_to_sell, gear_upgrades, session_summary, account_overview, " +
 	"profession_progress, talent_planning, what_to_auction, dungeon_finder, before_logout, first_run, pet_care, week_in_game. " +
 	"Answer in the user's language and keep in-game names (items, spells, zones) in English. " +
-	"The server performs no actions in the game; it writes only in its own directory: the snapshot history, the goals file (wow_goal_set) and anonymized dumps (wow_share_dump). It makes no network connections."
+	"The server performs no actions in the game; it writes only in its own directory: the snapshot history, the goals file (wow_goal_set) and anonymized dumps (wow_share_dump). Its only network connection is wow_send_shared_dump, on the player's explicit request."
 
 func New(cfg Config) *mcp.Server {
 	server := mcp.NewServer(&mcp.Implementation{Name: cfg.Name, Version: cfg.Version}, &mcp.ServerOptions{

@@ -96,10 +96,13 @@ func TestArchitectureAnonymizerIsPure(t *testing.T) {
 	}
 }
 
-// TestArchitectureNoNetwork: the server reads local files and talks MCP over stdio; none of its own packages may
-// open a network connection.
+// TestArchitectureNoNetwork: the server reads local files and talks MCP over stdio; the only package that may open a
+// network connection is the upload client, which sends a shared dump after the player agreed.
 func TestArchitectureNoNetwork(t *testing.T) {
 	for _, f := range productionFiles(t, ".") {
+		if strings.HasPrefix(filepath.ToSlash(f.path), "internal/shareupload/") {
+			continue
+		}
 		for _, spec := range f.ast.Imports {
 			path, _ := strconv.Unquote(spec.Path.Value)
 			if path == "net" || (strings.HasPrefix(path, "net/") && path != "net/url") {
