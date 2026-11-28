@@ -102,3 +102,22 @@ func TestScoreSlotsPicksBestWeightedSlot(t *testing.T) {
 		t.Errorf("ignored: %v", r.Ignored)
 	}
 }
+
+func TestOneHanderWithoutDualWieldIsComparedWithTheMainHandOnly(t *testing.T) {
+	hatchet := Item{EquipLoc: "INVTYPE_WEAPON", Slot: "mainHand", HasSlot: true, Weapon: WeaponNumbers{DPS: 2, HasDPS: true}}
+	tomahawk := Item{EquipLoc: "INVTYPE_WEAPON", Weapon: WeaponNumbers{DPS: 3.8, HasDPS: true}, HasTooltip: true}
+	buyer := Buyer{Level: 6, Equipped: []Item{hatchet}, Arms: Arms{SpellsKnown: true}}
+
+	o := buyer.Assess(tomahawk, 0, false)
+	if o.VsEquipped == nil || o.VsEquipped.Slot != "mainHand" || o.VsEquipped.Delta[StatDPS] != 1.8 {
+		t.Errorf("without Dual Wield the gain is over the main hand: %+v", o.VsEquipped)
+	}
+	buyer.Arms.DualWield = true
+	if o := buyer.Assess(tomahawk, 0, false); o.VsEquipped.Slot != "offHand" || o.VsEquipped.Delta[StatDPS] != 3.8 {
+		t.Errorf("with Dual Wield the empty off hand is the bigger gain: %+v", o.VsEquipped)
+	}
+	blade := Item{EquipLoc: "INVTYPE_WEAPONOFFHAND"}
+	if _, bar := (Arms{SpellsKnown: true}).Fit(blade, Gear{}.Compare(blade)); bar != NeedsDualWield {
+		t.Errorf("an off-hand weapon without Dual Wield: bar %v", bar)
+	}
+}

@@ -9,6 +9,21 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Fixed: `wow_quest_rewards` ranks weapon rewards by what the character can wield today. Stat weights that name none
+  of the stats a reward changes (a level 4 Rogue's rewards differ only in DPS, the weights only know agility) used to
+  score every weapon 0, so the highest vendor value won; such a reward is now scored by item level and DPS against the
+  equipped weapon (`scoreBasis` says so) and ranks below rewards the weights confirm. A one-handed weapon is compared
+  with the off hand only when the dump shows Dual Wield (spell 674, or a weapon already worn there); an off-hand-only
+  weapon without it and a weapon whose skill line the character has not trained are not recommended and say why. A
+  dump without spells or weapon skills bars nothing. `wow_vendor`, `wow_auctions` and `wow_compare_item` use the same
+  off-hand rule (a vendor's one-handed weapon was compared with the empty off hand of a Rogue without Dual Wield: +3.8
+  DPS instead of +1.8 over the main hand); `wow_compare_item` adds `wieldNote` when the character cannot wield the
+  weapon yet.
+- Fixed: `weights.json` no longer gives one character's weights to its namesakes. An entry under the bare name (or
+  `Name-<realm number>`) matched every same-named character, so in Forever a Rogue was scored with the Warlock's
+  weights. An entry under the full character key now wins; an entry under a name still works while one character of
+  the dump has that name, and is skipped when several do: the class entry applies and `weightsNote` names the key to
+  rename the entry to.
 - Fixed: same-named characters of one realm shared one dump and one history. Forever shows every character of an account
   under the same name (`UnitName` gives `Piekasz` for `Piekasz Forever`, `Piekasz Bank` and `Piekasz Ii`; real
   client, 2026-11-25; on 2026-11-28 a Rogue had replaced a Warlock in the dump), so the key `Name-<realm number>` of 0.20.0 to 0.22.0 was the same for all of them: the character that

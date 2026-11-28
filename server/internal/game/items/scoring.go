@@ -11,7 +11,8 @@ import (
 )
 
 // SlotScores is the weighted score of each slot comparison (Scores[i] belongs to the i-th comparison).
-// A weights file that cannot be used leaves only Note; no weights at all leaves everything empty.
+// A weights file that cannot be used leaves only Note; a skipped file entry leaves Note next to the weights that
+// were used instead; no weights at all leaves everything empty.
 type SlotScores struct {
 	Weights  Weights
 	Source   string
@@ -32,13 +33,10 @@ func scoreSlots(cmp []SlotComparison, s snapshot.Snapshot, q CompareQuery, sc Sc
 	if err != nil {
 		return SlotScores{}, err
 	}
-	if note != "" {
+	if len(weights) == 0 {
 		return SlotScores{Note: note}, nil
 	}
-	if len(weights) == 0 {
-		return SlotScores{}, nil
-	}
-	r := SlotScores{Weights: weights, Source: source, Best: math.Inf(-1)}
+	r := SlotScores{Weights: weights, Source: source, Note: note, Best: math.Inf(-1)}
 	ignored := map[string]bool{}
 	for _, c := range cmp {
 		score, unweighted := weights.score(c.Delta)
