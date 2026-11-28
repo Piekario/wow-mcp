@@ -45,6 +45,8 @@ var migrations = []string{
 		channel_id TEXT PRIMARY KEY,
 		message_id TEXT NOT NULL
 	)`,
+	// NULL for samples recorded before posts were removed from the channel.
+	`ALTER TABLE samples ADD COLUMN dump BLOB`,
 }
 
 // Store is safe for concurrent use; all access goes through one connection.

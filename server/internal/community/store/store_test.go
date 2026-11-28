@@ -189,3 +189,18 @@ func TestBoardMessageIsReplacedPerChannel(t *testing.T) {
 		t.Errorf("id=%q found=%v err=%v", id, found, err)
 	}
 }
+
+func TestSampleKeepsThePostedDump(t *testing.T) {
+	s, err := Open(":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if err := s.RecordSample(ctx, app.SharedSample{Key: "a", Dump: []byte("dump"), Identity: identity("Mage", 10)}); err != nil {
+		t.Fatal(err)
+	}
+	var dump []byte
+	if err := s.db.QueryRowContext(ctx, `SELECT dump FROM samples WHERE key = 'a'`).Scan(&dump); err != nil || string(dump) != "dump" {
+		t.Errorf("dump=%q err=%v", dump, err)
+	}
+}

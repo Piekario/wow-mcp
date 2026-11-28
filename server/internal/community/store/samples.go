@@ -12,15 +12,15 @@ import (
 	"wowmcp/internal/sharedump"
 )
 
-// RecordSample counts a posted dump once: a key that is already stored is left as it was.
+// RecordSample stores a posted dump once: a key that is already stored is left as it was.
 func (s *Store) RecordSample(ctx context.Context, sample app.SharedSample) error {
 	identity, err := json.Marshal(sample.Identity)
 	if err != nil {
 		return err
 	}
 	_, err = s.db.ExecContext(ctx,
-		`INSERT OR IGNORE INTO samples (key, identity, recorded_at) VALUES (?, ?, ?)`,
-		sample.Key, string(identity), time.Now().Unix())
+		`INSERT OR IGNORE INTO samples (key, identity, dump, recorded_at) VALUES (?, ?, ?, ?)`,
+		sample.Key, string(identity), sample.Dump, time.Now().Unix())
 	return err
 }
 

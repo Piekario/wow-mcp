@@ -35,6 +35,7 @@ type fakeSession struct {
 	statuses  []string
 	boardEdit []*discordgo.MessageEdit
 	editErr   error
+	deleteErr error
 	pinned    []string
 }
 
@@ -106,6 +107,9 @@ func (f *fakeBoard) SaveBoardMessage(_ context.Context, ch, id string) error {
 }
 
 func (f *fakeSession) ChannelMessageDelete(ch, id string, _ ...discordgo.RequestOption) error {
+	if f.deleteErr != nil {
+		return f.deleteErr
+	}
 	f.order = append(f.order, "delete")
 	f.deleted = append(f.deleted, ch+"/"+id)
 	return nil

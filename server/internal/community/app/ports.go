@@ -21,9 +21,11 @@ type LinkedCharacter struct {
 	LinkedAt time.Time
 }
 
-// SharedSample records that a dump was posted for sharing; Key identifies the post so it is counted once.
+// SharedSample is a dump posted for sharing; Key identifies the post so it is counted once. Dump is the
+// anonymized file, kept because the post itself is removed from the channel.
 type SharedSample struct {
 	Key      string
+	Dump     []byte
 	Identity sharedump.Identity
 }
 
