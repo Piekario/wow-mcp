@@ -9,6 +9,10 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- `/mcp share` shows one thing to copy instead of two: the address `https://share.piekasz.tv/#<text>` with the anonymized
+  dump after the `#`. The page moves that text into its box (a browser sends the part after `#` nowhere, so the dump
+  still reaches the endpoint only when the player presses Share) and removes it from the address. A pasted address is
+  accepted in the box as well, for a browser that refuses an address of about 100 kB.
 - **Sharing a dump from inside the game** (#21). `/mcp share` now shows the address of the sharing page
   (<https://share.piekasz.tv>) and, in a second box, the last dump as a text to paste there: anonymized in the game by
   the server's rules (`ShareRules.lua` is generated from `server/internal/sharedump`), written as JSON, compressed with

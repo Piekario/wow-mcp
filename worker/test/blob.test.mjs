@@ -19,6 +19,11 @@ test("raw deflate, zlib and gzip decode to the same dump that passes validate", 
   }
 });
 
+test("a pasted page address is cut down to its text", async () => {
+  const blob = blobOf(deflateRawSync(raw));
+  assert.deepEqual(await decodeBlob(`https://share.piekasz.tv/#${blob}`, MAX), sample);
+});
+
 test("whitespace and line breaks anywhere are tolerated", async () => {
   const body = blobOf(deflateRawSync(raw)).slice(12, -1).replace(/(.{20})/g, "$1\n ");
   assert.deepEqual(await decodeBlob(`\n  WowMcp Dump1!${body} !\n`, MAX), sample);

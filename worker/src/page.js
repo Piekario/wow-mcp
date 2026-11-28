@@ -25,10 +25,10 @@ export const page = `<!doctype html>
 <body>
 <main>
 <h1>Share a WowMcp dump</h1>
-<p>The text the game gives you with <code>/mcp share</code> is an anonymized dump: your character, realm, guild and other players' names are replaced in the game.
+<p>The address the game gives you with <code>/mcp share</code> holds an anonymized dump: your character, realm, guild and other players' names are replaced in the game.
 This page checks that again before anything is published, and the result becomes a public issue in the wow-mcp project on GitHub.</p>
 <form id="form">
-  <label for="blob">Text from the game</label>
+  <label for="blob">Text from the game (filled in when you opened the address from the game; you can also paste it here)</label>
   <textarea id="blob" required spellcheck="false" autocomplete="off"></textarea>
   <label for="note">Note (optional)</label>
   <input id="note" maxlength="1000" autocomplete="off">
@@ -73,6 +73,16 @@ function failed(data) {
   }
   if (data.form) parts.push(link(data.form, "Use the issue form instead"));
   show("bad", ...parts);
+}
+
+// The dump arrives after the # of the address, which the browser does not send anywhere. It is moved into the
+// box and taken out of the address, so the long text does not stay in the history entry.
+if (location.hash.length > 1) {
+  const unescaped = location.hash.slice(1).replace(/%([0-9A-Fa-f]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+  document.getElementById("blob").value = unescaped;
+  history.replaceState(null, "", location.pathname);
+  show("", text("span", "Your dump from the game is filled in. Add a note if you like and press Share."));
+  send.focus();
 }
 
 form.addEventListener("submit", async (event) => {

@@ -65,21 +65,23 @@ Your IP address is used for the per-minute limit and is not saved.
 
 ## From inside the game
 
-`/mcp share` opens a window laid out like QuestieTrace's export window: two boxes to copy, a few counters (sections
+`/mcp share` opens a window laid out like QuestieTrace's export window: one address to copy, a few counters (sections
 in the dump, addon errors, dump time, client API functions listed) and the buttons "I reported this" and "Close".
 
-1. Copy the address in the first box (click it, Ctrl+C) and open it in your browser: <https://share.piekasz.tv>.
-2. Copy the text in the second box (click it, Ctrl+A, Ctrl+C) and paste it on that page, add a note if you like, and
-   press Share.
+Copy the address (click it, Ctrl+A, Ctrl+C) and paste it into the address bar of your browser. The sharing page
+(<https://share.piekasz.tv>) opens with your dump already in its box: add a note if you like and press Share. The
+address is long (about 100 kB) because the dump is in it, after the `#`. A browser never sends that part of an
+address to a server, so nothing leaves your computer until you press Share. If your browser refuses such a long
+address, open the page and paste the same text into its box.
 
-The text is your last saved dump, anonymized inside the game by the same rules the server uses (the addon's
+The text after the `#` is your last saved dump, anonymized inside the game by the same rules the server uses (the addon's
 `ShareRules.lua` is generated from `server/internal/sharedump`, and a test requires both to make the same of the same
 dump), written as JSON, compressed by the client and encoded in base64. It starts with `WowMcpDump1!` and ends with
 `!`, so one that was cut short is refused. To stay small enough to paste it leaves out the quest database (`questDb`),
 the event log (`eventLog`) and the auction house price list (`auctions.prices`). The page hands the text to the same
 upload endpoint as [sending from the server](#sending-without-a-github-account): it is unpacked, checked again and
-published as an issue. The addon itself cannot send anything or open a browser: it shows the two texts and you copy
-them.
+published as an issue. The addon itself cannot send anything or open a browser: it shows the address and you copy
+it.
 
 ### The client report (the fallback)
 

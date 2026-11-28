@@ -2916,7 +2916,7 @@ def check_sharing() -> None:
     assert not [f for f in g.frames.values() if f.frameName == "WowMcpShareWindow"], "the reminder opens nothing"
     assert g.linkHandlers["wowmcp"]("wowmcp:share:open", "[Click here]") == 2
     window = [f for f in g.frames.values() if f.frameName == "WowMcpShareWindow"][0]
-    assert window.shown is True and window.dumpBox.shown is False, "no compression in this client: the issue form alone"
+    assert window.shown is True
     address = str(window.addressBox.fixedText)
     base = "https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml&title=Client%20report%3A%20HUNTER%2C%20enUS%2C%20build%2070938&report="
     assert address.startswith(base + "WowMcp%3A1%21%0A"), address[:300]
@@ -3029,8 +3029,8 @@ def write_ingame_share(runtime, g, addon_ns, output: Path) -> None:
         assert str(addon_ns.ShareBlob.base64(data)) == base64.b64encode(data).decode(), data
     g.SlashCmdList["WOWMCP"]("share")
     window = [f for f in g.frames.values() if f.frameName == "WowMcpShareWindow"][0]
-    assert str(window.addressBox.fixedText) == "https://share.piekasz.tv" and str(window.dumpBox.fixedText) == blob
-    assert window.dumpBox.shown is True and "paste it on that page" in str(window.introText.label)
+    assert str(window.addressBox.fixedText) == "https://share.piekasz.tv/#" + blob, "one thing to copy"
+    assert "you only press Share" in str(window.introText.label)
     window.shown = False
     runtime.execute("C_EncodingUtil = nil; Enum.CompressionMethod = nil")
 
