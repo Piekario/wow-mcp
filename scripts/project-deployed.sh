@@ -21,10 +21,9 @@ merge_commits() {
   if [ "$kind" = PullRequest ]; then
     gh pr view "$n" -R "$repo" --json mergeCommit --jq '.mergeCommit.oid // empty'
   else
-    gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){ repository(owner:$o,name:$r){ issue(number:$n){
-      closedByPullRequestsReferences(first:10){ nodes { mergeCommit { oid } } } } } }' \
-      -f o="${repo%/*}" -f r="${repo#*/}" -F n="$n" \
-      --jq '.data.repository.issue.closedByPullRequestsReferences.nodes[].mergeCommit.oid // empty'
+    for pr in $(gh issue view "$n" -R "$repo" --json closedByPullRequestsReferences --jq '.closedByPullRequestsReferences[].number'); do
+      merge_commits PullRequest "$pr"
+    done
   fi
 }
 
