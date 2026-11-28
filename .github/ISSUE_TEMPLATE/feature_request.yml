@@ -1,6 +1,7 @@
 name: Suggest a feature
 description: An idea for a new tool, prompt or addon data. A few short fields, no technical knowledge needed.
 labels: [enhancement]
+projects: ["Piekario/5"]
 body:
   - type: markdown
     attributes:
