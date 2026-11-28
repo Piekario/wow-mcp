@@ -55,6 +55,9 @@ func Dede(t *testing.T) snapshot.Snapshot { return load(t, "WowMcp_dede.lua") }
 // Modern returns the snapshot with classic talent trees and the classic auction house.
 func Modern(t *testing.T) snapshot.Snapshot { return load(t, "WowMcp.lua") }
 
+// Legacy returns the snapshot from a client with only the classic global API functions.
+func Legacy(t *testing.T) snapshot.Snapshot { return load(t, "WowMcp_legacy.lua") }
+
 // At is a freshness policy with the clock set to ForeverDumpedAt + age.
 func At(age time.Duration) snapshot.Freshness {
 	return snapshot.Freshness{

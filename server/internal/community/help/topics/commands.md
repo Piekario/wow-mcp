@@ -10,7 +10,7 @@
 - `/mcp loot [dungeon]`: what the bosses drop, from the Encounter Journal; only when you type it
 - `/mcp off <section>` and `/mcp on <section>`: stop or resume collecting a section
 - `/mcp probe`: client API diagnostics, useful when reporting a bug
-- `/mcp share`: a short client report in one address to copy
+- `/mcp share`: the sharing page address and an anonymized copy of your dump to paste there
 - `/mcp panel`, `/mcp minimap on` or `off`, `/mcp compact on` or `off`: the panel and its button
 - `/mcp options`: the WowMcp settings page
 - `/mcp help`: the list of commands

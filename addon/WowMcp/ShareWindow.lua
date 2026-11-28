@@ -1,20 +1,25 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- Copyright (C) 2026 Piekasz (GitHub: Piekario). Author attribution must be kept: see NOTICE.
 
--- The sharing window (/mcp share), laid out like QuestieTrace's export window: one box to copy, a few counters and
--- two buttons. The box holds the address of the issue form with the client report already in it, so the player
--- copies one thing and the form opens filled in. It only shows text: the addon sends
--- nothing anywhere, and the game gives it no way to.
+-- The sharing window (/mcp share), laid out like QuestieTrace's export window: boxes to copy, a few counters and
+-- two buttons. The first box holds the address of the sharing page and the second the anonymized dump to paste
+-- there. A client that cannot build that text gets the address of the issue form with the client report already
+-- in it instead. It only shows text: the addon sends nothing anywhere, and the game gives it no way to.
 
 local _, ns = ...
-local ShareReport, chat = ns.ShareReport, ns.chat
+local ShareReport, ShareBlob, chat = ns.ShareReport, ns.ShareBlob, ns.chat
 
 local ShareWindow = {}
 ns.ShareWindow = ShareWindow
 
 local FRAME_NAME = "WowMcpShareWindow"
-local WIDTH, HEIGHT, MARGIN = 560, 220, 16
-local INTRO = "Copy the address above (click it, Ctrl+C) and open it in your browser: the issue form opens with the report"
+local WIDTH, HEIGHT, MARGIN = 560, 262, 16
+local PAGE_INTRO = "Copy the address (click it, Ctrl+C) and open it in your browser. Then copy the text in the second box"
+    .. " (click it, Ctrl+A, Ctrl+C) and paste it on that page. The text is your last dump with character, realm, guild"
+    .. " and player names replaced and everything people wrote removed; the page checks that again and publishes it as"
+    .. " an issue of the wow-mcp project. An addon cannot open a browser or send anything itself."
+    .. " Reminder off: /mcp share off"
+local FORM_INTRO = "Copy the address above (click it, Ctrl+C) and open it in your browser: the issue form opens with the report"
     .. " already filled in, and you only press Submit. An addon cannot open a browser itself. The report tells the"
     .. " project how the addon works for your class, client and language. Character, realm, guild and player names"
     .. " are never included, and neither are items or gold. Reminder off: /mcp share off"
@@ -115,14 +120,23 @@ local function create()
     f:SetScript("OnDragStart", function(self) self:StartMoving() end)
     f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
     addBackdrop(f)
-    addText(f, "GameFontNormal", -12, "WowMcp: share a client report")
+    addText(f, "GameFontNormal", -12, "WowMcp: share with the project")
     f.addressBox = addCopyBox(f, -34)
-    addText(f, "GameFontHighlightSmall", -62, INTRO)
-    f.countersText = addText(f, "GameFontHighlight", -124)
+    f.dumpBox = addCopyBox(f, -60)
+    f.introText = addText(f, "GameFontHighlightSmall", -88)
+    f.countersText = addText(f, "GameFontHighlight", -166)
     addButtons(f)
     closeOnEscape()
     f:Hide()
     return f
+end
+
+-- With the dump text: the page address and the text. Without it: the issue form address alone.
+local function showCopies(f, dumpText)
+    setFixedText(f.addressBox, dumpText and ShareBlob.PAGE_URL or ShareReport.url())
+    setFixedText(f.dumpBox, dumpText or "")
+    if dumpText then f.dumpBox:Show() else f.dumpBox:Hide() end
+    f.introText:SetText(dumpText and PAGE_INTRO or FORM_INTRO)
 end
 
 -- Shows the window with a fresh report. Returns false when the client could not build it; the report address
@@ -136,7 +150,7 @@ function ShareWindow.open()
         chat("Could not open the sharing window in this client. The form is at " .. ShareReport.ISSUE_URL)
         return false
     end
-    setFixedText(window.addressBox, ShareReport.url())
+    showCopies(window, ShareBlob.text())
     window.countersText:SetText(countersText())
     window:Show()
     window.addressBox:SetFocus()

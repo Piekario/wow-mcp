@@ -10,9 +10,12 @@ Usage: python3 run_addon.py <modern|legacy|forever> <output_file>
        python3 run_addon.py lifecycle   (only the lifecycle from the real game; CB_ADDON_DIR = another addon copy)
 """
 
+import base64
+import json
 import os
 import sys
 import re
+import zlib
 import urllib.parse
 from pathlib import Path
 
@@ -2913,7 +2916,7 @@ def check_sharing() -> None:
     assert not [f for f in g.frames.values() if f.frameName == "WowMcpShareWindow"], "the reminder opens nothing"
     assert g.linkHandlers["wowmcp"]("wowmcp:share:open", "[Click here]") == 2
     window = [f for f in g.frames.values() if f.frameName == "WowMcpShareWindow"][0]
-    assert window.shown is True
+    assert window.shown is True and window.dumpBox.shown is False, "no compression in this client: the issue form alone"
     address = str(window.addressBox.fixedText)
     base = "https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml&title=Client%20report%3A%20HUNTER%2C%20enUS%2C%20build%2070938&report="
     assert address.startswith(base + "WowMcp%3A1%21%0A"), address[:300]
@@ -2995,6 +2998,74 @@ def check_sharing() -> None:
     before = len(g.chatlog)
     g.SlashCmdList["WOWMCP"]("share remind")
     assert len(g.chatlog) == before + 1 and "open the export window" in last_chat(g), "share remind"
+
+
+def write_ingame_share(runtime, g, addon_ns, output: Path) -> None:
+    """The copy /mcp share builds from the dump just written. The server's parity test compares the file with what
+    its own anonymizer makes of the same dump, so the two cannot drift apart."""
+    text = addon_ns.ShareBlob.json()
+    assert isinstance(text, str), text
+    shared = json.loads(text)
+    assert shared["format"] == "wow-mcp-shared-dump" and shared["snapshot"]["character"]["name"] == "Player", shared["character"]
+    for left_out in ("questDb", "eventLog"):
+        assert left_out not in shared["snapshot"], left_out
+    for personal in ("Piekasz", "Tankadin", "Night Watch", "dungeon buddy", "main tank"):
+        assert personal not in text, personal
+    path = output.parent / "ingame" / (output.stem + ".json")
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes((text + chr(10)).encode("utf-8"))
+    # Without the client's compression there is no text to paste, and the window falls back to the issue form.
+    assert tuple(addon_ns.ShareBlob.text()) == (None, "noCompression")
+    g.pyDeflate = lambda data: zlib.compress(data.encode("utf-8"), 9)[2:-4]
+    runtime.execute("""
+        Enum = Enum or {}
+        Enum.CompressionMethod = { Deflate = 0 }
+        C_EncodingUtil = { CompressString = function(text, method) assert(method == 0); return pyDeflate(text) end }
+    """)
+    blob = str(addon_ns.ShareBlob.text())
+    assert blob.startswith("WowMcpDump1!") and blob.endswith("!") and re.fullmatch(r"[A-Za-z0-9+/=]+", blob[12:-1]), blob[:80]
+    assert zlib.decompress(base64.b64decode(blob[12:-1], validate=True), -15).decode("utf-8") == text
+    for data in (b"", b"a", b"ab", b"abc", bytes(range(256))):
+        assert str(addon_ns.ShareBlob.base64(data)) == base64.b64encode(data).decode(), data
+    g.SlashCmdList["WOWMCP"]("share")
+    window = [f for f in g.frames.values() if f.frameName == "WowMcpShareWindow"][0]
+    assert str(window.addressBox.fixedText) == "https://share.piekasz.tv" and str(window.dumpBox.fixedText) == blob
+    assert window.dumpBox.shown is True and "paste it on that page" in str(window.introText.label)
+    window.shown = False
+    runtime.execute("C_EncodingUtil = nil; Enum.CompressionMethod = nil")
+
+
+SCRUB_SECRETS = {"piekasz": "Player", "tankadin": "Player 2", "anna": "Player 3", "annabel": "Player 4",
+                 "night watch": "Guild 1", "o'neil's own": "Guild 2", "vanguard": "Guild 3", "guild": "Player 5", "x": "Player 6"}
+SCRUB_REALMS = ["Burning Legion", "Ab"]
+SCRUB_TEXTS = [
+    "Well met, Piekasz! PIEKASZ, piekasz and Piekasz's bow, but not Piekaszek or xPiekasz.",
+    "Anna and Annabel met Anna-Annabel; Annabella stays.",
+    "Join <Night Watch> today, NIGHT WATCH forever; Night Watchers and Midnight Watch stay.",
+    "O'Neil's Own and Vanguard, the vanguard of Vanguards.",
+    "Piekasz-Burning Legion of burning legion; Ab is too short a realm and x too short a name.",
+    "Player-6842-0ABCDEF1 and Player-1-abcdef, but Player-12-abc and Player-x-0ABCDEF1 stay.",
+    "« Tankadin », „Tankadin“, Tankadin—Anna, 【Anna】, Tänkadin and Tankadiné stay.",
+    "Guild and guild are alias words and stay.",
+    "",
+]
+SCRUB_TOOLTIPS = [
+    "Copper Bracers\n<Made by Tankadin>\n<Right Click to Read>",
+    "<Hergestellt von Annabel> <removed> <Shift Right Click to Socket> a < b > c",
+]
+
+
+def write_scrub_cases(runtime, addon_ns, output: Path) -> None:
+    """What the addon's text scrubber makes of a list of texts; the server's test requires the same from its own."""
+    secrets, realms = runtime.table_from(SCRUB_SECRETS), runtime.table_from(SCRUB_REALMS)
+    scrubber = addon_ns.ShareScrub.new(secrets, realms)
+    cases = {
+        "secrets": SCRUB_SECRETS, "realms": SCRUB_REALMS,
+        "texts": [{"text": text, "clean": str(scrubber.clean(scrubber, text))} for text in SCRUB_TEXTS],
+        "tooltips": [{"text": text, "clean": str(addon_ns.ShareScrub.cleanTooltip(text))} for text in SCRUB_TOOLTIPS],
+    }
+    path = output.parent / "ingame" / "scrub_cases.json"
+    path.write_bytes((json.dumps(cases, ensure_ascii=False, indent=1) + chr(10)).encode("utf-8"))
 
 
 def check_secret_group_range() -> None:
@@ -3766,6 +3837,9 @@ def main() -> int:
 
     output.write_text(g.SerializeSavedVariable("WowMcpDB", g.WowMcpDB), encoding="utf-8")
     print(f"written {output} ({output.stat().st_size} bytes)")
+    write_ingame_share(runtime, g, addon_ns, output)
+    if mode == "forever":
+        write_scrub_cases(runtime, addon_ns, output)
     check_robustness(runtime, g, on_event, mode)
     if mode == "forever":
         check_quest_sources_absent()

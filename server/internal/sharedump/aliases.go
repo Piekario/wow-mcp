@@ -13,7 +13,10 @@ import (
 const selfAlias = "Player"
 
 // aliasForm recognizes a value that is already an alias, so a shared dump can be shared again unchanged.
-var aliasForm = regexp.MustCompile(`^(Player|Guild|Sender|Pet|Macro|Set)( \d+)?$`)
+var aliasForm = regexp.MustCompile(`^(` + strings.Join(aliasPrefixes, "|") + `)( \d+)?$`)
+
+// aliasPrefixes are the words an alias starts with; the first is selfAlias.
+var aliasPrefixes = []string{selfAlias, "Guild", "Sender", "Pet", "Macro", "Set"}
 
 func isAlias(name string) bool { return aliasForm.MatchString(name) }
 

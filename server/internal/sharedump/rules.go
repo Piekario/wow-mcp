@@ -98,5 +98,9 @@ var knownSections = map[string]bool{
 	"zoneQuests": true,
 }
 
+// leftOutInGame are the paths the copy made inside the game (/mcp share) leaves out before anonymizing, so the text
+// stays small enough to paste: data the player's other addons or the auction house supplied in bulk.
+var leftOutInGame = []string{"auctions.prices", "eventLog", "questDb"}
+
 // KnownSection says whether the rules cover a section, so it can be shared.
 func KnownSection(name string) bool { return knownSections[name] }

@@ -9,6 +9,18 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- **Sharing a dump from inside the game** (#21). `/mcp share` now shows the address of the sharing page
+  (<https://share.piekasz.tv>) and, in a second box, the last dump as a text to paste there: anonymized in the game by
+  the server's rules (`ShareRules.lua` is generated from `server/internal/sharedump`), written as JSON, compressed with
+  the client's `C_EncodingUtil.CompressString` and encoded in base64 (`WowMcpDump1!...!`). The quest database, the event
+  log and the auction price list are left out to keep the text small (about 100 kB for a level 30 character). The page
+  (`GET /` of the upload endpoint) posts the text to `POST /dumps` as `{"blob"}`; the endpoint unpacks it (raw deflate,
+  zlib or gzip, at most 5 MB), runs the same privacy check as for an uploaded file and publishes it the same way. A
+  client without compression keeps the old window: the issue form address with the client report. Parity tests: the
+  addon harness writes what the Lua anonymizer makes of every test dump and of a list of texts
+  (`server/testdata/ingame/`), and the server's anonymizer must give the same. The addon still sends nothing: the player
+  copies both texts. **Not yet run in a real client**: the compressor's output format and copying a text of this size
+  out of the box.
 - **Community bot:** a dump posted in the sharing channel is now stored by the bot and the post is removed; the bot thanks the
   poster with the summary. Raw dumps are still removed without being stored.
 - Deployment: `deploy/discord-tickets/` runs Discord Tickets for the community server on k3s (Helm chart with SQLite and its

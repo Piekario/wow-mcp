@@ -99,6 +99,13 @@ Keybind.lua
 MinimapButton.lua
 AuctionTooltip.lua
 ShareReport.lua
+ShareRules.lua
+ShareTables.lua
+ShareAliases.lua
+ShareScrub.lua
+ShareAnonymize.lua
+ShareJson.lua
+ShareBlob.lua
 ShareWindow.lua
 ShareReminder.lua
 Options.lua
