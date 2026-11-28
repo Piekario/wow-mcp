@@ -71,13 +71,15 @@ func (c Characters) Unlink(ctx context.Context, userID string) (bool, error) {
 	return c.Store.DeleteCharacter(ctx, userID)
 }
 
-// Posted handles a file posted in the sharing channel: an accepted dump is counted once under key.
+// Posted handles a file posted in the sharing channel: an accepted dump is stored and counted once under key.
 func (c Characters) Posted(ctx context.Context, key string, file []byte) (Submission, error) {
 	sub := assess(file)
 	if !sub.Accepted() {
 		return sub, nil
 	}
-	return sub, c.Samples.RecordSample(ctx, SharedSample{Key: key, Identity: sub.Assessment.Dump.Identity})
+	return sub, c.Samples.RecordSample(ctx, SharedSample{
+		Key: key, Dump: sub.Assessment.Canonical, Identity: sub.Assessment.Dump.Identity,
+	})
 }
 
 func (c Characters) Coverage(ctx context.Context) (card.Coverage, error) {

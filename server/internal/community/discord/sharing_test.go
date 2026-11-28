@@ -4,6 +4,7 @@
 package discord
 
 import (
+	"errors"
 	"strings"
 	"testing"
 
@@ -40,15 +41,40 @@ func TestPostedAcceptedGetsSummaryReply(t *testing.T) {
 	if len(r.chars.postKeys) != 1 || r.chars.postKeys[0] != "m1:a1" {
 		t.Errorf("keys = %v", r.chars.postKeys)
 	}
-	if len(r.s.sent) != 1 || len(r.s.deleted) != 0 {
-		t.Fatalf("sent=%d deleted=%d", len(r.s.sent), len(r.s.deleted))
+	if len(r.s.sent) != 1 || len(r.s.deleted) != 1 || r.s.deleted[0] != "share/m1" {
+		t.Fatalf("sent=%d deleted=%v", len(r.s.sent), r.s.deleted)
+	}
+	if strings.Join(r.s.order, ",") != "delete,send" {
+		t.Errorf("order = %v", r.s.order)
 	}
 	m := r.s.sent[0].Data
-	if m.Reference == nil || m.Reference.MessageID != "m1" || len(m.Embeds) != 1 || !strings.Contains(m.Content, "Thank") {
-		t.Errorf("reply = %+v", m)
+	if m.Reference != nil || len(m.Embeds) != 1 || !strings.Contains(m.Content, "<@u9> thank you") || !strings.Contains(m.Content, "removed") {
+		t.Errorf("thanks = %+v", m)
 	}
 	if len(m.AllowedMentions.Parse) != 0 || len(m.AllowedMentions.Users) != 0 {
 		t.Errorf("mentions = %+v", m.AllowedMentions)
+	}
+}
+
+func TestPostedNotStoredIsLeftInPlace(t *testing.T) {
+	r := newRig(t)
+	r.files[att().URL] = []byte("x")
+	r.chars.posted = app.Submission{Assessment: intake.Assessment{Verdict: intake.Accepted}}
+	r.chars.err = errors.New("disk full")
+	r.bot.handleMessage(t.Context(), posted("share", false, att()))
+	if len(r.s.deleted) != 0 || len(r.s.sent) != 0 {
+		t.Errorf("deleted=%v sent=%d", r.s.deleted, len(r.s.sent))
+	}
+}
+
+func TestPostedDeleteFailureStillThanksWithoutClaimingRemoval(t *testing.T) {
+	r := newRig(t)
+	r.files[att().URL] = []byte("x")
+	r.chars.posted = app.Submission{Assessment: intake.Assessment{Verdict: intake.Accepted}}
+	r.s.deleteErr = errors.New("missing permissions")
+	r.bot.handleMessage(t.Context(), posted("share", false, att()))
+	if len(r.s.sent) != 1 || strings.Contains(r.s.sent[0].Data.Content, "removed") {
+		t.Errorf("sent = %+v", r.s.sent)
 	}
 }
 

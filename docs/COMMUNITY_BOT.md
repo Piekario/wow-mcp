@@ -31,9 +31,9 @@ Errors and "not found" answers are visible to you only. Commands are registered 
 
 Three things happen without a command:
 
-- **Sharing channel intake.** A file posted in `SHARE_DUMPS_CHANNEL_ID` is checked. A dump that passes gets a "Thank you
-  for sharing!" reply with a short summary and is counted in `/coverage`. A raw or edited dump is removed and the poster
-  is mentioned with the reason. Other files are left alone, and files over 5 MiB are ignored.
+- **Sharing channel intake.** A file posted in `SHARE_DUMPS_CHANNEL_ID` is checked. A dump that passes is stored, the post is removed
+  so files do not pile up in the channel, and the bot thanks the poster with a short summary; the dump is counted in
+  `/coverage`. A raw or edited dump is removed and the poster is mentioned with the reason. Other files are left alone, and files over 5 MiB are ignored.
 - **Live coverage.** The bot's status line reads like `3/9 classes · 12 dumps`, and one message in the sharing channel
   holds the `/coverage` table. Both are refreshed when a dump is posted, linked or unlinked and when the bot starts. The
   message is posted and pinned once and edited afterwards; delete it and the bot posts a new one at the next refresh.
@@ -52,16 +52,18 @@ Three things happen without a command:
 - **Cards show no character, guild or realm name.** The dump does not contain them. The card title is the member's
   Discord display name. The card shows class, race, faction, level, item level, talents, professions, legacy points,
   achievements, and gear with item names.
-- **`/character unlink` deletes the stored dump** of your account. A dump posted in the sharing channel is counted in
-  `/coverage` as identity fields only, and no command removes that count.
+- **`/character unlink` deletes the stored dump** of your account. A dump posted in the sharing channel is kept as the
+  anonymized file with its identity fields, for the project's maintainers to use when supporting that class, and no
+  command removes it.
 
-The database has three tables and nothing else:
+The database has four tables and nothing else:
 
 | Table | Holds |
 |---|---|
 | `characters` | One row per linked account: the Discord user ID, the stored dump, its identity fields, the link time |
-| `samples` | One row per dump posted in the sharing channel, keyed by message and attachment: identity fields, time |
+| `samples` | One row per dump posted in the sharing channel, keyed by message and attachment: the anonymized dump, identity fields, time |
 | `announced` | The tag of each release already announced, and when |
+| `boards` | The ID of the coverage message in the sharing channel |
 
 Identity fields are class, race, faction, level, locale, client version, client build, addon version and dump time. The
 bot stores no character, guild, realm or player name.
@@ -75,7 +77,7 @@ bot stores no character, guild, realm or player name.
 3. Under **OAuth2 > URL Generator**, select the scopes `bot` and `applications.commands`, and the bot permissions View
    Channel, Send Messages, Embed Links and Read Message History. Open the generated URL and add the bot to your server.
 4. Give the bot **Manage Messages** in the sharing channel only, as a channel permission. Do not grant it server-wide:
-   the bot needs it only to remove raw dumps. Add **Pin Messages** on the same channel so the coverage board can be
+   the bot needs it to remove raw dumps and the posts of dumps it has stored. Add **Pin Messages** on the same channel so the coverage board can be
    pinned; without it the board is still posted and kept up to date, only not pinned.
 5. Copy the server ID and the channel and role IDs you need. In Discord, enable Developer Mode under Advanced settings,
    then right-click the item and choose Copy ID.
@@ -172,7 +174,7 @@ Packages under `server/internal/community`:
 | `releases` | rules | Picks the pending releases, finds a version and shapes the notes for an announcement |
 | `help` | rules | The canned answers, loaded from Markdown files embedded in the binary |
 | `app` | use cases | Ports and the use cases `Characters` and `ReleaseFeed`; calls no Discord API |
-| `store` | adapter | SQLite storage (`modernc.org/sqlite`, no cgo) with the three tables |
+| `store` | adapter | SQLite storage (`modernc.org/sqlite`, no cgo) with the four tables |
 | `github` | adapter | Lists releases from the GitHub REST API with conditional requests |
 | `discord` | adapter | discordgo session, command handlers, sharing channel, announcer, embeds |
 

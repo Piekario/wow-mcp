@@ -13,6 +13,9 @@ import (
 	"wowmcp/internal/community/intake"
 )
 
+// maxSummaries keeps a thank-you for a post with many dumps inside Discord's size limit for one message.
+const maxSummaries = 3
+
 func (b *Bot) handleMessage(ctx context.Context, m *discordgo.Message) {
 	if b.cfg.ShareDumpsChannelID == "" || m.ChannelID != b.cfg.ShareDumpsChannelID {
 		return
@@ -20,49 +23,64 @@ func (b *Bot) handleMessage(ctx context.Context, m *discordgo.Message) {
 	if m.Author == nil || m.Author.Bot || len(m.Attachments) == 0 {
 		return
 	}
+	var accepted []app.Submission
 	for _, att := range m.Attachments {
 		if att.Size > intake.MaxFileBytes {
 			continue
 		}
-		if !b.handleAttachment(ctx, m, att) {
+		sub, ok := b.assessAttachment(ctx, m, att)
+		if !ok {
+			continue
+		}
+		if sub.Assessment.Verdict.Unsafe() {
+			b.removeUnsafe(m, sub.Assessment.Reason)
+			if len(accepted) > 0 {
+				b.refreshCoverage(ctx)
+			}
 			return
 		}
+		if sub.Accepted() {
+			accepted = append(accepted, sub)
+		}
+	}
+	if len(accepted) > 0 {
+		b.takeIn(ctx, m, accepted)
 	}
 }
 
-// handleAttachment reports false when the message was removed and later attachments must be left alone.
-func (b *Bot) handleAttachment(ctx context.Context, m *discordgo.Message, att *discordgo.MessageAttachment) bool {
+// assessAttachment reports false when the file could not be read or stored; the post is then left alone.
+func (b *Bot) assessAttachment(ctx context.Context, m *discordgo.Message, att *discordgo.MessageAttachment) (app.Submission, bool) {
 	file, err := b.fetch(ctx, attachmentRef{URL: att.URL, Size: att.Size})
 	if err != nil {
 		b.log.Warn("download shared file", "error", err)
-		return true
+		return app.Submission{}, false
 	}
 	sub, err := b.chars.Posted(ctx, m.ID+":"+att.ID, file)
 	if err != nil {
 		b.log.Error("record shared file", "error", err)
-		return true
+		return app.Submission{}, false
 	}
-	switch {
-	case sub.Accepted():
-		b.thank(m, sub)
-		b.refreshCoverage(ctx)
-	case sub.Assessment.Verdict.Unsafe():
-		b.removeUnsafe(m, sub.Assessment.Reason)
-		return false
-	}
-	return true
+	return sub, true
 }
 
-func (b *Bot) thank(m *discordgo.Message, sub app.Submission) {
+// takeIn removes the post once its dumps are stored, so files do not pile up in the channel, and thanks the poster.
+func (b *Bot) takeIn(ctx context.Context, m *discordgo.Message, accepted []app.Submission) {
+	text := fmt.Sprintf("<@%s> thank you for sharing! The dump is saved, so your post was removed.", m.Author.ID)
+	if err := b.s.ChannelMessageDelete(m.ChannelID, m.ID); err != nil {
+		b.log.Error("delete stored dump post", "error", err)
+		text = fmt.Sprintf("<@%s> thank you for sharing! The dump is saved.", m.Author.ID)
+	}
+	embeds := make([]*discordgo.MessageEmbed, 0, len(accepted))
+	for _, sub := range accepted[:min(len(accepted), maxSummaries)] {
+		embeds = append(embeds, renderSummary(sub.Assessment.Dump))
+	}
 	_, err := b.s.ChannelMessageSendComplex(m.ChannelID, &discordgo.MessageSend{
-		Content:         "Thank you for sharing!",
-		Embeds:          []*discordgo.MessageEmbed{renderSummary(sub.Assessment.Dump)},
-		AllowedMentions: noMentions(),
-		Reference:       &discordgo.MessageReference{MessageID: m.ID, ChannelID: m.ChannelID, GuildID: m.GuildID},
+		Content: text, Embeds: embeds, AllowedMentions: noMentions(),
 	})
 	if err != nil {
 		b.log.Error("thank for shared file", "error", err)
 	}
+	b.refreshCoverage(ctx)
 }
 
 func (b *Bot) removeUnsafe(m *discordgo.Message, reason string) {
