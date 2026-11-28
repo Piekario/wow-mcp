@@ -1,0 +1,12 @@
+# tool wow_companions variant=default
+# args: {}
+# isError: false
+--- content[0] ---
+{
+  "note": "The dump has no companions section: it needs What's Training, Pawn, Auctionator or Forever Leveling BiS and a /mcp reload with a WowMcp addon that reads it.",
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  }
+}

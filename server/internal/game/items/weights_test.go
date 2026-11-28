@@ -55,16 +55,16 @@ func TestWeightsFromFileByCharacterThenClass(t *testing.T) {
 		"classes": {"HUNTER": {"agility": 3}, "MAGE": {"intellect": 1}}}`)}
 	s := fixtures.Forever(t) // name Piekasz, class Hunter
 
-	w, src, err := ResolveWeights(file, "Piekasz-Realm", s) // the key does not match, the dump name does
+	w, src, _, err := ResolveWeights(file, Scoring{Key: "Piekasz-Realm"}, s) // the key does not match, the dump name does
 	if err != nil || w["Attack Power"] != 1 || !strings.Contains(src, "character") {
 		t.Errorf("character weights: %v %q %v", w, src, err)
 	}
 	onlyClass := memWeights{data: []byte(`{"classes": {"hunter": {"agility": 3}}}`)}
-	w, src, err = ResolveWeights(onlyClass, "X", s)
+	w, src, _, err = ResolveWeights(onlyClass, Scoring{Key: "X"}, s)
 	if err != nil || w["agility"] != 3 || !strings.Contains(src, "class") {
 		t.Errorf("class weights: %v %q %v", w, src, err)
 	}
-	if w, _, _ := ResolveWeights(memWeights{data: []byte(`{"classes": {"MAGE": {"x": 1}}}`)}, "X", s); w != nil {
+	if w, _, _, _ := ResolveWeights(memWeights{data: []byte(`{"classes": {"MAGE": {"x": 1}}}`)}, Scoring{Key: "X"}, s); w != nil {
 		t.Errorf("another class: %v", w)
 	}
 	out, err := CompareViewScored(s, CompareQuery{Item: "Skinning Knife"}, Scoring{Store: onlyClass, Key: "X"})
@@ -90,7 +90,7 @@ func TestWeightsFileProblemsDoNotBreakCompare(t *testing.T) {
 			t.Errorf("%s: err=%v out=%v", name, err, out)
 		}
 	}
-	if w, _, err := ResolveWeights(memWeights{}, "X", fixtures.Forever(t)); w != nil || err != nil {
+	if w, _, _, err := ResolveWeights(memWeights{}, Scoring{Key: "X"}, fixtures.Forever(t)); w != nil || err != nil {
 		t.Errorf("no file: %v %v", w, err)
 	}
 	if _, err := CompareView(fixtures.Forever(t), CompareQuery{Item: "Skinning Knife", Weights: map[string]float64{"agility": math.Inf(1)}}); err == nil {
@@ -103,5 +103,33 @@ func TestNormStat(t *testing.T) {
 		if got := normStat(in); got != want {
 			t.Errorf("normStat(%q) = %q", in, got)
 		}
+	}
+}
+
+func TestSharedNameEntryNamesNobody(t *testing.T) {
+	s := fixtures.Forever(t) // name Piekasz, class Hunter
+	const key = "Piekasz-6842-0A1B2C3D"
+	byName := memWeights{data: []byte(`{"characters": {"Piekasz": {"spellPower": 1}}, "classes": {"HUNTER": {"agility": 3}}}`)}
+
+	w, src, note, err := ResolveWeights(byName, Scoring{Key: key}, s)
+	if err != nil || w["spellPower"] != 1 || note != "" || !strings.Contains(src, "character") {
+		t.Errorf("an only character keeps its name entry: %v %q %q %v", w, src, note, err)
+	}
+	w, src, note, err = ResolveWeights(byName, Scoring{Key: key, Namesakes: true}, s)
+	if err != nil || w["agility"] != 3 || !strings.Contains(src, "class") {
+		t.Errorf("namesakes fall back to the class: %v %q %v", w, src, err)
+	}
+	if !strings.Contains(note, `"Piekasz"`) || !strings.Contains(note, key) {
+		t.Errorf("the note should name the skipped entry and the key to use: %q", note)
+	}
+	for _, entry := range []string{"Piekasz-6842", "piekasz"} {
+		noClass := memWeights{data: []byte(`{"characters": {"` + entry + `": {"spellPower": 1}}}`)}
+		if w, _, note, _ := ResolveWeights(noClass, Scoring{Key: key, Namesakes: true}, s); w != nil || note == "" {
+			t.Errorf("%s: a shared entry without class weights gives no weights and a note: %v %q", entry, w, note)
+		}
+	}
+	byKey := memWeights{data: []byte(`{"characters": {"piekasz-6842-0a1b2c3d": {"spellPower": 2}, "Piekasz": {"spellPower": 1}}}`)}
+	if w, _, note, _ := ResolveWeights(byKey, Scoring{Key: key, Namesakes: true}, s); w["spellPower"] != 2 || note != "" {
+		t.Errorf("the full key wins without a note: %v %q", w, note)
 	}
 }

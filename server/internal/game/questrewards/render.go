@@ -67,7 +67,9 @@ func (m Method) render() map[string]any {
 		out["method"] = "stat weights"
 		out["source"] = m.Source
 		out["values"] = m.Weights
-		out["how"] = "score = sum of stat differences (reward minus equipped in that slot) times weight; best slot for each reward"
+		out["how"] = "score = sum of stat differences (reward minus equipped in that slot) times weight; best slot for each reward. " +
+			"A reward whose changed stats have no weight at all (e.g. a weapon that only differs in DPS) is scored by item level and DPS instead " +
+			"and ranks below rewards the weights confirm; add a \"dps\" weight to weigh weapon damage directly"
 	} else {
 		out["method"] = "item level and DPS"
 		out["how"] = "without weights the server only counts the change in item level and DPS relative to the equipped item; this is a rough approximation, " +
@@ -174,7 +176,7 @@ func (c RatedChoice) render() map[string]any {
 	e := c.Eval
 	out := map[string]any{
 		"name": c.Name, "count": c.Count,
-		"equippable": e.Equippable, "usable": e.Usable, "levelOk": e.LevelOk,
+		"equippable": e.Equippable, "usable": e.Usable && e.Bar == items.CanWield, "levelOk": e.LevelOk,
 	}
 	if c.ID != nil {
 		out["id"] = c.ID
@@ -196,10 +198,23 @@ func (c RatedChoice) render() map[string]any {
 			out["ignoredStats"] = e.Ignored
 		}
 	}
-	if !e.Usable {
-		out["note"] = "the addon marked this reward as unusable by the character (usable = false): vendor value"
+	if e.WeightsSilent {
+		out["scoreBasis"] = "item level + DPS: the stat weights name none of the stats this reward changes"
+	}
+	if !e.Usable || e.Bar != items.CanWield {
+		out["note"] = unusableNote(e.Bar)
 	}
 	return out
+}
+
+func unusableNote(bar items.WieldBar) string {
+	switch bar {
+	case items.NoWeaponSkill:
+		return "this weapon type is not trained (no such weapon skill in the dump): vendor value unless a weapon master teaches it"
+	case items.NeedsDualWield:
+		return "off-hand weapon and the character does not know Dual Wield yet: vendor value for now"
+	}
+	return "the addon marked this reward as unusable by the character (usable = false): vendor value"
 }
 
 func (p Pick) reason() string {
@@ -219,14 +234,17 @@ func (p Pick) reason() string {
 }
 
 func basis(e items.Evaluation) string {
-	if e.Weighted {
+	switch {
+	case e.Weighted:
 		return "stat weights"
+	case e.WeightsSilent:
+		return "item level + DPS, because the stat weights name none of its stats"
 	}
 	return "item level + DPS"
 }
 
 func (a Alternative) render() string {
-	if a.Eval.Upgrade() {
+	if a.Eval.UpgradeNow() {
 		return a.label() + " (an upgrade that can be used right away)"
 	}
 	return a.label() + " (usable right away; otherwise vendor value)"

@@ -1,0 +1,54 @@
+# tool wow_quest_story variant=default
+# args: {}
+# isError: false
+--- content[0] ---
+{
+  "completedQuests": 2,
+  "entries": [
+    {
+      "at": "2025-11-15 09:46",
+      "level": 2,
+      "what": "level"
+    },
+    {
+      "at": "2025-11-15 09:51",
+      "level": 2,
+      "quest": "Cave Mushrooms",
+      "questID": 947,
+      "what": "accepted"
+    },
+    {
+      "at": "2025-11-15 10:51",
+      "level": 3,
+      "quest": "Cave Mushrooms",
+      "questID": 947,
+      "what": "completed"
+    },
+    {
+      "at": "2025-11-15 10:53",
+      "level": 3,
+      "questID": 990001,
+      "what": "accepted"
+    },
+    {
+      "at": "2025-11-15 11:01",
+      "level": 3,
+      "questID": 990001,
+      "what": "abandoned"
+    }
+  ],
+  "matching": 5,
+  "questieCharacter": "Piekasz",
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Questie.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "unnamedNote": "Entries without a name are quests the dump has no name for: the player can type /mcp quest \u003cid\u003e in game and wow_quest_lookup then knows it. Do not name them from memory."
+}

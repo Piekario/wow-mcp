@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"wowmcp/internal/game/progress"
 	"wowmcp/internal/snapshot"
 )
 
@@ -26,7 +27,7 @@ func TestRecordKeepsHonorAndLeavesOtherDumpsUnknown(t *testing.T) {
 	if points[0].Honor != -1 || points[0].HonorableKills != -1 || points[1].Honor != 340 || points[1].HonorableKills != 1234 {
 		t.Errorf("honor: %+v", points)
 	}
-	if err := l.Adopt("Ana", "Ana-Realm"); err != nil {
+	if err := l.Adopt("Ana", "Ana-Realm", progress.SpansOf([]int64{200}, func(int64) bool { return true })); err != nil {
 		t.Fatal(err)
 	}
 	if adopted, _ := l.Points("Ana-Realm"); len(adopted) != 2 || adopted[1].Honor != 340 || adopted[0].Honor != -1 {

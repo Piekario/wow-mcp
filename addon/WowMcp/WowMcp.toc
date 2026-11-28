@@ -4,7 +4,7 @@
 ## Author: Piekasz (GitHub: Piekario)
 ## X-License: GPL-3.0-or-later, author attribution must be kept (see NOTICE)
 ## Version: 0.22.0
-## OptionalDeps: QuestieDB, Questie, Guidelime, TomTom
+## OptionalDeps: QuestieDB, Questie, Guidelime, TomTom, RXPGuides, WhatsTraining, Pawn, Auctionator, ForeverWoWBiS
 ## SavedVariables: WowMcpDB
 
 # Foundations: each file depends only on the files above it.
@@ -23,6 +23,7 @@ QuestRewards.lua
 TalentGrid.lua
 TraitTree.lua
 Store.lua
+CharacterKey.lua
 Beasts.lua
 Events.lua
 Timing.lua
@@ -62,6 +63,8 @@ Sections\Collections.lua
 Sections\Guide.lua
 Sections\QuestDb.lua
 Sections\ZoneQuests.lua
+Sections\Rxp.lua
+Sections\Companions.lua
 
 # Sections collected when a window opens.
 Sections\Trainer.lua

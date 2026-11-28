@@ -39,6 +39,7 @@ ns.ShareRules = {
         ["character"] = true,
         ["classBuffGroups"] = true,
         ["collections"] = true,
+        ["companions"] = true,
         ["completedQuests"] = true,
         ["cooldowns"] = true,
         ["currencies"] = true,
@@ -128,6 +129,7 @@ ns.ShareRules = {
         ["realmName"] = { treat = "drop" },
         ["seller"] = { treat = "correspondent" },
         ["sender"] = { treat = "correspondent" },
+        ["surname"] = { treat = "drop" },
     },
     pathRules = {
         { path = "character.name", treat = "playerName" },
@@ -153,5 +155,6 @@ ns.ShareRules = {
         { path = "pet.name", treat = "petName", unless = "family", alias = "Pet" },
         { path = "stable.pets[].name", treat = "petName", unless = "family", alias = "Pet" },
         { path = "collections.companions.list[].name", treat = "petName", unless = "species", needsSibling = true, alias = "Pet" },
+        { path = "companions.pawn[].upgrades[].scale", treat = "label", alias = "Scale" },
     },
 }

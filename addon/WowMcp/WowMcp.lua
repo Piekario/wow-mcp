@@ -7,7 +7,7 @@ local _, ns = ...
 local Snapshot, Panel, Played, Store = ns.Snapshot, ns.Panel, ns.Played, ns.Store
 
 local function onLogin()
-    pcall(Store.adoptRealmlessDump)
+    pcall(ns.CharacterKey.adoptFormerDump)
     if not Store.settings().panelHidden then pcall(Panel.create) end
     pcall(ns.MinimapButton.create)
     pcall(Played.request)

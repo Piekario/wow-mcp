@@ -23,6 +23,9 @@ end
 local function collectCharacter()
     local c = {}
     c.name = plain(UnitName("player"))
+    -- Forever tells the characters of an account apart by a surname; other addons key their data by it.
+    local unmodified = callFirst({ "UnitNameUnmodified" }, "player")
+    c.surname = unmodified and plain(unmodified[2]) or nil
     c.level = plain(UnitLevel("player"))
     local className, classToken = UnitClass("player")
     c.class = plain(className)
@@ -49,7 +52,8 @@ local function collectCharacter()
         or plain(MAX_QUESTLOG_QUESTS)
     -- Client language (enUS, deDE...): the server knows which text in the dump it can read as English.
     c.locale = firstValue({ "GetLocale" })
-    c.realmId = ns.Store.realmId()
+    c.realmId = ns.CharacterKey.realmId()
+    c.guid = ns.CharacterKey.playerGuid()
     addMapPosition(c)
     addClientVersion(c)
     c.addonVersion = ns.ADDON_VERSION

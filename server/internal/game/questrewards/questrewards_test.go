@@ -220,3 +220,90 @@ func TestAnalyseVerdicts(t *testing.T) {
 		t.Errorf("judgement: %+v", j)
 	}
 }
+
+func weapon(id int64, name, equipLoc string, subclass int64, dps float64, sell int64) map[string]any {
+	m := item(id, name, equipLoc, 5, sell)
+	m["classID"], m["subclassID"], m["dps"], m["speed"] = int64(2), subclass, dps, 2.0
+	return m
+}
+
+// lowRogue is a level 4 Rogue with a Worn Dagger, trained in daggers and axes, without Dual Wield.
+func lowRogue(t *testing.T, rewards map[string]any) snapshot.Snapshot {
+	s := bare(t, quest(1, "Vile Familiars", rewards))
+	worn := weapon(2092, "Worn Dagger", "INVTYPE_WEAPON", 15, 0.9, 1)
+	worn["slot"] = "mainHand"
+	s["equipment"] = []any{worn}
+	s["professions"] = []any{
+		map[string]any{"name": "Daggers", "group": "weapon", "skillID": int64(173), "rank": int64(20)},
+		map[string]any{"name": "Axes", "group": "weapon", "skillID": int64(44), "rank": int64(1)},
+	}
+	s["spells"] = []any{map[string]any{"id": int64(6603), "name": "Attack"}}
+	return s
+}
+
+func vileFamiliars() map[string]any {
+	return rewardsOf(
+		weapon(1, "Primitive Hatchet", "INVTYPE_WEAPON", 0, 2.0, 25),
+		weapon(2, "Primitive Hand Blade", "INVTYPE_WEAPONOFFHAND", 15, 3.0, 26),
+		weapon(3, "Primitive Club", "INVTYPE_WEAPON", 4, 2.5, 27),
+		weapon(4, "Primitive Walking Stick", "INVTYPE_2HWEAPON", 10, 2.8, 30))
+}
+
+func choiceNamed(t *testing.T, entry any, name string) map[string]any {
+	t.Helper()
+	for _, raw := range snapshot.AsList(snapshot.AsMap(entry)["choices"]) {
+		if c := snapshot.AsMap(raw); c["name"] == name {
+			return c
+		}
+	}
+	t.Fatalf("no choice %q in %v", name, entry)
+	return nil
+}
+
+func TestWeaponsAreRankedByDPSTheCharacterCanWield(t *testing.T) {
+	for name, q := range map[string]Query{"no weights": {}, "weights without DPS": {Weights: map[string]float64{"agility": 1}}} {
+		t.Run(name, func(t *testing.T) {
+			entry := snapshot.AsList(run(t, lowRogue(t, vileFamiliars()), q)["quests"])[0]
+			if got := bestName(entry); got != "Primitive Hatchet" {
+				t.Fatalf("best = %q, want the only wieldable DPS gain: %v", got, entry)
+			}
+			reason := snapshot.AsMap(snapshot.AsMap(entry)["best"])["reason"].(string)
+			if !strings.Contains(reason, "mainHand") || !strings.Contains(reason, "DPS") {
+				t.Errorf("justification: %s", reason)
+			}
+			for choice, want := range map[string]string{"Primitive Hand Blade": "Dual Wield", "Primitive Club": "not trained", "Primitive Walking Stick": "not trained"} {
+				c := choiceNamed(t, entry, choice)
+				if note, _ := c["note"].(string); c["usable"] != false || !strings.Contains(note, want) {
+					t.Errorf("%s: usable=%v note=%q", choice, c["usable"], c["note"])
+				}
+			}
+		})
+	}
+}
+
+func TestOffHandWeaponNeedsDualWieldOrAWornOne(t *testing.T) {
+	onlyBlade := rewardsOf(weapon(2, "Primitive Hand Blade", "INVTYPE_WEAPONOFFHAND", 15, 3.0, 26), item(9, "Junk", "", 1, 1))
+	s := lowRogue(t, onlyBlade)
+	s["spells"] = append(s.List("spells"), map[string]any{"id": int64(674), "name": "Dual Wield"})
+	if got := bestName(snapshot.AsList(run(t, s, Query{})["quests"])[0]); got != "Primitive Hand Blade" {
+		t.Errorf("with Dual Wield the off-hand blade is an upgrade, got %q", got)
+	}
+	s = lowRogue(t, onlyBlade)
+	delete(s, "spells")
+	if got := bestName(snapshot.AsList(run(t, s, Query{})["quests"])[0]); got != "Primitive Hand Blade" {
+		t.Errorf("a dump without spells must not bar the off hand, got %q", got)
+	}
+}
+
+func TestWeightedGainBeatsUnweightedDPS(t *testing.T) {
+	agile := weapon(1, "Agile Dagger", "INVTYPE_WEAPON", 15, 1.0, 1)
+	agile["statTokens"] = map[string]any{"ITEM_MOD_AGILITY_SHORT": int64(2)}
+	s := lowRogue(t, rewardsOf(agile, weapon(2, "Blunt Dagger", "INVTYPE_WEAPON", 15, 1.5, 1)))
+	entry := snapshot.AsList(run(t, s, Query{Weights: map[string]float64{"agility": 1}})["quests"])[0]
+	if got := bestName(entry); got != "Agile Dagger" {
+		t.Errorf("best = %q: %v", got, entry)
+	}
+	if choiceNamed(t, entry, "Blunt Dagger")["scoreBasis"] == nil {
+		t.Error("a reward the weights say nothing about should name its score basis")
+	}
+}
