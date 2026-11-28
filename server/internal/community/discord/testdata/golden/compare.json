@@ -1,0 +1,16 @@
+{
+  "title": "Kasia vs Marek",
+  "color": 3898845,
+  "fields": [
+    {
+      "name": "Kasia",
+      "value": "Warlock Orc\nLevel 80\nItem level 245.4\nTalents 12/5/0 Affliction\nAchievements 1210 points\nLegacy 12 earned\nAlchemy 375/450",
+      "inline": true
+    },
+    {
+      "name": "Marek",
+      "value": "Mage Orc\nLevel 70\nItem level 245.4\nTalents 12/5/0 Affliction\nAchievements 1210 points\nPlayed 2 h\nAlchemy 375/450",
+      "inline": true
+    }
+  ]
+}

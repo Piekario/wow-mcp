@@ -3,8 +3,51 @@
 
 package discord
 
-import "context"
+import (
+	"context"
+
+	"github.com/bwmarrin/discordgo"
+)
 
 func (b *Bot) handleCompare(ctx context.Context, r *reply, data commandData) {
-	r.send(message{Content: "Not available yet.", Private: true})
+	if !r.wait(false) {
+		return
+	}
+	idA := stringOption(data.Options, optUser)
+	nameA := resolvedName(data, idA)
+	idB, nameB := callerID(r.i), callerName(r.i)
+	if id := stringOption(data.Options, optOther); id != "" {
+		idB, nameB = id, resolvedName(data, id)
+	}
+	if idA == idB {
+		r.send(message{Content: "Pick two different members.", Private: true})
+		return
+	}
+	a, foundA, err := b.chars.Show(ctx, idA)
+	if err != nil {
+		r.fail("show character", err)
+		return
+	}
+	c, foundB, err := b.chars.Show(ctx, idB)
+	if err != nil {
+		r.fail("show character", err)
+		return
+	}
+	if missing := missingName(foundA, foundB, nameA, nameB); missing != "" {
+		r.send(message{Content: missing + " has no linked character. Link one with `/character link`.", Private: true})
+		return
+	}
+	r.send(message{Embeds: []*discordgo.MessageEmbed{renderComparison(a.Card, c.Card, nameA, nameB)}})
+}
+
+func missingName(foundA, foundB bool, nameA, nameB string) string {
+	switch {
+	case !foundA && !foundB:
+		return nameA + " and " + nameB
+	case !foundA:
+		return nameA
+	case !foundB:
+		return nameB
+	}
+	return ""
 }
