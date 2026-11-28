@@ -13,6 +13,7 @@ imagePullSecrets: []
 # Existing Secret (the chart never creates it) with the keys:
 #   DISCORD_BOT_TOKEN  required
 #   GITHUB_TOKEN       optional: raises the GitHub API rate limit for release polling
+#   GITHUB_ISSUE_TOKEN optional: a token that may write issues; turns the /issue command on
 existingSecret: wow-mcp-community-bot
 
 config:

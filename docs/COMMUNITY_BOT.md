@@ -1,7 +1,7 @@
 # Community Discord bot
 
 The community bot is a second program in the same Go module as the MCP server. It runs in the project's Discord server
-and does three things: it shows character cards built from shared dumps, announces project releases, and answers common
+and does three things: it shows, compares and ranks character cards built from shared dumps, announces project releases, and answers common
 questions from canned Markdown files.
 
 The MCP server does not depend on it: `wow-mcp` connects only to the upload endpoint, to send a dump the player agreed to share. The bot never touches the game. It reads
@@ -25,6 +25,9 @@ only what members post in the sharing channel, the commands they type, and the p
 | `/faq topic` | The canned answer for a topic; the field suggests topics as you type | Everyone |
 | `/install` | The same answer as `/faq install` | Everyone |
 | `/tool name` | What a tool does and how to use it; the field suggests tool names as you type | Everyone |
+| `/compare user [other]` | Two members' linked characters side by side (default second member: you) | Everyone |
+| `/leaderboard [by]` | The top 10 linked characters by level, achievement points or play time | Everyone |
+| `/issue` | A short form (title, description) that opens a GitHub issue; registered only when `GITHUB_ISSUE_TOKEN` is set | You |
 
 Errors and "not found" answers are visible to you only. Commands are registered for the one server named by
 `DISCORD_GUILD_ID`, and the registration is replaced at every start.
@@ -74,7 +77,7 @@ Players can also share from the game or the MCP server through the web page. Tha
 label `shared-dump`, whose body links a secret gist holding the anonymized dump. The bot reads those issues on the
 same poll interval as releases, fetches the gist of each new one, runs it through the same check as a posted file and
 stores an accepted dump once, keyed `issue:<number>`. It then posts a short summary in the sharing channel and refreshes
-the status line and the board. It only reads: it never comments on, closes or deletes anything on GitHub.
+the status line and the board. This import only reads: it never comments on, closes or deletes anything on GitHub.
 
 - **Only the owner's own issues are read.** Anyone can open an issue with that label, so the bot imports an issue
   only when its author and the gist's owner are both the owner of `GITHUB_REPO` (`Piekario` for `Piekario/wow-mcp`).
@@ -85,6 +88,19 @@ the status line and the board. It only reads: it never comments on, closes or de
   interval that is about 12 requests an hour next to the 12 for releases, which fits the 60 an hour that GitHub allows
   without a token; a `GITHUB_TOKEN` is still recommended.
 - Needs `SHARE_DUMPS_CHANNEL_ID`; without it nothing is imported.
+
+## Issues from Discord
+
+`/issue` is the one place where the bot writes to GitHub, and it is off until `GITHUB_ISSUE_TOKEN` is set. Use a
+fine-grained token limited to this repository with the permission **Issues: read and write** and nothing else; the
+token for polling (`GITHUB_TOKEN`) is never used for writing.
+
+- The issue is opened by the token's account with the label `from-discord` and a footer saying where it came from. The
+  member's Discord name and ID are not written to GitHub; the bot answers the member privately with the issue's address.
+- `@` in the member's text is defused so that it cannot mention GitHub accounts. The title is cut to 120 characters and
+  the description to 4000.
+- One member can open one issue every 10 minutes, and all members together 20 in 24 hours. The limits are kept in
+  memory and start over when the bot restarts.
 
 ## Discord application setup
 
@@ -112,6 +128,7 @@ Settings come from the environment only, from `server/cmd/community-bot/config.g
 | `SHARE_DUMPS_CHANNEL_ID` | empty | Sharing channel; empty turns intake off |
 | `TESTER_ROLE_ID` | empty | Role mentioned for prereleases |
 | `GITHUB_TOKEN` | empty | Optional; raises the GitHub rate limit for release and shared-dump polling |
+| `GITHUB_ISSUE_TOKEN` | empty | Token that may write issues, used only by `/issue`; empty leaves the command unregistered |
 | `GITHUB_REPO` | `Piekario/wow-mcp` | Repository whose releases and shared-dump issues are read; its owner is the only trusted issue author |
 | `RELEASE_POLL_INTERVAL` | `5m` | How often releases and shared-dump issues are polled; values below `1m` are raised to `1m` |
 | `DATABASE_PATH` | `community.db` | SQLite file, created if missing |
@@ -187,13 +204,13 @@ Packages under `server/internal/community`:
 
 | Package | Kind | Contents |
 |---|---|---|
-| `card` | rules | Turns an anonymized dump into a card and a set of dumps into the coverage table |
+| `card` | rules | Turns an anonymized dump into a card, a set of dumps into the coverage table and a set of cards into a ranking |
 | `intake` | rules | Classifies a file posted for sharing: accepted, raw, tampered, too large or not a dump |
 | `releases` | rules | Picks the pending releases, finds a version and shapes the notes for an announcement |
 | `help` | rules | The canned answers, loaded from Markdown files embedded in the binary |
-| `app` | use cases | Ports and the use cases `Characters`, `ReleaseFeed` and `SharedIssues`; calls no Discord API |
+| `app` | use cases | Ports and the use cases `Characters`, `ReleaseFeed`, `SharedIssues` and `IssueDesk`; calls no Discord API |
 | `store` | adapter | SQLite storage (`modernc.org/sqlite`, no cgo) with the four tables |
-| `github` | adapter | Lists releases (conditional requests), shared-dump issues and their gists from the GitHub REST API |
+| `github` | adapter | Lists releases (conditional requests), shared-dump issues and their gists from the GitHub REST API; opens an issue for `/issue` |
 | `discord` | adapter | discordgo session, command handlers, sharing channel, announcer, embeds |
 
 `server/architecture_test.go` enforces the layering. The rule and use case packages (everything except `discord`,
