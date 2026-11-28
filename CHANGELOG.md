@@ -9,6 +9,23 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
+  `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
+  strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture
+  (`testdata/shared/wow-mcp-dump-rogue-11-esES-...json`), so every tool is run on Spanish data. Still English-only on
+  such a client: the dungeon table of `wow_dungeons` when the client gives no dungeon list (`localeNote` says so).
+- **RestedXP guide progress** (#38): new dump section `rxp` and tool `wow_rxp`. The addon reads RXPGuides in game: the
+  guide and group, the current step, up to 15 steps from the current one as text with their elements, the quest
+  objectives RestedXP tracks and its per-level numbers. Every access is guarded: when the guide's step frames cannot be
+  reached (`stepsUnavailable`), only the progress is saved. The guide text belongs to a paid addon, so `rxp` is never
+  part of a shared dump (`wow_share_dump`, `/mcp share`; a test enforces it). The tool reads the dump section, not
+  RestedXP's own file.
+- **What other addons know** (#39): new dump section `companions` and tool `wow_companions`, each part optional and
+  behind `pcall`: spells not trained yet (What's Training), bag items that are upgrades (Pawn, read without starting its
+  own scan), auction prices of bag items (Auctionator) and stat weights and gains (Forever Leveling BiS). The section
+  exists only when one of those addons is installed. The calls into What's Training, Pawn, Auctionator and RXPGuides
+  were checked against the installed addons' source; Forever Leveling BiS was not installed and is unverified, and none
+  of it has run in the real client yet. Both sections come from Alfredo Enrione's fork.
 - New tools for players who use the Profiteer addon (#36), read from its `Profiteer.lua`: `wow_economy` (views `ledger`:
   gold by day and category, `curve`: the character's gold per day, `auctions`: own auctions, `inventory`: scanned bags
   and bank with values, `recipes`: unlearned recipes), `wow_price` (an item's lowest price, history with trend, an

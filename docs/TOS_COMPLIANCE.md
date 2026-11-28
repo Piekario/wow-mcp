@@ -31,6 +31,11 @@ and compare them with the code. The project is intended for personal use on your
   reads: it registers no corrections, changes no data of those addons and calls nothing that acts in the game. It ships no quest database and
   no guide text of its own; the dump holds the locations of the player's current quests and the next steps of the player's own guide, and
   stays on the player's computer.
+- Two more sections come from other installed addons, read inside the game and only read: `rxp` (the player's RestedXP
+  guide progress and the next steps, from the tables and frames RXPGuides already holds) and `companions` (What's
+  Training, Pawn, Auctionator and Forever Leveling BiS through their public functions: untrained spells, bag upgrades,
+  bag item prices, stat weights). WowMcp changes nothing in those addons, starts no scan in them and calls nothing that
+  acts in the game. The RestedXP guide text is never included in a shared dump.
 - With the TomTom addon installed (since addon 0.18.0), the coordinates in `/mcp quest` answers are chat links. Only a click on a link
   passes its map and coordinates to TomTom (`TomTom:AddWaypoint`, the same call Questie makes), which shows a waypoint and its arrow.
   Nothing is set without that click, the character is not moved or steered, and without TomTom the coordinates stay plain text.
