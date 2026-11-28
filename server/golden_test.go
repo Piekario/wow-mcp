@@ -471,6 +471,8 @@ func goldenCases() []goldenCase {
 	add(characterVariants("wow_quest_story")...)
 	add(characterVariants("wow_map_pins")...)
 	add(characterVariants("wow_economy")...)
+	add(characterVariants("wow_rxp")...)
+	add(characterVariants("wow_companions")...)
 	add(
 		tc("wow_economy", "curve", args{"view": "curve", "days": 7}),
 		tc("wow_economy", "auctions", args{"view": "auctions"}),

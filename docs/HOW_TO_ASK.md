@@ -32,6 +32,8 @@ one optionally takes a character name.
 | `wow_lookup` | "What does this item really do?" · "What does Arcane Shot cost and how long does it take to cast?" · "Is this trinket's Use effect the same as in Classic?" (for something the dump does not know, type `/mcp item <ID, link or name>` or `/mcp spell <ID, link or name>` in game, then `/mcp reload`; shift-click an item into the command to paste its link) |
 | `wow_zone_progress` | "How many quests have I done in Darkshore and what is left?" · "Which quest chains did I leave unfinished here?" (needs Questie installed; covers the current zone and the zones of the quests in your log) |
 | `wow_guide` | "What is my next step in the guide?" · "What do I have left in this TUGs part and where do I go?" (needs Guidelime with a guide selected) |
+| `wow_rxp` | "What is my next RestedXP step?" (needs RXPGuides with a guide selected) |
+| `wow_companions` | "Which spells can I train soon?" · "Does Pawn see an upgrade in my bags?" (needs What's Training, Pawn or Auctionator) |
 | `wow_quest_story` | "When did I finish that quest?" · "What did I do at level 20?" (needs Questie) |
 | `wow_map_pins` | "Which waypoints did I save?" · "Where is the pin I set in Stormwind?" (needs TomTom or OpenMap) |
 | `wow_economy` | "Where did my gold go this week?" · "What do I have on the auction house?" (needs Profiteer) |

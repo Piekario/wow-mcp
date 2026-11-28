@@ -164,6 +164,7 @@ func (s *service) tools() []tool {
 	return slices.Concat(
 		s.addonFileTools(),
 		s.profiteerTools(),
+		s.companionTools(),
 		s.statusTools(),
 		s.characterTools(),
 		s.windowTools(),

@@ -358,6 +358,26 @@
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true,
+      "title": "What other addons know"
+    },
+    "description": "What the player's other addons already worked out, read inside the game through their own APIs (sources lists which answered): whatsTraining = spells not trained yet up to 5 levels ahead with level, cost in copper and status; pawn = bag items Pawn rates as an upgrade, with the scale and the percent; auctionator = Auctionator's auction price (copper) and its age in days for bag items; foreverBiS = stat weights and the gain of each equipped slot from Forever Leveling BiS. These are the other addons' opinions, not WowMcp's own comparison: say which addon a number comes from, and for WowMcp's own view use wow_trainer, wow_compare_item and wow_auctions. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wow_companions"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
       "title": "Character comparison"
     },
     "description": "Puts two characters of the account side by side: level, class, race, gold, played time, professions, average item level and equipment slot by slot (better = which side has the higher ilvl), with a short summary of differences and the snapshot age of each character (it warns when the snapshots differ a lot in age). a (empty = most recently dumped) and b (empty = the only other character) accept a full name, a name without the realm, or an unambiguous prefix.",
@@ -1355,6 +1375,26 @@
       "type": "object"
     },
     "name": "wow_rested"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "RestedXP guide progress"
+    },
+    "description": "Where the player is in their RestedXP (RXPGuides) leveling guide: the guide and group, the current step and the total, up to 15 steps from the current one as text with their elements (quest IDs, zone and coordinates), the quest objectives RestedXP tracks, and its per-level numbers (deaths, XP from mobs and quests). USE THIS for \"what is my next step\" when the player follows a RestedXP guide, and follow the guide's order (for Guidelime guides use wow_guide). stepsUnavailable = true means RestedXP shows the guide in a window the addon cannot read: only the step number is known then, so do not invent the step text. Data comes from the last /reload or logout in game; the snapshot.ageMinutes field says how many minutes old it is.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "description": "character name; empty = most recently dumped character",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wow_rxp"
   },
   {
     "annotations": {
