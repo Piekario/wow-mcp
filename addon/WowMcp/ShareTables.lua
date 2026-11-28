@@ -19,7 +19,8 @@ function ShareTables.isList(value)
 end
 
 local function keyText(key)
-    if type(key) == "number" and key == math.floor(key) then return ("%d"):format(key) end
+    -- Not %d: the Forever client takes it as a signed 32-bit integer and raises from 2^31.
+    if type(key) == "number" and key == math.floor(key) then return ("%.0f"):format(key) end
     return tostring(key)
 end
 
