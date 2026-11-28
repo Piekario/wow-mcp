@@ -1,0 +1,6 @@
+apiVersion: v2
+name: discord-tickets
+description: Discord Tickets (https://github.com/discord-tickets/bot) for the wow-mcp community server
+type: application
+version: 0.1.0
+appVersion: "4.0"
