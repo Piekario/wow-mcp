@@ -9,6 +9,9 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Fixed: `wow_buffs` told a non-English client that its missing class buffs were matched by English spell names "because
+  the addon is older than 0.22.0" also for a class that has no class buff groups at all (seen on a Rogue in a real esES
+  client, 2026-11-29). The note now appears only when the English rules were really used.
 - Community bot: three new commands (#22). `/compare user [other]` shows two members' linked characters side by side.
   `/leaderboard [by]` ranks the linked characters by level, achievement points or play time (top 10, equal values share
   a place, a character whose dump lacks the value is left out). `/issue` opens a GitHub issue from a short form; it is
