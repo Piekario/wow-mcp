@@ -9,6 +9,26 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Fixed: same-named characters of one realm shared one dump and one history. Forever shows every character of an account
+  under the same name (`UnitName` gives `Piekasz` for `Piekasz Forever`, `Piekasz Bank` and `Piekasz Ii`; real
+  client, 2026-11-25; on 2026-11-28 a Rogue had replaced a Warlock in the dump), so the key `Name-<realm number>` of 0.20.0 to 0.22.0 was the same for all of them: the character that
+  logged in last replaced the others in the dump, carried their deaths, event log and window sections, and their
+  numbers were mixed in one history. The key is now `Name-<realm number>-<character id>`, both parts from the
+  player's GUID, which the dump also keeps as `character.guid` (a client that gives the realm name still gets
+  `Name-Realm`). Key code moved from `Store.lua` to the new `CharacterKey.lua`.
+  - Addon: a dump under the old key moves to the character with its class and race at that character's next login;
+    the other characters start their own key. A dump that remembers a higher level than its character (deaths or
+    level-ups of a namesake) is dropped instead, so foreign data is not carried on.
+  - Server: every character takes its own part of the shared history, once: the dumps with its class and race,
+    and from `history.db` the points and events up to each of those dumps (what happened before a dump was saved
+    with it). It works in any login order and also when an older server already recorded the new key; the shared
+    history itself is left as it is. The character's history directory remembers the keys it took in `adopted.txt`.
+  - The realm of the new key is still the realm number, so auction prices stay under the same realm.
+  - A character can be chosen by class (`rogue`), and a name that fits several characters lists them with class
+    and level.
+  - Not recovered: sections the old shared dump carried for a character other than the last one to log in (bank,
+    mail, death counter) start again at that character's next visit or death.
+  Issue #42.
 - Community bot: three new commands (#22). `/compare user [other]` shows two members' linked characters side by side.
   `/leaderboard [by]` ranks the linked characters by level, achievement points or play time (top 10, equal values share
   a place, a character whose dump lacks the value is left out). `/issue` opens a GitHub issue from a short form; it is

@@ -29,3 +29,41 @@ func TestLookupSameNameOnDifferentRealms(t *testing.T) {
 		t.Errorf("empty = last dumped: %v %v", name, err)
 	}
 }
+
+func TestLookupNamesakesOnOneRealm(t *testing.T) {
+	character := func(class, token string, level int64) Snapshot {
+		return Snapshot{"character": map[string]any{"class": class, "classToken": token, "level": level}}
+	}
+	db := &Database{Characters: map[string]Snapshot{
+		"Piekasz-6842-00AA11": character("Warlock", "WARLOCK", 34),
+		"Piekasz-6842-00BB22": character("Rogue", "ROGUE", 4),
+	}}
+	if name, _, err := db.Lookup("rogue"); err != nil || name != "Piekasz-6842-00BB22" {
+		t.Errorf("the class picks one of the namesakes: %v %v", name, err)
+	}
+	_, _, err := db.Lookup("Piekasz")
+	if err == nil || !strings.Contains(err.Error(), "Piekasz-6842-00AA11 (Warlock 34), Piekasz-6842-00BB22 (Rogue 4)") {
+		t.Errorf("namesakes must be listed with class and level: %v", err)
+	}
+}
+
+func TestParseKey(t *testing.T) {
+	for key, want := range map[string]Key{
+		"Piekasz":               {Name: "Piekasz"},
+		"Piekasz-Realm 7 PvE":   {Name: "Piekasz", Realm: "Realm 7 PvE"},
+		"Piekasz-Azjol-Nerub":   {Name: "Piekasz", Realm: "Azjol-Nerub"},
+		"Piekasz-6842":          {Name: "Piekasz", Realm: "6842"},
+		"Piekasz-6842-0A1B2C3D": {Name: "Piekasz", Realm: "6842", ID: "0A1B2C3D"},
+	} {
+		if got := ParseKey(key); got != want {
+			t.Errorf("%s: %+v, want %+v", key, got, want)
+		}
+	}
+	if !ParseKey("Piekasz-6842").SharedByNamesakes() || ParseKey("Piekasz-6842-0A1B2C3D").SharedByNamesakes() ||
+		ParseKey("Piekasz-Realm 7").SharedByNamesakes() || ParseKey("Piekasz").SharedByNamesakes() {
+		t.Error("only Name-<realm number> is shared by namesakes")
+	}
+	if RealmOf("Piekasz-6842-0A1B2C3D") != "6842" {
+		t.Error("the realm of a key with a character id is the realm number: auction prices are kept per realm")
+	}
+}

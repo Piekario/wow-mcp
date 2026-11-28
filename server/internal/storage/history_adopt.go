@@ -6,6 +6,8 @@ package storage
 import (
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 )
 
 // Keys returns the names of the character directories in the history. A directory name is the character key unless
@@ -30,9 +32,18 @@ func (h *History) Keys() ([]string, error) {
 	return keys, nil
 }
 
-// Adopt copies the snapshots kept under the key from to the key to, skipping the times to already has. The from
-// directory is left as it is, so a wrong match loses nothing.
-func (h *History) Adopt(from, to string) error {
+// adoptedFile lists, one per line, the keys whose snapshots a character directory has already taken over.
+const adoptedFile = "adopted.txt"
+
+// HasAdopted says the key to already took its snapshots from the key from.
+func (h *History) HasAdopted(to, from string) bool {
+	data, err := os.ReadFile(filepath.Join(h.characterDir(to), adoptedFile))
+	return err == nil && slices.Contains(strings.Split(string(data), "\n"), from)
+}
+
+// Adopt copies the snapshots of the given times kept under the key from to the key to, skipping the times to already
+// has, and remembers that it did (HasAdopted). The from directory is left as it is, so a wrong match loses nothing.
+func (h *History) Adopt(from, to string, times []int64) error {
 	h.writeMu.Lock()
 	defer h.writeMu.Unlock()
 	source, err := h.entries(from)
@@ -52,7 +63,7 @@ func (h *History) Adopt(from, to string) error {
 		return err
 	}
 	for _, e := range source {
-		if have[e.dumpedAt] {
+		if have[e.dumpedAt] || !slices.Contains(times, e.dumpedAt) {
 			continue
 		}
 		data, err := readLimited(e.path, maxSnapshotBytes)
@@ -63,5 +74,17 @@ func (h *History) Adopt(from, to string) error {
 			return err
 		}
 	}
-	return nil
+	return h.markAdopted(dir, from)
+}
+
+func (h *History) markAdopted(dir, from string) error {
+	path := filepath.Join(dir, adoptedFile)
+	data, err := os.ReadFile(path)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	if slices.Contains(strings.Split(string(data), "\n"), from) {
+		return nil
+	}
+	return writeAtomic(path, append(data, []byte(from+"\n")...))
 }

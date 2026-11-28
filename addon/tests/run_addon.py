@@ -2772,7 +2772,6 @@ def check_passed_guide_steps() -> None:
 def check_realmless_key() -> None:
     """Addon 0.14.1: a client build that gives no realm name keeps the character's saved "Name-Realm" key."""
     runtime, g, addon_ns = load_addon("forever")
-    store = addon_ns.Store
     runtime.execute("""
         WowMcpDB.characters = {
             ["Piekasz-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "old" },
@@ -2781,7 +2780,7 @@ def check_realmless_key() -> None:
         }
         WowMcpDB.last = "Piekasz"
     """)
-    assert store.characterKey() == "Piekasz-Realm 7", store.characterKey()
+    assert addon_ns.CharacterKey.current() == "Piekasz-Realm 7", addon_ns.CharacterKey.current()
     event_dispatcher(g)(None, "PLAYER_LOGIN")
     characters = g.WowMcpDB["characters"]
     # The newer bare dump moved under the realm key; the other character is untouched.
@@ -2789,7 +2788,7 @@ def check_realmless_key() -> None:
     assert characters["Piekasz-Realm 2"]["dumpedAt"] == 300 and g.WowMcpDB["last"] == "Piekasz-Realm 7"
     # The key stays for the session even when the client no longer tells the class (character released at exit).
     runtime.execute("function UnitClass() return nil end")
-    assert store.characterKey() == "Piekasz-Realm 7"
+    assert addon_ns.CharacterKey.current() == "Piekasz-Realm 7"
     g.SlashCmdList["WOWMCP"]("reload")
     assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["last"] == "Piekasz-Realm 7"
 
@@ -2799,28 +2798,81 @@ def check_realmless_key() -> None:
         local same = { classToken = "HUNTER", raceToken = "NightElf" }
         WowMcpDB.characters = { ["Piekasz-A"] = { character = same }, ["Piekasz-B"] = { character = same } }
     """)
-    assert addon_ns.Store.characterKey() == "Piekasz"
-    # No realm name and no saved realm key: the realm number from the GUID keeps same-named characters apart,
-    # and the dump saved under the bare name moves to the new key.
+    assert addon_ns.CharacterKey.current() == "Piekasz"
+    # No realm name: the whole GUID keeps same-named characters of one realm apart (Forever shows "Piekasz Forever"
+    # and "Piekasz Bank" as "Piekasz"), and the dump saved under the bare name moves to the new key.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute("""
         function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end
         WowMcpDB.characters = { ["Piekasz"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "bare" } }
         WowMcpDB.last = "Piekasz"
     """)
-    assert addon_ns.Store.characterKey() == "Piekasz-5827", addon_ns.Store.characterKey()
+    key = "Piekasz-5827-0A1B2C3D"
+    assert addon_ns.CharacterKey.current() == key, addon_ns.CharacterKey.current()
     event_dispatcher(g)(None, "PLAYER_LOGIN")
-    assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["characters"]["Piekasz-5827"]["note"] == "bare"
+    assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["characters"][key]["note"] == "bare"
     g.SlashCmdList["WOWMCP"]("")
-    assert g.WowMcpDB["characters"]["Piekasz-5827"]["character"]["realmId"] == "5827"
+    character = g.WowMcpDB["characters"][key]["character"]
+    assert character["realmId"] == "5827" and character["guid"] == "Player-5827-0A1B2C3D", dict(character)
+
+    # The "Name-<realm number>" key of 0.20.0 to 0.22.0 was shared by every same-named character of the realm. The character
+    # of the dump's class and race takes it; the others start their own key and leave it alone.
+    shared = """
+        WowMcpDB.characters = {
+            ["Piekasz-5827"] = { dumpedAt = 200, character = { classToken = "%s", raceToken = "%s" }, note = "shared" },
+            ["Piekasz-5827-0000BEEF"] = { dumpedAt = 150, character = { classToken = "HUNTER", raceToken = "NightElf", guid = "Player-5827-0000BEEF" } },
+        }
+        WowMcpDB.last = "Piekasz-5827"
+    """
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
+    runtime.execute(shared % ("ROGUE", "Orc"))
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    g.SlashCmdList["WOWMCP"]("reload")
+    characters = g.WowMcpDB["characters"]
+    assert characters["Piekasz-5827"]["note"] == "shared" and characters[key]["note"] is None
+    assert characters["Piekasz-5827-0000BEEF"]["dumpedAt"] == 150 and g.WowMcpDB["last"] == key
+
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
+    runtime.execute(shared % ("HUNTER", "NightElf"))
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    characters = g.WowMcpDB["characters"]
+    # The same class and race as the twin with another GUID: only the dump without a GUID is taken.
+    assert characters["Piekasz-5827"] is None and characters[key]["note"] == "shared" and g.WowMcpDB["last"] == key
+    assert characters["Piekasz-5827-0000BEEF"]["dumpedAt"] == 150
+
+    # A shared dump that remembers a higher level than the player carried another character's deaths and events:
+    # it is dropped, not taken.
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
+    runtime.execute("""
+        WowMcpDB.characters = { ["Piekasz-5827"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf", level = 4 },
+            deaths = { count = 44, recent = { { level = 59, at = 100 } } } } }
+        WowMcpDB.last = "Piekasz-5827"
+    """)
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    assert g.WowMcpDB["characters"]["Piekasz-5827"] is None and g.WowMcpDB["last"] is None
+    g.SlashCmdList["WOWMCP"]("reload")
+    assert g.WowMcpDB["characters"][key]["deaths"] is None, dict(g.WowMcpDB["characters"][key])
+
+    # A "Name-Realm" key kept from before the realm number moves to the GUID key too.
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute("""
+        function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end
+        WowMcpDB.characters = { ["Piekasz-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "named" } }
+    """)
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    characters = g.WowMcpDB["characters"]
+    assert characters["Piekasz-Realm 7"] is None and characters[key]["note"] == "named"
     # A GUID in another shape changes nothing.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function UnitGUID() return "0x0000000001" end')
-    assert addon_ns.Store.characterKey() == "Piekasz"
+    assert addon_ns.CharacterKey.current() == "Piekasz"
     # A realm name from the client always wins; the normalized name is the second choice.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function GetNormalizedRealmName() return "Realm2" end')
-    assert addon_ns.Store.characterKey() == "Piekasz-Realm2"
+    assert addon_ns.CharacterKey.current() == "Piekasz-Realm2"
 
 
 TOMTOM_STUB = r"""

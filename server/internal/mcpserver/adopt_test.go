@@ -77,3 +77,91 @@ func TestACharacterWithANewKeyTakesItsOldHistory(t *testing.T) {
 		t.Fatalf("a second run changed the history: %d points", len(again))
 	}
 }
+
+// Addons 0.20.0 to 0.22.0 saved every same-named character of a realm under "Name-<realm number>". Each character
+// takes its own dumps, points and events out of that history, in whatever order the characters log in, also when a
+// server from before the fix already recorded the new key.
+func TestNamesakesSplitTheirSharedHistory(t *testing.T) {
+	dir := t.TempDir()
+	files := storage.NewHistory(dir, 20)
+	long, err := ledger.Open(filepath.Join(dir, "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer long.Close()
+	event := func(at int64) map[string]any {
+		return map[string]any{"entries": []any{map[string]any{"kind": "level", "level": at, "at": at}}}
+	}
+	record := func(key string, at int64, class, race string) *snapshot.Database {
+		t.Helper()
+		dump := dumpOf(at, class, race)
+		dump["eventLog"] = event(at - 5)
+		db := &snapshot.Database{Characters: map[string]snapshot.Snapshot{key: dump}}
+		adoptFormerKeys(db, files, long)
+		files.Record(db)
+		long.Record(db, files)
+		return db
+	}
+	record("Ana-77", 100, "WARLOCK", "Scourge")
+	record("Ana-77", 200, "WARLOCK", "Scourge")
+	record("Ana-77", 300, "SHAMAN", "Troll")
+	record("Ana-77", 400, "WARLOCK", "Scourge")
+	record("Ana-77", 500, "ROGUE", "Orc")
+
+	// The Warlock logs in first, while the shared key still holds the Rogue's dump, and an older server has already
+	// recorded the new key.
+	if err := files.Save("Ana-77-00AA11", dumpOf(600, "WARLOCK", "Scourge")); err != nil {
+		t.Fatal(err)
+	}
+	db := &snapshot.Database{Characters: map[string]snapshot.Snapshot{
+		"Ana-77":        dumpOf(500, "ROGUE", "Orc"),
+		"Ana-77-00AA11": dumpOf(610, "WARLOCK", "Scourge"),
+		"Ana-78-00CC33": dumpOf(620, "WARLOCK", "Scourge"),
+	}}
+	for range 2 {
+		adoptFormerKeys(db, files, long)
+		files.Record(db)
+		long.Record(db, files)
+	}
+	record("Ana-77-00BB22", 700, "ROGUE", "Orc")
+
+	for key, want := range map[string][]int64{
+		"Ana-77-00AA11": {100, 200, 400, 600, 610},
+		"Ana-77-00BB22": {500, 700},
+		"Ana-78-00CC33": {620},
+	} {
+		if kept, _ := files.List(key); !sameTimes(kept, want) {
+			t.Errorf("%s: file history %v, want %v", key, kept, want)
+		}
+		points, _ := long.Points(key)
+		var at []int64
+		for _, p := range points {
+			at = append(at, p.At)
+		}
+		if !sameTimes(at, want) {
+			t.Errorf("%s: ledger points %v, want %v", key, at, want)
+		}
+	}
+	events, _ := long.Events("Ana-77-00AA11", 0, 1000)
+	if len(events) != 3 {
+		t.Errorf("the Warlock's events: %+v, want those before the dumps at 100, 200 and 400", events)
+	}
+	if events, _ := long.Events("Ana-77-00BB22", 0, 1000); len(events) != 2 {
+		t.Errorf("the Rogue's events: %+v, want those before the dumps at 500 and 700", events)
+	}
+	if shared, _ := files.List("Ana-77"); len(shared) != 5 {
+		t.Errorf("the shared key lost dumps: %v", shared)
+	}
+}
+
+func sameTimes(got, want []int64) bool {
+	if len(got) != len(want) {
+		return false
+	}
+	for i := range got {
+		if got[i] != want[i] {
+			return false
+		}
+	}
+	return true
+}

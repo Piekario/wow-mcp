@@ -23,6 +23,7 @@ QuestRewards.lua
 TalentGrid.lua
 TraitTree.lua
 Store.lua
+CharacterKey.lua
 Beasts.lua
 Events.lua
 Timing.lua

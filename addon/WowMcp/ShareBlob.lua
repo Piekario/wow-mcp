@@ -47,7 +47,7 @@ end
 function ShareBlob.json()
     local dump = Store.savedCurrentCharacter()
     if type(dump) ~= "table" or type(dump.character) ~= "table" then return nil, "noDump" end
-    local snapshot, sections, leftOut = ShareAnonymize.run(Store.characterKey(), dump)
+    local snapshot, sections, leftOut = ShareAnonymize.run(ns.CharacterKey.current(), dump)
     if not snapshot then return nil, "noDump" end
     return ShareJson.encode({
         format = Rules.format, formatVersion = Rules.formatVersion, source = "addon " .. ns.ADDON_VERSION,
