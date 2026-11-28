@@ -177,10 +177,10 @@ local function owner(characterKey, dump)
     local name, realms = character.name, {}
     if type(name) ~= "string" or name == "" then name = Aliases.baseName(characterKey) end
     local prefix = name .. "-"
-    local realm = characterKey:sub(1, #prefix) == prefix and characterKey:sub(#prefix + 1)
+    local suffix = characterKey:sub(1, #prefix) == prefix and characterKey:sub(#prefix + 1)
     -- "<realm number>-<character id>" is no realm name either.
-    if realm and not isNumber(realm) and not realm:match("^%d+%-%x%x%x%x+$") then
-        realms[#realms + 1] = realm
+    if suffix and not isNumber(suffix) and not suffix:match("^%d+%-%x%x%x%x+$") then
+        realms[#realms + 1] = suffix
     end
     for _, field in ipairs({ "realm", "realmName" }) do
         local realm = character[field]
