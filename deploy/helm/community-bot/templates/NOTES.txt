@@ -1,0 +1,11 @@
+wow-mcp community bot {{ .Values.image.tag | default .Chart.AppVersion }} installed as {{ include "community-bot.fullname" . }}.
+
+The bot reads its tokens from the existing Secret "{{ .Values.existingSecret }}" (keys DISCORD_BOT_TOKEN, optional GITHUB_TOKEN).
+The chart does not create it. If it is missing the pod stays in CreateContainerConfigError:
+
+  kubectl -n {{ .Release.Namespace }} create secret generic {{ .Values.existingSecret }} \
+    --from-literal=DISCORD_BOT_TOKEN=<token> --from-literal=GITHUB_TOKEN=<token>
+
+Check:
+  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "community-bot.fullname" . }}
+  kubectl -n {{ .Release.Namespace }} logs deploy/{{ include "community-bot.fullname" . }}

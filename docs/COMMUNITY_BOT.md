@@ -1,0 +1,202 @@
+# Community Discord bot
+
+The community bot is a second program in the same Go module as the MCP server. It runs in the project's Discord server
+and does three things: it shows character cards built from shared dumps, announces project releases, and answers common
+questions from canned Markdown files.
+
+The MCP server is unchanged by it: `wow-mcp` still makes no network connection. The bot never touches the game. It reads
+only what members post in the sharing channel, the commands they type, and the project's public GitHub releases.
+
+- Source: `server/cmd/community-bot` (entry point, settings, health endpoint) and `server/internal/community/` (rules,
+  use cases and adapters, see [Code layout](#code-layout)).
+- Image: `deploy/community-bot/Dockerfile`. Deployment: the Helm chart in `deploy/helm/community-bot/`.
+- Outbound connections only: the Discord gateway and REST API, and `api.github.com`. Its one listening port serves
+  `/healthz` for the Kubernetes probes.
+
+## Commands
+
+| Command | Answer | Visible to |
+|---|---|---|
+| `/character show [user]` | The card of your linked character, or of another member | Everyone |
+| `/character link file` | Links a dump made by `wow_share_dump` to your account, replacing an earlier link | You |
+| `/character unlink` | Deletes your linked dump | You |
+| `/coverage` | Classes, languages and client builds that have been shared | Everyone |
+| `/release [version]` | A release with its notes and links (default: the newest stable release) | Everyone |
+| `/faq topic` | The canned answer for a topic; the field suggests topics as you type | Everyone |
+| `/install` | The same answer as `/faq install` | Everyone |
+| `/tool name` | What a tool does and how to use it; the field suggests tool names as you type | Everyone |
+
+Errors and "not found" answers are visible to you only. Commands are registered for the one server named by
+`DISCORD_GUILD_ID`, and the registration is replaced at every start.
+
+Two things happen without a command:
+
+- **Sharing channel intake.** A file posted in `SHARE_DUMPS_CHANNEL_ID` is checked. A dump that passes gets a "Thank you
+  for sharing!" reply with a short summary and is counted in `/coverage`. A raw or edited dump is removed and the poster
+  is mentioned with the reason. Other files are left alone, and files over 5 MiB are ignored.
+- **Release announcements.** Every `RELEASE_POLL_INTERVAL` the bot reads the project's releases and posts each new
+  published release once, oldest first, in `ANNOUNCEMENTS_CHANNEL_ID`. The notes are cut to about 3500 characters and
+  the post links to the GitHub release, CurseForge and npm. Drafts are never posted. A prerelease mentions the tester
+  role when `TESTER_ROLE_ID` is set. On a new installation the existing releases are marked as announced, so a first
+  start does not replay the history.
+
+## Privacy
+
+- **Only anonymized dumps are kept.** A file is stored only when running the anonymizer over it again leaves it
+  unchanged. The stored copy is the re-encoded file.
+- **Raw dumps do not stay public.** A file that still holds names, such as a SavedVariables file, or one that was
+  edited after anonymizing, is removed from the sharing channel and never stored.
+- **Cards show no character, guild or realm name.** The dump does not contain them. The card title is the member's
+  Discord display name. The card shows class, race, faction, level, item level, talents, professions, legacy points,
+  achievements, and gear with item names.
+- **`/character unlink` deletes the stored dump** of your account. A dump posted in the sharing channel is counted in
+  `/coverage` as identity fields only, and no command removes that count.
+
+The database has three tables and nothing else:
+
+| Table | Holds |
+|---|---|
+| `characters` | One row per linked account: the Discord user ID, the stored dump, its identity fields, the link time |
+| `samples` | One row per dump posted in the sharing channel, keyed by message and attachment: identity fields, time |
+| `announced` | The tag of each release already announced, and when |
+
+Identity fields are class, race, faction, level, locale, client version, client build, addon version and dump time. The
+bot stores no character, guild, realm or player name.
+
+## Discord application setup
+
+1. In the Discord Developer Portal, create an application and add a bot user. Copy the bot token (`<bot token>` below)
+   and keep it in a Secret; the token is shown once.
+2. Under **Bot**, enable the **Message Content** intent. It is a privileged intent and the bot needs it to read the
+   attachments in the sharing channel. The bot uses no other privileged intent.
+3. Under **OAuth2 > URL Generator**, select the scopes `bot` and `applications.commands`, and the bot permissions View
+   Channel, Send Messages, Embed Links and Read Message History. Open the generated URL and add the bot to your server.
+4. Give the bot **Manage Messages** in the sharing channel only, as a channel permission. Do not grant it server-wide:
+   the bot needs it only to remove raw dumps.
+5. Copy the server ID and the channel and role IDs you need. In Discord, enable Developer Mode under Advanced settings,
+   then right-click the item and choose Copy ID.
+
+## Configuration
+
+Settings come from the environment only, from `server/cmd/community-bot/config.go`.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DISCORD_BOT_TOKEN` | none, required | Bot token |
+| `DISCORD_GUILD_ID` | none, required | The server the commands are registered in |
+| `ANNOUNCEMENTS_CHANNEL_ID` | empty | Channel for release announcements; empty turns them off |
+| `SHARE_DUMPS_CHANNEL_ID` | empty | Sharing channel; empty turns intake off |
+| `TESTER_ROLE_ID` | empty | Role mentioned for prereleases |
+| `GITHUB_TOKEN` | empty | Optional; raises the GitHub rate limit for release polling |
+| `GITHUB_REPO` | `Piekario/wow-mcp` | Repository whose releases are read |
+| `RELEASE_POLL_INTERVAL` | `5m` | How often releases are polled; values below `1m` are raised to `1m` |
+| `DATABASE_PATH` | `community.db` | SQLite file, created if missing |
+| `HEALTH_ADDR` | `:8080` | Address of the health endpoint |
+
+The health endpoint answers `GET /healthz` with 200 while the Discord gateway session is open and 503 otherwise, so
+Kubernetes restarts a bot that has lost Discord.
+
+## Running locally
+
+From the `server` directory, with the variables set:
+
+```sh
+cd server
+export DISCORD_BOT_TOKEN='<bot token>'
+export DISCORD_GUILD_ID='<server ID>'
+export SHARE_DUMPS_CHANNEL_ID='<sharing channel ID>'
+export ANNOUNCEMENTS_CHANNEL_ID='<announcements channel ID>'
+export DATABASE_PATH="$PWD/community.db"
+go run ./cmd/community-bot
+```
+
+Check it with `curl -i http://localhost:8080/healthz`. The community packages and the architecture rules are tested with
+`go test ./internal/community/... && go test -run Architecture .`.
+
+## Deploying to Kubernetes
+
+The image is `ghcr.io/piekario/wow-mcp-community-bot`. The workflow
+`.github/workflows/community-bot-image.yml` builds it for linux/amd64 and linux/arm64 on every `v*` tag and tags it with
+the version and `latest`. It can also be run by hand with a version input. The image is public.
+
+1. Create the Secret once. The chart never creates it and never holds a token. Use placeholders, or write the values
+   from a secret manager:
+
+   ```sh
+   kubectl create namespace <namespace>
+   kubectl -n <namespace> create secret generic wow-mcp-community-bot \
+     --from-literal=DISCORD_BOT_TOKEN='<bot token>' \
+     --from-literal=GITHUB_TOKEN='<optional GitHub token>'
+   ```
+
+   Leave out `GITHUB_TOKEN` to poll GitHub unauthenticated. A SealedSecret with the same name and keys works as well.
+   After changing the Secret, run `kubectl -n <namespace> rollout restart deploy/wow-mcp-community-bot`.
+
+2. Write `my-values.yaml` with the IDs from the setup step:
+
+   ```yaml
+   config:
+     discordGuildId: "<server ID>"
+     announcementsChannelId: "<announcements channel ID>"
+     shareDumpsChannelId: "<sharing channel ID>"
+     testerRoleId: "<tester role ID>"
+   ```
+
+3. Install or upgrade with one command:
+
+   ```sh
+   helm upgrade --install wow-mcp-community-bot deploy/helm/community-bot \
+     -n <namespace> --create-namespace -f my-values.yaml
+   ```
+
+   Pin a version with `--set image.tag=<version>`. The default tag is `latest`.
+
+The pod has one replica and the `Recreate` strategy, because SQLite has a single writer and the old pod must release the
+database before the new one opens it. Its data is a 1Gi volume at `/data` that survives uninstall and rollback. The
+chart creates no Service and no Ingress: nothing connects to the bot except the kubelet probes. The network policy
+allows ingress from nothing, and egress only to DNS and TCP 443 outside private ranges; it needs a CNI that enforces
+NetworkPolicy. The full value list is in `deploy/helm/community-bot/README.md`.
+
+## Code layout
+
+Packages under `server/internal/community`:
+
+| Package | Kind | Contents |
+|---|---|---|
+| `card` | rules | Turns an anonymized dump into a card and a set of dumps into the coverage table |
+| `intake` | rules | Classifies a file posted for sharing: accepted, raw, tampered, too large or not a dump |
+| `releases` | rules | Picks the pending releases, finds a version and shapes the notes for an announcement |
+| `help` | rules | The canned answers, loaded from Markdown files embedded in the binary |
+| `app` | use cases | Ports and the use cases `Characters` and `ReleaseFeed`; calls no Discord API |
+| `store` | adapter | SQLite storage (`modernc.org/sqlite`, no cgo) with the three tables |
+| `github` | adapter | Lists releases from the GitHub REST API with conditional requests |
+| `discord` | adapter | discordgo session, command handlers, sharing channel, announcer, embeds |
+
+`server/architecture_test.go` enforces the layering. The rule and use case packages (everything except `discord`,
+`github` and `store`) may import only the standard library and other `wowmcp` packages. They may not use the network or
+run processes, and they may not import an adapter. The rule packages do no I/O and no logging; the adapters do the
+Discord, GitHub and database I/O and the logging.
+
+## Editing the canned answers
+
+The answers are Markdown files in `server/internal/community/help/`:
+
+- `topics/*.md` are the answers of `/faq` (and `/install` for `install.md`).
+- `tools/*.md` are the answers of `/tool`.
+
+The file name without `.md` is the ID the command takes, for example `topics/share-dump.md` is `/faq share-dump` and
+`tools/wow_bags.md` is `/tool wow_bags`. A file has this shape:
+
+```markdown
+# Install the server and the addon
+> One line shown in the autocomplete list, at most 100 characters.
+
+The body, Markdown, at most 1500 characters.
+```
+
+- The first non-empty line must be `# ` followed by the title. Without it the bot does not start.
+- The `> ` summary line is optional.
+- The rest of the file is the body, shown as the embed description.
+
+The files are embedded with `go:embed`, so an edit takes effect after the image is rebuilt and deployed.
+`go test ./internal/community/help/...` checks the title, the length limits and the required topics.

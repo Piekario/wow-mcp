@@ -1,0 +1,5 @@
+# Only server/ is needed to build the bot.
+*
+!server/
+server/**/*_test.go
+server/dist/

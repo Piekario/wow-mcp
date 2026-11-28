@@ -1,0 +1,18 @@
+# SQLite database. Kept on uninstall and rollback: it holds the bot's state.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "community-bot.fullname" . }}-data
+  labels:
+    {{- include "community-bot.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/resource-policy": keep
+spec:
+  accessModes:
+    - ReadWriteOnce
+  {{- with .Values.persistence.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.persistence.size | quote }}
