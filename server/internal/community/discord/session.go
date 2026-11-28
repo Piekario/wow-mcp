@@ -29,9 +29,9 @@ func (s liveSession) AppID() string {
 	return s.State.User.ID
 }
 
-// Bot permissions the invite needs: View Channel, Send Messages, Embed Links, Read Message History, and
+// RequiredPermissions is the permission set of the invite link: View Channel, Send Messages, Embed Links, Read Message History, and
 // Manage Messages in the sharing channel only. The Message Content intent must be enabled in the Developer Portal.
-const requiredPermissions = discordgo.PermissionViewChannel |
+const RequiredPermissions = discordgo.PermissionViewChannel |
 	discordgo.PermissionSendMessages |
 	discordgo.PermissionEmbedLinks |
 	discordgo.PermissionReadMessageHistory |

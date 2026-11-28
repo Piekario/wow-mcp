@@ -213,7 +213,7 @@ func TestCommandDefinitionsAreValid(t *testing.T) {
 	names := map[string]bool{}
 	for _, c := range commandDefinitions() {
 		names[c.Name] = true
-		if c.Description == "" || *c.DMPermission {
+		if c.Description == "" {
 			t.Errorf("%s: bad definition", c.Name)
 		}
 	}

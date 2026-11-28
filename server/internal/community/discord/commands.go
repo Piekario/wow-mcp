@@ -25,7 +25,6 @@ const (
 )
 
 func commandDefinitions() []*discordgo.ApplicationCommand {
-	guildOnly := false
 	cmds := []*discordgo.ApplicationCommand{
 		{
 			Name:        cmdCharacter,
@@ -56,9 +55,6 @@ func commandDefinitions() []*discordgo.ApplicationCommand {
 			Options: []*discordgo.ApplicationCommandOption{
 				{Type: discordgo.ApplicationCommandOptionString, Name: optName, Description: "Tool name", Required: true, Autocomplete: true},
 			}},
-	}
-	for _, c := range cmds {
-		c.DMPermission = &guildOnly
 	}
 	return cmds
 }
