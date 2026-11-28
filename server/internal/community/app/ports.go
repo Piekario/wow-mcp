@@ -39,6 +39,7 @@ type CharacterStore interface {
 
 type SampleStore interface {
 	RecordSample(ctx context.Context, s SharedSample) error
+	HasSample(ctx context.Context, key string) (bool, error)
 	SampleIdentities(ctx context.Context) ([]sharedump.Identity, error)
 }
 

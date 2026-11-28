@@ -9,6 +9,12 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Community bot: dumps shared through the web page are now counted. The bot reads the `shared-dump` issues of the
+  repository on its poll interval, fetches the gist of each new one, runs it through the same check as a posted file,
+  stores an accepted dump once, posts a summary in the sharing channel and refreshes the coverage. Only issues opened by
+  the repository owner and pointing at the owner's own gists are read; the bot never writes to GitHub. The bot's file
+  check now also accepts the envelope of a dump built inside the game (`"source": "addon <version>"` in place of the
+  server's `about` text); before, such a file was refused as edited, also when posted in the channel.
 - `/mcp share` shows one thing to copy instead of two: the address `https://share.piekasz.tv/#<text>` with the anonymized
   dump after the `#`. The page moves that text into its box (a browser sends the part after `#` nowhere, so the dump
   still reaches the endpoint only when the player presses Share) and removes it from the address. A pasted address is

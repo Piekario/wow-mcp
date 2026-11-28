@@ -22,7 +22,7 @@ type envelope struct {
 // text that sharedump.Encode would never write: only the fields Encode writes, with values of the kind it writes.
 var (
 	envelopeFields = map[string]bool{
-		"format": true, "formatVersion": true, "serverVersion": true, "about": true,
+		"format": true, "formatVersion": true, "serverVersion": true, "about": true, "source": true,
 		"character": true, "report": true, "snapshot": true,
 	}
 	identityFields = map[string]bool{
@@ -42,6 +42,8 @@ const maxIdentityText = 64
 var (
 	plainVersion = regexp.MustCompile(`^[0-9A-Za-z.+_-]{1,32}$`)
 	sectionName  = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]{0,63}$`)
+	// addonSource is the "source" of a dump the addon built inside the game (/mcp share): "addon <version>".
+	addonSource = regexp.MustCompile(`^addon [0-9A-Za-z.+_-]{1,32}$`)
 )
 
 // encodedAbout is the "about" text sharedump.Encode writes; a file with any other text there was edited.
@@ -73,7 +75,7 @@ func readEnvelope(root map[string]any) (envelope, string) {
 	if version, ok := root["formatVersion"].(int64); !ok || version != sharedump.FormatVersion {
 		return envelope{}, reasonVersion
 	}
-	if about, _ := root["about"].(string); about == "" || about != encodedAbout() {
+	if !aboutOK(root) {
 		return envelope{}, reasonExtraFields
 	}
 	if !identityBlockOK(root["character"]) || !reportOK(root["report"]) {
@@ -84,6 +86,19 @@ func readEnvelope(root map[string]any) (envelope, string) {
 		return envelope{}, reasonUnreadable
 	}
 	return envelope{snapshot: snap, serverVersion: serverVersion(root["serverVersion"])}, ""
+}
+
+// aboutOK accepts the two envelopes there are: the server's, with its "about" text and no source, and the addon's,
+// which names itself in "source" and has no "about".
+func aboutOK(root map[string]any) bool {
+	about, hasAbout := root["about"]
+	source, hasSource := root["source"]
+	if hasSource {
+		text, _ := source.(string)
+		return !hasAbout && addonSource.MatchString(text)
+	}
+	text, _ := about.(string)
+	return text != "" && text == encodedAbout()
 }
 
 func serverVersion(value any) string {

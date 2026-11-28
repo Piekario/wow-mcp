@@ -61,12 +61,30 @@ The database has four tables and nothing else:
 | Table | Holds |
 |---|---|
 | `characters` | One row per linked account: the Discord user ID, the stored dump, its identity fields, the link time |
-| `samples` | One row per dump posted in the sharing channel, keyed by message and attachment: the anonymized dump, identity fields, time |
+| `samples` | One row per dump posted in the sharing channel (keyed by message and attachment) or shared through the web page (keyed `issue:<number>`): the anonymized dump, identity fields, time |
 | `announced` | The tag of each release already announced, and when |
 | `boards` | The ID of the coverage message in the sharing channel |
 
 Identity fields are class, race, faction, level, locale, client version, client build, addon version and dump time. The
 bot stores no character, guild, realm or player name.
+
+## Dumps shared through the web page
+
+Players can also share from the game or the MCP server through the web page. That path ends in a GitHub issue with the
+label `shared-dump`, whose body links a secret gist holding the anonymized dump. The bot reads those issues on the
+same poll interval as releases, fetches the gist of each new one, runs it through the same check as a posted file and
+stores an accepted dump once, keyed `issue:<number>`. It then posts a short summary in the sharing channel and refreshes
+the status line and the board. It only reads: it never comments on, closes or deletes anything on GitHub.
+
+- **Only the owner's own issues are read.** Anyone can open an issue with that label, so the bot imports an issue
+  only when its author and the gist's owner are both the owner of `GITHUB_REPO` (`Piekario` for `Piekario/wow-mcp`).
+  It never fetches a link chosen by anyone else.
+- **Each issue is looked at once.** A stored issue is skipped from then on. An issue whose gist was not accepted, or
+  was not the owner's, is remembered until the bot restarts; a gist that cannot be fetched is tried three times.
+- **Request budget.** Each poll costs one list request plus one gist request per new issue. With the default
+  interval that is about 12 requests an hour next to the 12 for releases, which fits the 60 an hour that GitHub allows
+  without a token; a `GITHUB_TOKEN` is still recommended.
+- Needs `SHARE_DUMPS_CHANNEL_ID`; without it nothing is imported.
 
 ## Discord application setup
 
@@ -93,9 +111,9 @@ Settings come from the environment only, from `server/cmd/community-bot/config.g
 | `ANNOUNCEMENTS_CHANNEL_ID` | empty | Channel for release announcements; empty turns them off |
 | `SHARE_DUMPS_CHANNEL_ID` | empty | Sharing channel; empty turns intake off |
 | `TESTER_ROLE_ID` | empty | Role mentioned for prereleases |
-| `GITHUB_TOKEN` | empty | Optional; raises the GitHub rate limit for release polling |
-| `GITHUB_REPO` | `Piekario/wow-mcp` | Repository whose releases are read |
-| `RELEASE_POLL_INTERVAL` | `5m` | How often releases are polled; values below `1m` are raised to `1m` |
+| `GITHUB_TOKEN` | empty | Optional; raises the GitHub rate limit for release and shared-dump polling |
+| `GITHUB_REPO` | `Piekario/wow-mcp` | Repository whose releases and shared-dump issues are read; its owner is the only trusted issue author |
+| `RELEASE_POLL_INTERVAL` | `5m` | How often releases and shared-dump issues are polled; values below `1m` are raised to `1m` |
 | `DATABASE_PATH` | `community.db` | SQLite file, created if missing |
 | `HEALTH_ADDR` | `:8080` | Address of the health endpoint |
 
@@ -173,9 +191,9 @@ Packages under `server/internal/community`:
 | `intake` | rules | Classifies a file posted for sharing: accepted, raw, tampered, too large or not a dump |
 | `releases` | rules | Picks the pending releases, finds a version and shapes the notes for an announcement |
 | `help` | rules | The canned answers, loaded from Markdown files embedded in the binary |
-| `app` | use cases | Ports and the use cases `Characters` and `ReleaseFeed`; calls no Discord API |
+| `app` | use cases | Ports and the use cases `Characters`, `ReleaseFeed` and `SharedIssues`; calls no Discord API |
 | `store` | adapter | SQLite storage (`modernc.org/sqlite`, no cgo) with the four tables |
-| `github` | adapter | Lists releases from the GitHub REST API with conditional requests |
+| `github` | adapter | Lists releases (conditional requests), shared-dump issues and their gists from the GitHub REST API |
 | `discord` | adapter | discordgo session, command handlers, sharing channel, announcer, embeds |
 
 `server/architecture_test.go` enforces the layering. The rule and use case packages (everything except `discord`,

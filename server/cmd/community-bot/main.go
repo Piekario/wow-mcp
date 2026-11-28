@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -47,13 +48,18 @@ func run(log *slog.Logger) error {
 	if err != nil {
 		return err
 	}
+	source := github.New(cfg.githubRepo, cfg.githubToken)
+	owner, _, _ := strings.Cut(cfg.githubRepo, "/")
 	bot, err := discord.New(cfg.token, discord.Config{
 		GuildID: cfg.guildID, AnnouncementsChannelID: cfg.announcements,
 		ShareDumpsChannelID: cfg.shareDumps, TesterRoleID: cfg.tester, PollInterval: cfg.pollInterval,
 	}, discord.Deps{
 		Characters: app.Characters{Store: db, Samples: db, Now: time.Now},
 		Releases: app.ReleaseFeed{
-			Source: github.New(cfg.githubRepo, cfg.githubToken), Log: db, NotesLimit: releaseNotesLimit,
+			Source: source, Log: db, NotesLimit: releaseNotesLimit,
+		},
+		SharedIssues: &app.SharedIssues{
+			Source: source, Characters: app.Characters{Store: db, Samples: db, Now: time.Now}, Samples: db, Owner: owner,
 		},
 		Help: answers, Board: db, Log: log,
 	})

@@ -22,6 +22,10 @@ type characters interface {
 	Coverage(ctx context.Context) (card.Coverage, error)
 }
 
+type sharedIssues interface {
+	Import(ctx context.Context) ([]app.ImportedDump, error)
+}
+
 type boardStore interface {
 	BoardMessage(ctx context.Context, channelID string) (string, bool, error)
 	SaveBoardMessage(ctx context.Context, channelID, messageID string) error

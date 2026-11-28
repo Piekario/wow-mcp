@@ -32,16 +32,19 @@ type Deps struct {
 	Help       help.Library
 	// Board stores the coverage board's message; nil disables the board, the status line still updates.
 	Board app.BoardStore
-	Log   *slog.Logger
+	// SharedIssues imports dumps shared through the web page; nil turns the import off.
+	SharedIssues *app.SharedIssues
+	Log          *slog.Logger
 }
 
 type Bot struct {
-	s     session
-	cfg   Config
-	chars characters
-	feed  releaseFeed
-	help  helpLibrary
-	board boardStore
+	s      session
+	cfg    Config
+	chars  characters
+	feed   releaseFeed
+	help   helpLibrary
+	board  boardStore
+	issues sharedIssues
 	// boardMu keeps two refreshes from both creating the board message.
 	boardMu sync.Mutex
 	log     *slog.Logger
@@ -65,6 +68,9 @@ func New(token string, cfg Config, deps Deps) (*Bot, error) {
 	bot := newBot(liveSession{dg}, cfg, deps.Characters, deps.Releases, deps.Help, deps.Log)
 	if deps.Board != nil {
 		bot.board = deps.Board
+	}
+	if deps.SharedIssues != nil {
+		bot.issues = deps.SharedIssues
 	}
 	return bot, nil
 }
@@ -98,6 +104,11 @@ func (b *Bot) Run(ctx context.Context) error {
 	go func() {
 		defer wg.Done()
 		b.runAnnouncer(ctx)
+	}()
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		b.runSharedIssues(ctx)
 	}()
 	<-ctx.Done()
 	wg.Wait()
