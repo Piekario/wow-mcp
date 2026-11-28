@@ -204,3 +204,22 @@ func TestSampleKeepsThePostedDump(t *testing.T) {
 		t.Errorf("dump=%q err=%v", dump, err)
 	}
 }
+
+func TestCharactersListsEveryLinkOldestFirst(t *testing.T) {
+	s := mustOpen(t, ":memory:")
+	if got, err := s.Characters(ctx); err != nil || len(got) != 0 {
+		t.Fatalf("empty store: %v err=%v", got, err)
+	}
+	for _, c := range []app.LinkedCharacter{
+		{UserID: "b", Dump: []byte("2"), Identity: identity("Mage", 10), LinkedAt: time.Unix(2000, 0).UTC()},
+		{UserID: "a", Dump: []byte("1"), Identity: identity("Priest", 20), LinkedAt: time.Unix(1000, 0).UTC()},
+	} {
+		if err := s.SaveCharacter(ctx, c); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := s.Characters(ctx)
+	if err != nil || len(got) != 2 || got[0].UserID != "a" || got[1].UserID != "b" || got[0].Identity.Class != "Priest" || string(got[1].Dump) != "2" {
+		t.Fatalf("got %+v err=%v", got, err)
+	}
+}

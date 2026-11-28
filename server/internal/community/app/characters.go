@@ -101,8 +101,3 @@ func samples(ids []sharedump.Identity) []card.Sample {
 	}
 	return out
 }
-
-// Ranking is the leaderboard of the linked characters; a standing's ID is the Discord user ID.
-func (c Characters) Ranking(ctx context.Context, by card.Metric, limit int) ([]card.Standing, error) {
-	return nil, nil
-}

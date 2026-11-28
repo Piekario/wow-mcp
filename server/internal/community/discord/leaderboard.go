@@ -3,8 +3,32 @@
 
 package discord
 
-import "context"
+import (
+	"context"
+
+	"github.com/bwmarrin/discordgo"
+
+	"wowmcp/internal/community/card"
+)
+
+const leaderboardSize = 10
 
 func (b *Bot) handleLeaderboard(ctx context.Context, r *reply, by string) {
-	r.send(message{Content: "Not available yet.", Private: true})
+	if !r.wait(false) {
+		return
+	}
+	metric := card.Metric(by)
+	if metric == "" {
+		metric = card.ByLevel
+	}
+	standings, err := b.chars.Ranking(ctx, metric, leaderboardSize)
+	if err != nil {
+		r.fail("rank characters", err)
+		return
+	}
+	if len(standings) == 0 {
+		r.send(message{Content: "Nobody is ranked yet. Link a character with `/character link`.", Private: true})
+		return
+	}
+	r.send(message{Embeds: []*discordgo.MessageEmbed{renderLeaderboard(metric, standings)}})
 }
