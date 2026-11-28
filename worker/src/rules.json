@@ -15,6 +15,7 @@
     "character",
     "classBuffGroups",
     "collections",
+    "companions",
     "completedQuests",
     "cooldowns",
     "currencies",
@@ -168,6 +169,10 @@
       "treat": "petName",
       "unless": "species",
       "needsSibling": true
+    },
+    {
+      "path": "companions.pawn[].upgrades[].scale",
+      "treat": "label"
     }
   ],
   "keyRules": {

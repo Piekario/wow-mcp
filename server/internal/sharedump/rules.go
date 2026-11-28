@@ -70,6 +70,7 @@ var pathRules = []rule{
 	{path: "pet.name", treat: petName, unless: "family", alias: "Pet"},
 	{path: "stable.pets[].name", treat: petName, unless: "family", alias: "Pet"},
 	{path: "collections.companions.list[].name", treat: petName, unless: "species", needsSibling: true, alias: "Pet"},
+	{path: "companions.pawn[].upgrades[].scale", treat: label, alias: "Scale"},
 }
 
 // playerKeyed lists the maps whose keys are player names.
@@ -87,7 +88,7 @@ var keyRules = map[string]treatment{
 // knownSections are the sections whose personal fields the rules above cover. Everything else is left out.
 var knownSections = map[string]bool{
 	"achievements": true, "actionBars": true, "auctions": true, "auras": true, "bags": true, "bank": true, "beasts": true,
-	"buyback": true, "character": true, "classBuffGroups": true, "collections": true, "completedQuests": true, "cooldowns": true,
+	"buyback": true, "character": true, "classBuffGroups": true, "collections": true, "companions": true, "completedQuests": true, "cooldowns": true,
 	"currencies": true, "deaths": true, "dungeonLoot": true, "dungeons": true, "equipment": true,
 	"equipmentSets": true, "eventLog": true, "flightPaths": true, "friends": true, "group": true, "guide": true,
 	"guild": true, "inspect": true, "legacy": true, "lookups": true, "loot": true, "macros": true, "mail": true,
