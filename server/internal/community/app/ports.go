@@ -35,6 +35,7 @@ type CharacterStore interface {
 	// DeleteCharacter reports whether there was something to delete.
 	DeleteCharacter(ctx context.Context, userID string) (bool, error)
 	CharacterIdentities(ctx context.Context) ([]sharedump.Identity, error)
+	Characters(ctx context.Context) ([]LinkedCharacter, error)
 }
 
 type SampleStore interface {

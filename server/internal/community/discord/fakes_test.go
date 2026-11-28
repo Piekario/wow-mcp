@@ -125,6 +125,10 @@ type fakeChars struct {
 	linkedBy []string
 	postKeys []string
 	files    [][]byte
+	// byUser answers Show for one user ID; other IDs get linked/found.
+	byUser   map[string]app.Linked
+	ranking  []card.Standing
+	rankedBy []card.Metric
 }
 
 func (f *fakeChars) Link(_ context.Context, user string, file []byte) (app.Submission, error) {
@@ -132,8 +136,15 @@ func (f *fakeChars) Link(_ context.Context, user string, file []byte) (app.Submi
 	f.files = append(f.files, file)
 	return f.link, f.err
 }
-func (f *fakeChars) Show(context.Context, string) (app.Linked, bool, error) {
+func (f *fakeChars) Show(_ context.Context, user string) (app.Linked, bool, error) {
+	if l, ok := f.byUser[user]; ok {
+		return l, true, f.err
+	}
 	return f.linked, f.found, f.err
+}
+func (f *fakeChars) Ranking(_ context.Context, by card.Metric, _ int) ([]card.Standing, error) {
+	f.rankedBy = append(f.rankedBy, by)
+	return f.ranking, f.err
 }
 func (f *fakeChars) Unlink(context.Context, string) (bool, error) { return f.found, f.err }
 func (f *fakeChars) Posted(_ context.Context, key string, _ []byte) (app.Submission, error) {

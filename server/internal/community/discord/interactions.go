@@ -13,15 +13,16 @@ import (
 type commandData = discordgo.ApplicationCommandInteractionData
 
 func (b *Bot) handleInteraction(ctx context.Context, i *discordgo.Interaction) {
-	data, ok := i.Data.(commandData)
-	if !ok {
-		return
-	}
-	switch i.Type {
-	case discordgo.InteractionApplicationCommand:
-		b.handleCommand(ctx, i, data)
-	case discordgo.InteractionApplicationCommandAutocomplete:
-		b.handleAutocomplete(i, data)
+	switch data := i.Data.(type) {
+	case commandData:
+		switch i.Type {
+		case discordgo.InteractionApplicationCommand:
+			b.handleCommand(ctx, i, data)
+		case discordgo.InteractionApplicationCommandAutocomplete:
+			b.handleAutocomplete(i, data)
+		}
+	case discordgo.ModalSubmitInteractionData:
+		b.handleModal(ctx, i, data)
 	}
 }
 
@@ -46,6 +47,12 @@ func (b *Bot) handleCommand(ctx context.Context, i *discordgo.Interaction, data 
 		b.handleFAQ(r, "install")
 	case cmdTool:
 		b.handleTool(r, stringOption(data.Options, optName))
+	case cmdCompare:
+		b.handleCompare(ctx, r, data)
+	case cmdLeaderboard:
+		b.handleLeaderboard(ctx, r, stringOption(data.Options, optBy))
+	case cmdIssue:
+		b.handleIssue(r)
 	default:
 		r.send(message{Content: "Unknown command.", Private: true})
 	}

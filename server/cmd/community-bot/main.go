@@ -24,7 +24,11 @@ import (
 
 var version = "dev"
 
-const releaseNotesLimit = 3500
+const (
+	releaseNotesLimit = 3500
+	issueCooldown     = 10 * time.Minute
+	issueDailyLimit   = 20
+)
 
 func main() {
 	log := slog.New(slog.NewJSONHandler(os.Stdout, nil))
@@ -50,6 +54,13 @@ func run(log *slog.Logger) error {
 	}
 	source := github.New(cfg.githubRepo, cfg.githubToken)
 	owner, _, _ := strings.Cut(cfg.githubRepo, "/")
+	var issues *app.IssueDesk
+	if cfg.issueToken != "" {
+		issues = &app.IssueDesk{
+			Tracker: github.New(cfg.githubRepo, cfg.issueToken), Now: time.Now,
+			Cooldown: issueCooldown, DailyLimit: issueDailyLimit,
+		}
+	}
 	bot, err := discord.New(cfg.token, discord.Config{
 		GuildID: cfg.guildID, AnnouncementsChannelID: cfg.announcements,
 		ShareDumpsChannelID: cfg.shareDumps, TesterRoleID: cfg.tester, PollInterval: cfg.pollInterval,
@@ -61,7 +72,7 @@ func run(log *slog.Logger) error {
 		SharedIssues: &app.SharedIssues{
 			Source: source, Characters: app.Characters{Store: db, Samples: db, Now: time.Now}, Samples: db, Owner: owner,
 		},
-		Help: answers, Board: db, Log: log,
+		Help: answers, Board: db, Issues: issues, Log: log,
 	})
 	if err != nil {
 		return err

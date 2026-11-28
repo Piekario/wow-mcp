@@ -3,7 +3,11 @@
 
 package discord
 
-import "github.com/bwmarrin/discordgo"
+import (
+	"github.com/bwmarrin/discordgo"
+
+	"wowmcp/internal/community/card"
+)
 
 const (
 	cmdCharacter = "character"
@@ -12,6 +16,10 @@ const (
 	cmdFAQ       = "faq"
 	cmdInstall   = "install"
 	cmdTool      = "tool"
+
+	cmdCompare     = "compare"
+	cmdLeaderboard = "leaderboard"
+	cmdIssue       = "issue"
 
 	subShow   = "show"
 	subLink   = "link"
@@ -22,9 +30,12 @@ const (
 	optVersion = "version"
 	optTopic   = "topic"
 	optName    = "name"
+	optOther   = "other"
+	optBy      = "by"
 )
 
-func commandDefinitions() []*discordgo.ApplicationCommand {
+// commandDefinitions leaves /issue out when the bot has no token to open issues with.
+func commandDefinitions(withIssue bool) []*discordgo.ApplicationCommand {
 	cmds := []*discordgo.ApplicationCommand{
 		{
 			Name:        cmdCharacter,
@@ -55,6 +66,27 @@ func commandDefinitions() []*discordgo.ApplicationCommand {
 			Options: []*discordgo.ApplicationCommandOption{
 				{Type: discordgo.ApplicationCommandOptionString, Name: optName, Description: "Tool name", Required: true, Autocomplete: true},
 			}},
+		{Name: cmdCompare, Description: "Two linked characters side by side",
+			Options: []*discordgo.ApplicationCommandOption{
+				{Type: discordgo.ApplicationCommandOptionUser, Name: optUser, Description: "Member to compare", Required: true},
+				{Type: discordgo.ApplicationCommandOptionUser, Name: optOther, Description: "Second member (default: you)"},
+			}},
+		{Name: cmdLeaderboard, Description: "Ranking of the linked characters",
+			Options: []*discordgo.ApplicationCommandOption{
+				{Type: discordgo.ApplicationCommandOptionString, Name: optBy, Description: "What to rank by (default: level)",
+					Choices: metricChoices()},
+			}},
+	}
+	if withIssue {
+		cmds = append(cmds, &discordgo.ApplicationCommand{Name: cmdIssue, Description: "Report a bug or suggest something on GitHub"})
 	}
 	return cmds
+}
+
+func metricChoices() []*discordgo.ApplicationCommandOptionChoice {
+	return []*discordgo.ApplicationCommandOptionChoice{
+		{Name: "Level", Value: string(card.ByLevel)},
+		{Name: "Achievement points", Value: string(card.ByAchievements)},
+		{Name: "Play time", Value: string(card.ByPlayed)},
+	}
 }

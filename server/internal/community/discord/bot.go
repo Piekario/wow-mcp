@@ -34,17 +34,20 @@ type Deps struct {
 	Board app.BoardStore
 	// SharedIssues imports dumps shared through the web page; nil turns the import off.
 	SharedIssues *app.SharedIssues
-	Log          *slog.Logger
+	// Issues opens GitHub issues for /issue; nil leaves the command unregistered.
+	Issues *app.IssueDesk
+	Log    *slog.Logger
 }
 
 type Bot struct {
-	s      session
-	cfg    Config
-	chars  characters
-	feed   releaseFeed
-	help   helpLibrary
-	board  boardStore
-	issues sharedIssues
+	s       session
+	cfg     Config
+	chars   characters
+	feed    releaseFeed
+	help    helpLibrary
+	board   boardStore
+	issues  sharedIssues
+	tracker issueTracker
 	// boardMu keeps two refreshes from both creating the board message.
 	boardMu sync.Mutex
 	log     *slog.Logger
@@ -72,6 +75,9 @@ func New(token string, cfg Config, deps Deps) (*Bot, error) {
 	if deps.SharedIssues != nil {
 		bot.issues = deps.SharedIssues
 	}
+	if deps.Issues != nil {
+		bot.tracker = deps.Issues
+	}
 	return bot, nil
 }
 
@@ -95,7 +101,7 @@ func (b *Bot) Run(ctx context.Context) error {
 	b.ready.Store(true)
 	defer b.s.Close()
 	defer b.ready.Store(false)
-	if _, err := b.s.ApplicationCommandBulkOverwrite(b.s.AppID(), b.cfg.GuildID, commandDefinitions()); err != nil {
+	if _, err := b.s.ApplicationCommandBulkOverwrite(b.s.AppID(), b.cfg.GuildID, commandDefinitions(b.tracker != nil)); err != nil {
 		return fmt.Errorf("discord: register commands: %w", err)
 	}
 	b.refreshCoverage(ctx)

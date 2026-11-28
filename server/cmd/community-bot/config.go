@@ -10,7 +10,9 @@ import (
 
 // settings come from the environment only: the bot runs in a container and its token arrives as a Secret.
 type settings struct {
-	token, githubToken, githubRepo             string
+	token, githubToken, githubRepo string
+	// issueToken may write issues; empty leaves /issue out.
+	issueToken                                 string
 	guildID, announcements, shareDumps, tester string
 	databasePath, healthAddr                   string
 	pollInterval                               time.Duration
@@ -18,7 +20,7 @@ type settings struct {
 
 func readSettings(env func(string) string) (settings, error) {
 	s := settings{
-		token: env("DISCORD_BOT_TOKEN"), githubToken: env("GITHUB_TOKEN"),
+		token: env("DISCORD_BOT_TOKEN"), githubToken: env("GITHUB_TOKEN"), issueToken: env("GITHUB_ISSUE_TOKEN"),
 		githubRepo: orDefault(env("GITHUB_REPO"), "Piekario/wow-mcp"),
 		guildID:    env("DISCORD_GUILD_ID"), announcements: env("ANNOUNCEMENTS_CHANNEL_ID"),
 		shareDumps: env("SHARE_DUMPS_CHANNEL_ID"), tester: env("TESTER_ROLE_ID"),

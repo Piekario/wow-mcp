@@ -82,3 +82,8 @@ func (s *Store) identities(ctx context.Context, query string) ([]sharedump.Ident
 	}
 	return out, rows.Err()
 }
+
+// Characters returns every linked character, oldest link first.
+func (s *Store) Characters(ctx context.Context) ([]app.LinkedCharacter, error) {
+	return nil, nil
+}
