@@ -13,6 +13,7 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
   priority, bug tracker, items waiting on a check in the game, shared dumps). The three items still open in the roadmap
   are issues #11 (roadmap 4), #12 (104) and #13 (99). Issues opened from the bug, feature and shared dump forms are added
   to the project.
+- `TASKS.md` and `scripts/tasks.py` removed: the project replaces the checklist.
 
 ## 0.22.0 (2026-11-28)
 

@@ -485,7 +485,6 @@ has no case). A new addon section is a file in `Sections/`, a registry call and 
 - [docs/TOS_COMPLIANCE.md](docs/TOS_COMPLIANCE.md): what the addon and server do, and what they will never do
 - [docs/DUMP_FORMAT.md](docs/DUMP_FORMAT.md): the sections and fields of the dump
 - [docs/PUBLISHING.md](docs/PUBLISHING.md): what the owner has to do to publish the project
-- [TASKS.md](TASKS.md): the roadmap as a checklist
 
 ## Principles the project follows
 
