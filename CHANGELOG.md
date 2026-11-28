@@ -9,6 +9,9 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Fixed: `wow_buffs` told a non-English client that its missing class buffs were matched by English spell names "because
+  the addon is older than 0.22.0" also for a class that has no class buff groups at all (seen on a Rogue in a real esES
+  client, 2026-11-29). The note now appears only when the English rules were really used.
 - A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
   `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
   strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture

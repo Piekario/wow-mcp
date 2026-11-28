@@ -113,6 +113,7 @@ type Report struct {
 	Missing            []Gap
 	SelfBuffsNotActive []string
 	ByClientNames      bool // the groups came from the dump's classBuffGroups section, not from the English rules
+	ByEnglishNames     bool // the groups came from the English rules; false also for a class that has no groups
 	IDMismatches       []IDMismatch
 }
 
@@ -181,6 +182,7 @@ func Inspect(d Dump, fresh snapshot.Freshness) Report {
 	}
 	groups, mismatches := classGroups(d)
 	r.ByClientNames, r.IDMismatches = len(d.Groups) > 0, mismatches
+	r.ByEnglishNames = !r.ByClientNames && len(rules()[d.Class]) > 0
 	r.Missing = missing(d, groups, active)
 	// The groups know which buffs exclude each other, so they are the better answer; without them (an old dump, or a
 	// non-English client with no section) the ID and icon list is all there is.
