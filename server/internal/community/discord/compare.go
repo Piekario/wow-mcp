@@ -34,7 +34,7 @@ func (b *Bot) handleCompare(ctx context.Context, r *reply, data commandData) {
 		return
 	}
 	if missing := missingName(foundA, foundB, nameA, nameB); missing != "" {
-		r.send(message{Content: missing + " has no linked character. Link one with `/character link`.", Private: true})
+		r.send(message{Content: missing + " Link one with `/character link`.", Private: true})
 		return
 	}
 	r.send(message{Embeds: []*discordgo.MessageEmbed{renderComparison(a.Card, c.Card, nameA, nameB)}})
@@ -43,11 +43,11 @@ func (b *Bot) handleCompare(ctx context.Context, r *reply, data commandData) {
 func missingName(foundA, foundB bool, nameA, nameB string) string {
 	switch {
 	case !foundA && !foundB:
-		return nameA + " and " + nameB
+		return nameA + " and " + nameB + " have no linked character."
 	case !foundA:
-		return nameA
+		return nameA + " has no linked character."
 	case !foundB:
-		return nameB
+		return nameB + " has no linked character."
 	}
 	return ""
 }
