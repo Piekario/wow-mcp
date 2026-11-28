@@ -7,14 +7,15 @@ resource "kubernetes_namespace" "this" {
   }
 }
 
-resource "random_id" "tunnel_secret" {
-  byte_length = 32
+# random_bytes, not random_id: random_id's `id` is the secret itself and shows up in plan/apply output.
+resource "random_bytes" "tunnel_secret" {
+  length = 32
 }
 
 resource "cloudflare_zero_trust_tunnel_cloudflared" "this" {
   account_id = var.cloudflare_account_id
   name       = var.tunnel_name
-  secret     = random_id.tunnel_secret.b64_std
+  secret     = random_bytes.tunnel_secret.base64
   config_src = "cloudflare"
 }
 
