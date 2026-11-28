@@ -1,0 +1,20 @@
+# tool wow_export_csv variant=default
+# args: {}
+# isError: false
+--- content[0] ---
+{
+  "columns": [
+    "date",
+    "category",
+    "copper"
+  ],
+  "file": "<TMP>/exports/economy_ledger.csv",
+  "note": "Written in the server's own directory; an earlier export of the same view is replaced. Nothing is sent anywhere.",
+  "rows": 5,
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 22:43"
+  }
+}

@@ -117,6 +117,9 @@ func (r ItemComparison) Render(s snapshot.Snapshot) map[string]any {
 	if ws := r.WeaponSkill; ws != nil {
 		out["weaponSkill"] = map[string]any{"name": ws.Name, "rank": ws.Rank, "maxRank": ws.MaxRank}
 	}
+	if note := r.Bar.note(); note != "" {
+		out["wieldNote"] = note
+	}
 	it.passThrough(cand, "tooltip")
 	if r.EnglishTooltip {
 		s.AddEnglishOnlyNote(out, "This item's weapon speed, damage or armor are read from English tooltip lines, because the dump has no numeric speed and stat tokens for it")
@@ -137,7 +140,6 @@ func renderChoices(choices []FoundItem) map[string]any {
 func (sc SlotScores) addTo(out map[string]any, comparisons []any) {
 	if sc.Note != "" {
 		out["weightsNote"] = sc.Note
-		return
 	}
 	if !sc.Weighted() {
 		return
@@ -373,4 +375,14 @@ func (l Location) render() map[string]any {
 		e["from"], e["subject"] = l.From, l.Subject
 	}
 	return e
+}
+
+func (b WieldBar) note() string {
+	switch b {
+	case NoWeaponSkill:
+		return "the character has not trained this weapon type (no such weapon skill in the dump), so it cannot wield the item until a weapon master teaches it"
+	case NeedsDualWield:
+		return "off-hand weapon and the character does not know Dual Wield yet, so it cannot wield the item for now"
+	}
+	return ""
 }

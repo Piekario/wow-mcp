@@ -9,6 +9,95 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
+  `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
+  strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture
+  (`testdata/shared/wow-mcp-dump-rogue-11-esES-...json`), so every tool is run on Spanish data. Still English-only on
+  such a client: the dungeon table of `wow_dungeons` when the client gives no dungeon list (`localeNote` says so).
+- **RestedXP guide progress** (#38): new dump section `rxp` and tool `wow_rxp`. The addon reads RXPGuides in game: the
+  guide and group, the current step, up to 15 steps from the current one as text with their elements, the quest
+  objectives RestedXP tracks and its per-level numbers. Every access is guarded: when the guide's step frames cannot be
+  reached (`stepsUnavailable`), only the progress is saved. The guide text belongs to a paid addon, so `rxp` is never
+  part of a shared dump (`wow_share_dump`, `/mcp share`; a test enforces it). The tool reads the dump section, not
+  RestedXP's own file.
+- **What other addons know** (#39): new dump section `companions` and tool `wow_companions`, each part optional and
+  behind `pcall`: spells not trained yet (What's Training), bag items that are upgrades (Pawn, read without starting its
+  own scan), auction prices of bag items (Auctionator) and stat weights and gains (Forever Leveling BiS). The section
+  exists only when one of those addons is installed. The calls into What's Training, Pawn, Auctionator and RXPGuides
+  were checked against the installed addons' source; Forever Leveling BiS was not installed and is unverified, and none
+  of it has run in the real client yet. Both sections come from Alfredo Enrione's fork.
+- New tools for players who use the Profiteer addon (#36), read from its `Profiteer.lua`: `wow_economy` (views `ledger`:
+  gold by day and category, `curve`: the character's gold per day, `auctions`: own auctions, `inventory`: scanned bags
+  and bank with values, `recipes`: unlearned recipes), `wow_price` (an item's lowest price, history with trend, an
+  estimated sales rate and whether auctioning beats the vendor; a price never scanned is `unknown`, never 0) and
+  `wow_export_csv`, which writes one `wow_economy` view as a CSV file into the server's own export directory (new flag
+  `--export-dir`, default `exports` next to the history, rejected inside the game directory; the fourth tool that
+  writes a file). Every answer carries `sourceNote`, so the numbers are not confused with `wow_auctions` and
+  `wow_gold_history`, and a character Profiteer cannot be tied to gets `found: false` instead of a namesake's data.
+  From Alfredo Enrione's fork; Profiteer's file format is known only from the fork's tests and has not been checked
+  against a real file.
+- New tool `wow_map_pins` (#37): the waypoints and pins the player saved in other addons, read from their
+  SavedVariables files: TomTom's persistent waypoints (`TomTom.lua`, the character's own profile) and OpenMap's pins
+  and seen flight points (`OpenMap.lua`). Map ID and coordinates in map percent; filter `source`, `limit`. Read-only:
+  the tool never sets or clears a waypoint. OpenMap's file format is known only from Alfredo Enrione's fork, where the
+  tool comes from, and has not been checked against a real file.
+- **The server can read other addons' SavedVariables files, read-only** (#34; owner's decision of 2026-11-28, which
+  changes the rule "the server reads only the WowMcp dump"). `storage.AddonFiles` reads a file of the account or of one
+  character by a bare `.lua` name, never a `.lua.bak` copy and never for writing; a missing file means "addon not
+  installed", and every answer names the file and its age. `game/charkey` finds a dump character in another addon's
+  data ("Name Surname" on Forever, AceDB's "Name - Realm" elsewhere) and never answers one namesake with another's data.
+  The dump now carries `character.surname` (Forever's second name part, from `UnitNameUnmodified`), a character can be
+  chosen by it (`tv`, `Piekasz Tv`), and shared dumps drop it. Idea and file formats from Alfredo Enrione's fork.
+- New tool `wow_quest_story` (#35): when the character accepted, finished and abandoned its quests and at which level,
+  and when it levelled up, from the journey Questie keeps in `Questie.lua`. Filters `limit`, `since`, `level`; quest
+  names come from the dump and an unknown quest is shown by its ID only. From Alfredo Enrione's fork, rewritten on the
+  typed read / render split.
+- Fixed: `wow_quest_rewards` ranks weapon rewards by what the character can wield today. Stat weights that name none
+  of the stats a reward changes (a level 4 Rogue's rewards differ only in DPS, the weights only know agility) used to
+  score every weapon 0, so the highest vendor value won; such a reward is now scored by item level and DPS against the
+  equipped weapon (`scoreBasis` says so) and ranks below rewards the weights confirm. A one-handed weapon is compared
+  with the off hand only when the dump shows Dual Wield (spell 674, or a weapon already worn there); an off-hand-only
+  weapon without it and a weapon whose skill line the character has not trained are not recommended and say why. A
+  dump without spells or weapon skills bars nothing. `wow_vendor`, `wow_auctions` and `wow_compare_item` use the same
+  off-hand rule (a vendor's one-handed weapon was compared with the empty off hand of a Rogue without Dual Wield: +3.8
+  DPS instead of +1.8 over the main hand); `wow_compare_item` adds `wieldNote` when the character cannot wield the
+  weapon yet.
+- Fixed: `weights.json` no longer gives one character's weights to its namesakes. An entry under the bare name (or
+  `Name-<realm number>`) matched every same-named character, so in Forever a Rogue was scored with the Warlock's
+  weights. An entry under the full character key now wins; an entry under a name still works while one character of
+  the dump has that name, and is skipped when several do: the class entry applies and `weightsNote` names the key to
+  rename the entry to.
+- Fixed: same-named characters of one realm shared one dump and one history. Forever shows every character of an account
+  under the same name (`UnitName` gives `Piekasz` for `Piekasz Forever`, `Piekasz Bank` and `Piekasz Ii`; real
+  client, 2026-11-25; on 2026-11-28 a Rogue had replaced a Warlock in the dump), so the key `Name-<realm number>` of 0.20.0 to 0.22.0 was the same for all of them: the character that
+  logged in last replaced the others in the dump, carried their deaths, event log and window sections, and their
+  numbers were mixed in one history. The key is now `Name-<realm number>-<character id>`, both parts from the
+  player's GUID, which the dump also keeps as `character.guid` (a client that gives the realm name still gets
+  `Name-Realm`). Key code moved from `Store.lua` to the new `CharacterKey.lua`.
+  - Addon: a dump under the old key moves to the character with its class and race at that character's next login;
+    the other characters start their own key. A dump that remembers a higher level than its character (deaths or
+    level-ups of a namesake) is dropped instead, so foreign data is not carried on.
+  - Server: every character takes its own part of the shared history, once: the dumps with its class and race,
+    and from `history.db` the points and events up to each of those dumps (what happened before a dump was saved
+    with it). It works in any login order and also when an older server already recorded the new key; the shared
+    history itself is left as it is. The character's history directory remembers the keys it took in `adopted.txt`.
+    A server from before this change, still running when the new addon first saved, copied the shared history whole
+    to that character (seen in the real client on 2026-11-29: a Rogue's new key held 33 Warlock dumps); the dumps of
+    another class or race are removed from such a key again, while the shared key still has them, and its long
+    history is rebuilt.
+  - The realm of the new key is still the realm number, so auction prices stay under the same realm.
+  - A character can be chosen by class (`rogue`), and a name that fits several characters lists them with class
+    and level.
+  - Not recovered: sections the old shared dump carried for a character other than the last one to log in (bank,
+    mail, death counter) start again at that character's next visit or death.
+  Issue #42.
+- Fixed: `/mcp share` could fail with "integer overflow" on the Forever client, whose `string.format("%d")` takes a
+  signed 32-bit integer and raises from 2^31. Whole-number table keys of the shared copy are now written with `%.0f`
+  (#40). The addon harness applies the client's limit in the Forever modes, so a new `%d` on a large number fails the
+  tests. Found by Alfredo Enrione in his fork.
+- Fixed: `wow_buffs` told a non-English client that its missing class buffs were matched by English spell names "because
+  the addon is older than 0.22.0" also for a class that has no class buff groups at all (seen on a Rogue in a real esES
+  client, 2026-11-29). The note now appears only when the English rules were really used.
 - Beast Lore: the addon no longer takes "the direct aura lookup (`C_UnitAuras.GetUnitAuraBySpellID`) answered nothing"
   as "no aura" on the target; the scan of the target's auras decides. A precaution, not a bug seen in the game.
   `/mcp probe` now also records what the aura scan of the target met (`probe.beastLore.auras`), so a real run shows

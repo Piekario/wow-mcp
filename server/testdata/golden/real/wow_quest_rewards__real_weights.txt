@@ -32,7 +32,8 @@
           "levelOk": true,
           "name": "Polar Gauntlets",
           "note": "the addon marked this reward as unusable by the character (usable = false): vendor value",
-          "score": 0,
+          "score": -1,
+          "scoreBasis": "item level + DPS: the stat weights name none of the stats this reward changes",
           "slot": "hands",
           "usable": false,
           "vendorValue": "5s 64c"
@@ -123,7 +124,7 @@
     {
       "best": {
         "name": "Tarnished Locket",
-        "reason": "no reward is an upgrade over the equipped gear (or they cannot be used); highest vendor value: 9s 32c"
+        "reason": "biggest gain in slot neck: score +24 (item level + DPS, because the stat weights name none of its stats); the slot is currently empty"
       },
       "choices": [
         {
@@ -143,7 +144,8 @@
           "levelOk": true,
           "name": "Tarnished Locket",
           "requiredLevel": 1,
-          "score": 0,
+          "score": 24,
+          "scoreBasis": "item level + DPS: the stat weights name none of the stats this reward changes",
           "slot": "neck",
           "slotEmpty": true,
           "usable": true,
@@ -236,7 +238,8 @@
           ],
           "levelOk": true,
           "name": "Worn Miner's Waistcord",
-          "score": 0,
+          "score": -2,
+          "scoreBasis": "item level + DPS: the stat weights name none of the stats this reward changes",
           "slot": "waist",
           "usable": true,
           "vendorValue": "2s 81c"
@@ -277,7 +280,8 @@
           ],
           "levelOk": true,
           "name": "Shucking Gloves",
-          "score": 0,
+          "score": -6,
+          "scoreBasis": "item level + DPS: the stat weights name none of the stats this reward changes",
           "slot": "hands",
           "usable": true,
           "vendorValue": "2s 45c"
@@ -317,7 +321,7 @@
     }
   ],
   "scoring": {
-    "how": "score = sum of stat differences (reward minus equipped in that slot) times weight; best slot for each reward",
+    "how": "score = sum of stat differences (reward minus equipped in that slot) times weight; best slot for each reward. A reward whose changed stats have no weight at all (e.g. a weapon that only differs in DPS) is scored by item level and DPS instead and ranks below rewards the weights confirm; add a \"dps\" weight to weigh weapon damage directly",
     "method": "stat weights",
     "source": "argument weights",
     "values": {
