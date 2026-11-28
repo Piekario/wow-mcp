@@ -23,6 +23,9 @@ end
 local function collectCharacter()
     local c = {}
     c.name = plain(UnitName("player"))
+    -- Forever tells the characters of an account apart by a surname; other addons key their data by it.
+    local unmodified = callFirst({ "UnitNameUnmodified" }, "player")
+    c.surname = unmodified and plain(unmodified[2]) or nil
     c.level = plain(UnitLevel("player"))
     local className, classToken = UnitClass("player")
     c.class = plain(className)

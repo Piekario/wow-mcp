@@ -1,0 +1,5 @@
+# tool wow_economy variant=bad_view
+# args: {"view":"zzz"}
+# isError: true
+--- content[0] ---
+unknown view "zzz": use ledger, curve, auctions, inventory or recipes

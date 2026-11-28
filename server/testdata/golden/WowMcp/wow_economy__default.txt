@@ -1,0 +1,59 @@
+# tool wow_economy variant=default
+# args: {}
+# isError: false
+--- content[0] ---
+{
+  "ledger": {
+    "days": [
+      {
+        "categories": {
+          "quests": "12s 0c",
+          "repairs": "-1s 86c",
+          "vendorSales": "50s 80c"
+        },
+        "date": "2026-11-17",
+        "net": "60s 94c"
+      },
+      {
+        "categories": {
+          "loot": "8s 30c",
+          "vendorBuys": "-4s 0c"
+        },
+        "date": "2026-11-16",
+        "net": "4s 30c"
+      }
+    ],
+    "net": "65s 24c",
+    "newestDay": "2026-11-17",
+    "scope": "The ledger covers every character of the realm set, not only this one.",
+    "totals": {
+      "loot": "8s 30c",
+      "quests": "12s 0c",
+      "repairs": "-1s 86c",
+      "vendorBuys": "-4s 0c",
+      "vendorSales": "50s 80c"
+    },
+    "windowDays": 14
+  },
+  "realms": [
+    {
+      "lastScan": "2025-11-17 17:20",
+      "pricesKnown": 2,
+      "realm": ""
+    }
+  ],
+  "sessions": 12,
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "sourceNote": "Numbers come from Profiteer's own records (its auction scans and ledger), not from the WowMcp dump: they can differ from wow_auctions and wow_gold_history and are as old as Profiteer's last save.",
+  "view": "ledger"
+}

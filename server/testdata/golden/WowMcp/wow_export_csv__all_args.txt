@@ -1,0 +1,21 @@
+# tool wow_export_csv variant=all_args
+# args: {"character":"Piekasz","days":7,"limit":5,"view":"curve"}
+# isError: false
+--- content[0] ---
+{
+  "columns": [
+    "realm",
+    "day",
+    "startCopper",
+    "endCopper"
+  ],
+  "file": "<TMP>/exports/economy_curve.csv",
+  "note": "Written in the server's own directory; an earlier export of the same view is replaced. Nothing is sent anywhere.",
+  "rows": 2,
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  }
+}

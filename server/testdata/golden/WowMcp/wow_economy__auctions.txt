@@ -1,0 +1,49 @@
+# tool wow_economy variant=auctions
+# args: {"view":"auctions"}
+# isError: false
+--- content[0] ---
+{
+  "auctions": [
+    {
+      "items": [
+        {
+          "ask": "1s 30c",
+          "count": 20,
+          "name": "Copper Bar",
+          "sold": false
+        },
+        {
+          "ask": "48c",
+          "count": 40,
+          "name": "Linen Cloth",
+          "sold": true
+        }
+      ],
+      "realm": "",
+      "seen": "2025-11-17 14:33",
+      "sold": 1,
+      "total": 2
+    }
+  ],
+  "realms": [
+    {
+      "lastScan": "2025-11-17 17:20",
+      "pricesKnown": 2,
+      "realm": ""
+    }
+  ],
+  "sessions": 12,
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "sourceNote": "Numbers come from Profiteer's own records (its auction scans and ledger), not from the WowMcp dump: they can differ from wow_auctions and wow_gold_history and are as old as Profiteer's last save.",
+  "view": "auctions"
+}

@@ -9,6 +9,49 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
+  `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
+  strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture
+  (`testdata/shared/wow-mcp-dump-rogue-11-esES-...json`), so every tool is run on Spanish data. Still English-only on
+  such a client: the dungeon table of `wow_dungeons` when the client gives no dungeon list (`localeNote` says so).
+- **RestedXP guide progress** (#38): new dump section `rxp` and tool `wow_rxp`. The addon reads RXPGuides in game: the
+  guide and group, the current step, up to 15 steps from the current one as text with their elements, the quest
+  objectives RestedXP tracks and its per-level numbers. Every access is guarded: when the guide's step frames cannot be
+  reached (`stepsUnavailable`), only the progress is saved. The guide text belongs to a paid addon, so `rxp` is never
+  part of a shared dump (`wow_share_dump`, `/mcp share`; a test enforces it). The tool reads the dump section, not
+  RestedXP's own file.
+- **What other addons know** (#39): new dump section `companions` and tool `wow_companions`, each part optional and
+  behind `pcall`: spells not trained yet (What's Training), bag items that are upgrades (Pawn, read without starting its
+  own scan), auction prices of bag items (Auctionator) and stat weights and gains (Forever Leveling BiS). The section
+  exists only when one of those addons is installed. The calls into What's Training, Pawn, Auctionator and RXPGuides
+  were checked against the installed addons' source; Forever Leveling BiS was not installed and is unverified, and none
+  of it has run in the real client yet. Both sections come from Alfredo Enrione's fork.
+- New tools for players who use the Profiteer addon (#36), read from its `Profiteer.lua`: `wow_economy` (views `ledger`:
+  gold by day and category, `curve`: the character's gold per day, `auctions`: own auctions, `inventory`: scanned bags
+  and bank with values, `recipes`: unlearned recipes), `wow_price` (an item's lowest price, history with trend, an
+  estimated sales rate and whether auctioning beats the vendor; a price never scanned is `unknown`, never 0) and
+  `wow_export_csv`, which writes one `wow_economy` view as a CSV file into the server's own export directory (new flag
+  `--export-dir`, default `exports` next to the history, rejected inside the game directory; the fourth tool that
+  writes a file). Every answer carries `sourceNote`, so the numbers are not confused with `wow_auctions` and
+  `wow_gold_history`, and a character Profiteer cannot be tied to gets `found: false` instead of a namesake's data.
+  From Alfredo Enrione's fork; Profiteer's file format is known only from the fork's tests and has not been checked
+  against a real file.
+- New tool `wow_map_pins` (#37): the waypoints and pins the player saved in other addons, read from their
+  SavedVariables files: TomTom's persistent waypoints (`TomTom.lua`, the character's own profile) and OpenMap's pins
+  and seen flight points (`OpenMap.lua`). Map ID and coordinates in map percent; filter `source`, `limit`. Read-only:
+  the tool never sets or clears a waypoint. OpenMap's file format is known only from Alfredo Enrione's fork, where the
+  tool comes from, and has not been checked against a real file.
+- **The server can read other addons' SavedVariables files, read-only** (#34; owner's decision of 2026-11-28, which
+  changes the rule "the server reads only the WowMcp dump"). `storage.AddonFiles` reads a file of the account or of one
+  character by a bare `.lua` name, never a `.lua.bak` copy and never for writing; a missing file means "addon not
+  installed", and every answer names the file and its age. `game/charkey` finds a dump character in another addon's
+  data ("Name Surname" on Forever, AceDB's "Name - Realm" elsewhere) and never answers one namesake with another's data.
+  The dump now carries `character.surname` (Forever's second name part, from `UnitNameUnmodified`), a character can be
+  chosen by it (`tv`, `Piekasz Tv`), and shared dumps drop it. Idea and file formats from Alfredo Enrione's fork.
+- New tool `wow_quest_story` (#35): when the character accepted, finished and abandoned its quests and at which level,
+  and when it levelled up, from the journey Questie keeps in `Questie.lua`. Filters `limit`, `since`, `level`; quest
+  names come from the dump and an unknown quest is shown by its ID only. From Alfredo Enrione's fork, rewritten on the
+  typed read / render split.
 - Fixed: `wow_quest_rewards` ranks weapon rewards by what the character can wield today. Stat weights that name none
   of the stats a reward changes (a level 4 Rogue's rewards differ only in DPS, the weights only know agility) used to
   score every weapon 0, so the highest vendor value won; such a reward is now scored by item level and DPS against the

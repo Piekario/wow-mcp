@@ -1,0 +1,46 @@
+# tool wow_map_pins variant=tomtom
+# args: {"source":"tomtom"}
+# isError: false
+--- content[0] ---
+{
+  "matching": 2,
+  "note": "Read-only: the server never sets or clears waypoints or pins. x and y are percent of the map.",
+  "pins": [
+    {
+      "kind": "waypoint",
+      "mapID": 1429,
+      "source": "tomtom",
+      "title": "Mine",
+      "x": 48.2,
+      "y": 61.2
+    },
+    {
+      "kind": "waypoint",
+      "mapID": 1453,
+      "source": "tomtom",
+      "title": "Bank",
+      "x": 62,
+      "y": 71
+    }
+  ],
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "sources": [
+    {
+      "ageMinutes": 29,
+      "file": "TomTom.lua",
+      "found": true,
+      "modified": "2026-11-15 16:26"
+    },
+    {
+      "ageMinutes": 29,
+      "file": "OpenMap.lua",
+      "found": true,
+      "modified": "2026-11-15 16:26"
+    }
+  ],
+  "tomtomProfile": "Piekasz"
+}

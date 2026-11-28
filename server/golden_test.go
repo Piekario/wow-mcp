@@ -468,6 +468,34 @@ func goldenCases() []goldenCase {
 		tc("wow_zone_progress", "all_args", args{"character": charKnown, "zone": "Darkshore"}),
 	)
 	add(characterVariants("wow_guide")...)
+	add(characterVariants("wow_quest_story")...)
+	add(characterVariants("wow_map_pins")...)
+	add(characterVariants("wow_economy")...)
+	add(characterVariants("wow_rxp")...)
+	add(characterVariants("wow_companions")...)
+	add(
+		tc("wow_economy", "curve", args{"view": "curve", "days": 7}),
+		tc("wow_economy", "auctions", args{"view": "auctions"}),
+		tc("wow_economy", "inventory", args{"view": "inventory"}),
+		tc("wow_economy", "recipes", args{"view": "recipes"}),
+		tc("wow_economy", "bad_view", args{"view": "zzz"}),
+		tc("wow_economy", "all_args", args{"character": charKnown, "view": "ledger", "days": 3, "limit": 2}),
+		tc("wow_price", "by_id", args{"item": "2589"}),
+		tc("wow_price", "unknown_item", args{"item": "Zzzz"}),
+		tc("wow_price", "no_args", args{}),
+		tc("wow_price", "unknown_character", args{"character": charUnknown, "item": "2589"}),
+		tc("wow_price", "all_args", args{"character": charKnown, "item": "2589", "days": 3}),
+		tc("wow_export_csv", "default", args{}),
+		tc("wow_export_csv", "unknown_character", args{"character": charUnknown}),
+		tc("wow_export_csv", "all_args", args{"character": charKnown, "view": "curve", "days": 7, "limit": 5}),
+	)
+	add(
+		tc("wow_quest_story", "limit", args{"limit": 2}),
+		tc("wow_quest_story", "level", args{"level": 3}),
+		tc("wow_map_pins", "tomtom", args{"source": "tomtom"}),
+		tc("wow_map_pins", "all_args", args{"character": charKnown, "source": "openmap", "limit": 1}),
+		tc("wow_quest_story", "all_args", args{"character": charKnown, "limit": 5, "since": 1763203900, "level": 3}),
+	)
 	add(characterVariants("wow_achievements")...)
 	add(
 		tc("wow_achievements", "view_timeline", args{"view": "timeline"}),
@@ -721,6 +749,28 @@ type listing struct {
 	prompts                []*mcp.Prompt
 }
 
+// copyAddonFiles puts the invented SavedVariables files of other addons (testdata/addons) next to the dump.
+func copyAddonFiles(t *testing.T, dir string, mod time.Time) {
+	t.Helper()
+	files, err := filepath.Glob(filepath.Join("testdata", "addons", "*.lua"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, src := range files {
+		data, err := os.ReadFile(src)
+		if err != nil {
+			t.Fatal(err)
+		}
+		dst := filepath.Join(dir, filepath.Base(src))
+		if err := os.WriteFile(dst, data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chtimes(dst, mod, mod); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 // goldenEnv is a connected client + server with one snapshot and (optionally) a history.
 type goldenEnv struct {
 	cs       *mcp.ClientSession
@@ -756,6 +806,7 @@ func newGoldenEnv(t *testing.T, sc goldenScenario) *goldenEnv {
 		if err := os.Chtimes(file, mod, mod); err != nil {
 			t.Fatal(err)
 		}
+		copyAddonFiles(t, tmp, mod)
 	}
 
 	// The server clock and the stale snapshot threshold (default --stale-minutes=120).
@@ -782,7 +833,7 @@ func newGoldenEnv(t *testing.T, sc goldenScenario) *goldenEnv {
 		}
 	}
 	shareDir := filepath.Join(tmp, "shared")
-	options := []func(*mcpserver.Config){withShares(shareDir)}
+	options := []func(*mcpserver.Config){withShares(shareDir), withExports(filepath.Join(tmp, "exports"))}
 	if sc.ledger {
 		long := seedLedger(t, file)
 		options = append(options, func(c *mcpserver.Config) { c.Ledger = long })
