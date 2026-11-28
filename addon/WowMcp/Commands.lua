@@ -24,8 +24,9 @@ local HELP = {
     "/mcp minimap on|off - minimap button (left click: panel; on by default)",
     "/mcp compact on|off - one-line panel: dump age and Save button (off by default)",
     "/mcp ahtip on|off - auction house price in the item tooltip (on by default)",
-    "/mcp share - open a window with a short client report (no names, items or gold) to copy into an issue, so your class,"
-        .. " client and language can be supported; /mcp share off|on turns the rare chat reminder off or on, /mcp share remind prints it now",
+    "/mcp share - open a window with the sharing page address and an anonymized copy of your dump (names replaced) to paste"
+        .. " there, so your class, client and language can be supported;"
+        .. " /mcp share off|on turns the rare chat reminder off or on, /mcp share remind prints it now",
     "/mcp options - open the WowMcp page in the game's options (the same switches as the commands above)",
     "/mcp loot [dungeon] - read what the bosses of a dungeon drop from the Encounter Journal (default: the dungeon you are in,"
         .. " or the dungeons for your level); the journal's selection is put back. Then /mcp reload",

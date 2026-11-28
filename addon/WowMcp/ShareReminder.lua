@@ -50,7 +50,7 @@ end
 local function message()
     local offer = ChatLinks.enabled() and ChatLinks.text(LINK_ACTION, "open", "Click here to open the export window", LINK_COLOR)
         or "Type /mcp share to open the export window"
-    return "Only a few classes and clients have been tested with WowMcp. A short report with no names in it helps to support yours. "
+    return "Only a few classes and clients have been tested with WowMcp. An anonymized copy of your dump (names replaced) helps to support yours. "
         .. offer .. ". Turn this reminder off: /mcp share off"
 end
 

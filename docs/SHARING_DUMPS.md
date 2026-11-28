@@ -63,14 +63,29 @@ the server log says so at start and `wow_status` shows `autoShare`.
 Nothing else is stored: the endpoint keeps only a hash of each file (30 days, to spot a repeat) and a daily counter.
 Your IP address is used for the per-minute limit and is not saved.
 
-## From inside the game: the client report
+## From inside the game
 
-`/mcp share` opens a window laid out like QuestieTrace's export window: one address to copy, a few counters (sections
-in the dump, addon errors, dump time, client API functions listed) and the buttons "I reported this" and "Close". Press
-Ctrl+C (the address is already selected), paste it into your browser, and the issue form opens with the report already
-in its "Client report from the game" field and a title filled in: you read it and press Submit. An addon cannot open a
-browser, so the one copy is the shortest way there is. It is the quick way when you cannot run the server command, and
-it complements the full dump.
+`/mcp share` opens a window laid out like QuestieTrace's export window: two boxes to copy, a few counters (sections
+in the dump, addon errors, dump time, client API functions listed) and the buttons "I reported this" and "Close".
+
+1. Copy the address in the first box (click it, Ctrl+C) and open it in your browser: <https://share.piekasz.tv>.
+2. Copy the text in the second box (click it, Ctrl+A, Ctrl+C) and paste it on that page, add a note if you like, and
+   press Share.
+
+The text is your last saved dump, anonymized inside the game by the same rules the server uses (the addon's
+`ShareRules.lua` is generated from `server/internal/sharedump`, and a test requires both to make the same of the same
+dump), written as JSON, compressed by the client and encoded in base64. It starts with `WowMcpDump1!` and ends with
+`!`, so one that was cut short is refused. To stay small enough to paste it leaves out the quest database (`questDb`),
+the event log (`eventLog`) and the auction house price list (`auctions.prices`). The page hands the text to the same
+upload endpoint as [sending from the server](#sending-without-a-github-account): it is unpacked, checked again and
+published as an issue. The addon itself cannot send anything or open a browser: it shows the two texts and you copy
+them.
+
+### The client report (the fallback)
+
+A client that cannot compress text (no `C_EncodingUtil.CompressString`) shows one address instead: the issue form with
+a short client report already in its "Client report from the game" field and a title filled in. You paste the address
+into your browser, read the report and press Submit.
 
 The report starts with `WowMcp:1!` and ends with `!End:WowMcp:1!`, so one that was cut short is easy to spot. An
 address has a length limit, so a long report loses detail instead of its end: first the API namespace sizes become one
@@ -84,7 +99,9 @@ character, realm, guild or player, no item and no gold. The character's own name
 
 The addon cannot send anything: it shows the address and you copy it. The same holds for the reminder.
 
-**The reminder.** At most once a day, some time after login, the addon may print one chat line offering the window,
+### The reminder
+
+At most once a day, some time after login, the addon may print one chat line offering the window,
 with a link that opens it. It appears only for a class, client build and language for which this account has not clicked
 "I reported this" yet, and never before the character has a saved dump. "I reported this" ends
 it for that combination; a new client build or another class is new data, so it may ask once more then.

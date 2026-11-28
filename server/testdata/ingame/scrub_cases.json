@@ -1,0 +1,65 @@
+{
+ "secrets": {
+  "piekasz": "Player",
+  "tankadin": "Player 2",
+  "anna": "Player 3",
+  "annabel": "Player 4",
+  "night watch": "Guild 1",
+  "o'neil's own": "Guild 2",
+  "vanguard": "Guild 3",
+  "guild": "Player 5",
+  "x": "Player 6"
+ },
+ "realms": [
+  "Burning Legion",
+  "Ab"
+ ],
+ "texts": [
+  {
+   "text": "Well met, Piekasz! PIEKASZ, piekasz and Piekasz's bow, but not Piekaszek or xPiekasz.",
+   "clean": "Well met, Player! Player, Player and Player's bow, but not Piekaszek or xPiekasz."
+  },
+  {
+   "text": "Anna and Annabel met Anna-Annabel; Annabella stays.",
+   "clean": "Player 3 and Player 4 met Player 3-Player 4; Annabella stays."
+  },
+  {
+   "text": "Join <Night Watch> today, NIGHT WATCH forever; Night Watchers and Midnight Watch stay.",
+   "clean": "Join <Guild 1> today, Guild 1 forever; Night Watchers and Midnight Watch stay."
+  },
+  {
+   "text": "O'Neil's Own and Vanguard, the vanguard of Vanguards.",
+   "clean": "Guild 2 and Guild 3, the Guild 3 of Vanguards."
+  },
+  {
+   "text": "Piekasz-Burning Legion of burning legion; Ab is too short a realm and x too short a name.",
+   "clean": "Player-Realm of Realm; Ab is too short a realm and x too short a name."
+  },
+  {
+   "text": "Player-6842-0ABCDEF1 and Player-1-abcdef, but Player-12-abc and Player-x-0ABCDEF1 stay.",
+   "clean": "Player-0-00000000 and Player-0-00000000, but Player-12-abc and Player-x-0ABCDEF1 stay."
+  },
+  {
+   "text": "« Tankadin », „Tankadin“, Tankadin—Anna, 【Anna】, Tänkadin and Tankadiné stay.",
+   "clean": "« Player 2 », „Player 2“, Player 2—Player 3, 【Player 3】, Tänkadin and Tankadiné stay."
+  },
+  {
+   "text": "Guild and guild are alias words and stay.",
+   "clean": "Guild and guild are alias words and stay."
+  },
+  {
+   "text": "",
+   "clean": ""
+  }
+ ],
+ "tooltips": [
+  {
+   "text": "Copper Bracers\n<Made by Tankadin>\n<Right Click to Read>",
+   "clean": "Copper Bracers\n<removed>\n<Right Click to Read>"
+  },
+  {
+   "text": "<Hergestellt von Annabel> <removed> <Shift Right Click to Socket> a < b > c",
+   "clean": "<removed> <removed> <Shift Right Click to Socket> a <removed> c"
+  }
+ ]
+}

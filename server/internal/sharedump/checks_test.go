@@ -29,8 +29,9 @@ func TestEndpointFilesMatchTheRules(t *testing.T) {
 	}
 	worker := filepath.Join("..", "..", "..", "worker")
 	for file, want := range map[string][]byte{
-		filepath.Join(worker, "src", "rules.json"):   append(rules, '\n'),
-		filepath.Join(worker, "test", "sample.json"): sample,
+		filepath.Join(worker, "src", "rules.json"):                           append(rules, '\n'),
+		filepath.Join(worker, "test", "sample.json"):                         sample,
+		filepath.Join("..", "..", "..", "addon", "WowMcp", "ShareRules.lua"): luaRules(),
 	} {
 		if *update {
 			if err := os.WriteFile(file, want, 0o644); err != nil {

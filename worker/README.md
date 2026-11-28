@@ -3,6 +3,11 @@
 A Cloudflare Worker that lets players share an anonymized dump without a GitHub account
 (`wow_send_shared_dump`, `wow-mcp --share-dump --send`). What it checks and limits: [docs/SHARING_DUMPS.md](../docs/SHARING_DUMPS.md#sending-without-a-github-account).
 
+`GET /` is the paste page: the player pastes the text from the game's `/mcp share`, adds an optional note and presses Share.
+The page posts `{"blob": "<text>", "note"?}` to `/dumps`. A blob is `WowMcpDump1!` + base64 of deflate-compressed JSON + `!`
+(raw deflate, zlib or gzip are detected; whitespace is ignored; at most 5 MB unpacked). A damaged or cut blob answers
+`400 {"error", "form"}`; a decoded blob goes through the same checks as `dump`.
+
 `POST /dumps` with `{"dump": <the file wow_share_dump wrote>, "note": "optional"}` answers `201 {"issue", "number"}`,
 `200 {"issue", "duplicate": true}` for a file sent before, or an error with `{"error", "problems"?, "form"?}`.
 

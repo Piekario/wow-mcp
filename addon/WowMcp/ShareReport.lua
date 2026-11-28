@@ -5,8 +5,8 @@
 -- and paste into an issue, so the project learns how the addon behaves for their class, client and language.
 --
 -- The report is built from a fixed list of fields, never by copying dump contents: it holds no name of a
--- character, realm, guild or other player, no item, no gold and no text the player wrote. The full anonymized
--- dump is made outside the game by the server (wow_share_dump). Data only, no frames.
+-- character, realm, guild or other player, no item, no gold and no text the player wrote. It is what the sharing
+-- window offers when the client cannot build the anonymized dump itself (ShareBlob). Data only, no frames.
 
 local _, ns = ...
 local Store, Snapshot = ns.Store, ns.Snapshot
