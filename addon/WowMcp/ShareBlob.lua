@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- Copyright (C) 2026 Piekasz (GitHub: Piekario). Author attribution must be kept: see NOTICE.
 
--- The anonymized dump as one line of text the player can copy out of the game and paste into the sharing page:
+-- The anonymized dump as one line of text the player can copy out of the game and hand to the sharing page:
 -- the same JSON file the server's wow_share_dump writes, compressed by the client and written in base64 between
 -- a start and an end mark, so a paste that lost its end can be told from a whole one. It only builds text: the
 -- addon sends nothing anywhere. Data only.
@@ -74,4 +74,12 @@ function ShareBlob.text()
     local packed = compress(json)
     if not packed then return nil, "noCompression" end
     return ShareBlob.PREFIX .. ShareBlob.base64(packed) .. ShareBlob.SUFFIX
+end
+
+-- The page address with that text after the #: one thing to copy. A browser keeps that part of an address to
+-- itself, so the dump reaches the endpoint only when the player presses Share on the page.
+function ShareBlob.address()
+    local text, reason = ShareBlob.text()
+    if not text then return nil, reason end
+    return ShareBlob.PAGE_URL .. "/#" .. text
 end

@@ -17,7 +17,9 @@ export async function decodeBlob(text, maxBytes) {
 }
 
 function payload(text) {
-  const clean = String(text).replace(/\s+/g, "");
+  // The game hands the text out inside the page address, so a pasted address is cut down to its text.
+  const pasted = String(text).replace(/\s+/g, "");
+  const clean = pasted.slice(Math.max(pasted.indexOf(PREFIX), 0));
   if (!clean.startsWith(PREFIX) || !clean.endsWith(SUFFIX) || clean.length < PREFIX.length + SUFFIX.length) {
     throw new BlobError("the text is not complete: " + RECOPY);
   }
