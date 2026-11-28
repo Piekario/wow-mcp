@@ -11,6 +11,11 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 - Documentation: the project's Discord server (https://discord.gg/5595CW6yY8) is linked from the README (badge and "Community and
   contributing"), SUPPORT.md and the issue form's contact links.
+- Open work moved to the [wow-mcp GitHub project](https://github.com/users/Piekario/projects/5) (board, roadmap by
+  priority, bug tracker, items waiting on a check in the game, shared dumps). The three items still open in the roadmap
+  are issues #11 (roadmap 4), #12 (104) and #13 (99). Issues opened from the bug, feature and shared dump forms are added
+  to the project.
+- `TASKS.md` and `scripts/tasks.py` removed: the project replaces the checklist.
 - **Community Discord bot** (`server/cmd/community-bot`, a separate program; the MCP server is unchanged and still makes
   no network connections). `/character link|show|unlink` shows a character card built from an anonymized dump written by
   `wow_share_dump` (class, level, item level, talents, professions, gear; never a character, guild or realm name);
