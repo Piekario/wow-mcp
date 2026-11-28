@@ -53,6 +53,7 @@ type Config struct {
 	Shares        Shares             // nil = sharing disabled (wow_share_dump returns an error)
 	ShareDir      string             // shown in wow_status
 	Sender        Sender             // nil = sending disabled (wow_send_shared_dump returns an error)
+	AutoShare     bool               // --auto-share: the save watcher sends new dumps itself (the player's standing consent)
 	// MaxResponseKB caps the size of one tool answer (flag --max-response-kb); bigger answers become a compact
 	// envelope with a narrowing hint. 0 = no cap.
 	MaxResponseKB int

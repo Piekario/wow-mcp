@@ -44,6 +44,22 @@ endpoint ([`worker/`](../worker) in this repository, a Cloudflare Worker):
 - publishes the file as a gist, opens a `shared-dump` issue that links it (with your optional note, quoted) and adds it
   to the project board, then answers with the issue address.
 
+## Automatic sharing
+
+Start the server with `--auto-share` (add it to the arguments in your MCP client's configuration) and it sends dumps
+by itself: putting the flag there is your standing yes instead of one per file. It is off by default. While it is on,
+the server log says so at start and `wow_status` shows `autoShare`.
+
+- It runs only when the game saves (the server's save watcher, which needs the history directory), never when a tool
+  reads your data.
+- A character's dump is sent when it adds something: the first time, a new class, client build or version, language,
+  addon version or a new section. Otherwise at most once a week per character.
+- Every sent file stays in the shared dumps directory, and `auto-share.json` there records when each character was sent
+  and the issue it went to.
+- **Nobody reads the file before it is published.** What protects you is the anonymizer (sections without privacy rules
+  are left out) and the endpoint's second check. If you want to read each file first, leave the flag off and use
+  `--share-dump --send` or ask your assistant.
+
 Nothing else is stored: the endpoint keeps only a hash of each file (30 days, to spot a repeat) and a daily counter.
 Your IP address is used for the per-minute limit and is not saved.
 

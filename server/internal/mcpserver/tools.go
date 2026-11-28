@@ -637,6 +637,9 @@ func (s *service) status(db *snapshot.Database) map[string]any {
 	if s.ShareDir != "" {
 		out["shareDir"] = s.ShareDir
 	}
+	if s.AutoShare && s.Sender != nil {
+		out["autoShare"] = "on: the server sends a new anonymized dump to the project by itself when it adds something (a new class, client, language, addon version or section) or once a week; turn it off by removing --auto-share"
+	}
 	return out
 }
 

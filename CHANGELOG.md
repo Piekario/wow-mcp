@@ -18,6 +18,10 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
     by `go test ./internal/sharedump`), accepts at most 5 MB, two dumps a minute from one address and a daily total,
     answers a repeated file with the first issue, publishes the file as a gist, opens a `shared-dump` issue and adds it
     to the project board. When sending fails, the answer points to the issue form, which stays as it was.
+  - `--auto-share` (off by default): the save watcher sends a character's anonymized dump by itself when it adds
+    something new (first time, class, client build or version, language, addon version, a new section) and otherwise
+    at most once a week. Sent files stay in the shared dumps directory, `auto-share.json` records the issues, the log
+    and `wow_status` say it is on.
 
 ## 0.22.0 (2026-11-28)
 

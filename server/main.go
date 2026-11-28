@@ -107,10 +107,14 @@ func main() {
 		err = share.run(store, sharePath)
 	default:
 		log.Printf("start: version %s, game directory %q, client %q, history %q", serverVersion, *wowDir, *client, *historyDir)
+		if *share.auto {
+			log.Printf("auto-share is on: new anonymized dumps go to %s and are published without being read first", *share.endpoint)
+		}
 		err = serve(store, history, fresh, goalsPath, func(c *mcpserver.Config) {
 			c.MaxResponseKB = *maxResponseKB
 			withShares(sharePath)(c)
 			c.Sender = newSender(*share.endpoint)
+			c.AutoShare = *share.auto
 		})
 	}
 	if err != nil {
@@ -248,7 +252,7 @@ func runShareDump(w io.Writer, store *storage.Store, character, dir string) (str
 // shareFlags are the flags of --share-dump and of sending a shared dump.
 type shareFlags struct {
 	dir, character, endpoint *string
-	dump, send               *bool
+	dump, send, auto         *bool
 }
 
 func defineShareFlags() shareFlags {
@@ -261,6 +265,8 @@ func defineShareFlags() shareFlags {
 			"character for --share-dump; empty = the most recently dumped character"),
 		send: flag.Bool("send", false,
 			"with --share-dump: after writing the file, ask whether to send it to the project's upload endpoint, which publishes it in a public GitHub issue; nothing is sent without typing yes"),
+		auto: flag.Bool("auto-share", false,
+			"send a new anonymized dump to the project by itself (from the save watcher) when it adds something new or once a week per character; off by default, nothing is read by a person before it is published"),
 		endpoint: flag.String("share-endpoint", shareupload.DefaultEndpoint,
 			"upload endpoint for --send and wow_send_shared_dump; empty turns sending off"),
 	}

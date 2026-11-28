@@ -384,6 +384,7 @@ The optional `weights.json` file (next to the goals file) sets stat weights for 
 | `--client` (`WOW_CLIENT`) | newest dump | pins the client folder (`_forever_`, `_classic_`, ...) inside the game directory |
 | `--share-dir` | `shared` next to the history | where anonymized dumps are written (`wow_share_dump`, `--share-dump`); a path in the game directory is rejected |
 | `--share-dump` | | writes an anonymized copy of the latest dump, prints what was removed and exits; `--share-character <name>` picks the character; with `--send` it then asks whether to send the file (type `yes`). See [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) |
+| `--auto-share` | off | the server sends a new anonymized dump to the project by itself when it adds something (a new class, client, language, addon version or section) or once a week per character; nobody reads the file before it is published, see [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md#automatic-sharing) |
 | `--share-endpoint` | the project's endpoint | where `--send` and `wow_send_shared_dump` send a shared dump; empty turns sending off |
 | `--check` | | checks the dump file and exits |
 | `--version` | | prints the version and exits |
