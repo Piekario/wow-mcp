@@ -29,11 +29,14 @@ only what members post in the sharing channel, the commands they type, and the p
 Errors and "not found" answers are visible to you only. Commands are registered for the one server named by
 `DISCORD_GUILD_ID`, and the registration is replaced at every start.
 
-Two things happen without a command:
+Three things happen without a command:
 
 - **Sharing channel intake.** A file posted in `SHARE_DUMPS_CHANNEL_ID` is checked. A dump that passes gets a "Thank you
   for sharing!" reply with a short summary and is counted in `/coverage`. A raw or edited dump is removed and the poster
   is mentioned with the reason. Other files are left alone, and files over 5 MiB are ignored.
+- **Live coverage.** The bot's status line reads like `3/9 classes · 12 dumps`, and one message in the sharing channel
+  holds the `/coverage` table. Both are refreshed when a dump is posted, linked or unlinked and when the bot starts. The
+  message is posted and pinned once and edited afterwards; delete it and the bot posts a new one at the next refresh.
 - **Release announcements.** Every `RELEASE_POLL_INTERVAL` the bot reads the project's releases and posts each new
   published release once, oldest first, in `ANNOUNCEMENTS_CHANNEL_ID`. The notes are cut to about 3500 characters and
   the post links to the GitHub release, CurseForge and npm. Drafts are never posted. A prerelease mentions the tester
@@ -72,7 +75,8 @@ bot stores no character, guild, realm or player name.
 3. Under **OAuth2 > URL Generator**, select the scopes `bot` and `applications.commands`, and the bot permissions View
    Channel, Send Messages, Embed Links and Read Message History. Open the generated URL and add the bot to your server.
 4. Give the bot **Manage Messages** in the sharing channel only, as a channel permission. Do not grant it server-wide:
-   the bot needs it only to remove raw dumps.
+   the bot needs it only to remove raw dumps. Add **Pin Messages** on the same channel so the coverage board can be
+   pinned; without it the board is still posted and kept up to date, only not pinned.
 5. Copy the server ID and the channel and role IDs you need. In Discord, enable Developer Mode under Advanced settings,
    then right-click the item and choose Copy ID.
 

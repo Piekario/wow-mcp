@@ -45,6 +45,7 @@ func (b *Bot) handleAttachment(ctx context.Context, m *discordgo.Message, att *d
 	switch {
 	case sub.Accepted():
 		b.thank(m, sub)
+		b.refreshCoverage(ctx)
 	case sub.Assessment.Verdict.Unsafe():
 		b.removeUnsafe(m, sub.Assessment.Reason)
 		return false

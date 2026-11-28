@@ -40,6 +40,12 @@ type SampleStore interface {
 	SampleIdentities(ctx context.Context) ([]sharedump.Identity, error)
 }
 
+// BoardStore remembers which message in a channel is the self-updating coverage board.
+type BoardStore interface {
+	BoardMessage(ctx context.Context, channelID string) (messageID string, found bool, err error)
+	SaveBoardMessage(ctx context.Context, channelID, messageID string) error
+}
+
 type AnnouncementLog interface {
 	// AnnouncedTags returns the tags already announced; empty on a new installation.
 	AnnouncedTags(ctx context.Context) (map[string]bool, error)

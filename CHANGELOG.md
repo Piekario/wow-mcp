@@ -24,6 +24,9 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
   releases are announced once with their notes, and `/release`, `/faq`, `/install` and `/tool` answer from the project's
   own texts. Ships with a Dockerfile, an image workflow (`ghcr.io/piekario/wow-mcp-community-bot`) and a Helm chart in
   `deploy/`. See [docs/COMMUNITY_BOT.md](docs/COMMUNITY_BOT.md). Not yet run against a real Discord server.
+- **Community bot: live coverage.** The bot's status line shows how much has been shared (`3/9 classes · 12 dumps`), and
+  a pinned message in the sharing channel holds the `/coverage` table. Both update by themselves when a dump is posted,
+  linked or unlinked, and when the bot starts.
 
 ## 0.22.0 (2026-11-28)
 

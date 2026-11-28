@@ -169,3 +169,23 @@ func TestNewerSchemaIsRefused(t *testing.T) {
 		t.Fatal("expected an error for a newer schema")
 	}
 }
+
+func TestBoardMessageIsReplacedPerChannel(t *testing.T) {
+	s, err := Open(":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	ctx := t.Context()
+	if _, found, err := s.BoardMessage(ctx, "c1"); found || err != nil {
+		t.Fatalf("empty: found=%v err=%v", found, err)
+	}
+	for _, id := range []string{"m1", "m2"} {
+		if err := s.SaveBoardMessage(ctx, "c1", id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if id, found, err := s.BoardMessage(ctx, "c1"); id != "m2" || !found || err != nil {
+		t.Errorf("id=%q found=%v err=%v", id, found, err)
+	}
+}

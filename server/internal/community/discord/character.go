@@ -88,6 +88,7 @@ func (b *Bot) characterLink(ctx context.Context, r *reply, data commandData, opt
 		r.send(message{Content: sub.Assessment.Reason + " " + shareHint, Private: true})
 		return
 	}
+	b.refreshCoverage(ctx)
 	r.send(message{
 		Content: "Linked. Show it to others with `/character show`.",
 		Embeds:  []*discordgo.MessageEmbed{renderCard(sub.Card, callerName(r.i))},
@@ -112,7 +113,9 @@ func (b *Bot) characterUnlink(ctx context.Context, r *reply) {
 		return
 	}
 	text := "Your character was unlinked and its data deleted."
-	if !removed {
+	if removed {
+		b.refreshCoverage(ctx)
+	} else {
 		text = "You have no linked character."
 	}
 	r.send(message{Content: text, Private: true})

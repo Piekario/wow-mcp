@@ -55,7 +55,7 @@ func run(log *slog.Logger) error {
 		Releases: app.ReleaseFeed{
 			Source: github.New(cfg.githubRepo, cfg.githubToken), Log: db, NotesLimit: releaseNotesLimit,
 		},
-		Help: answers, Log: log,
+		Help: answers, Board: db, Log: log,
 	})
 	if err != nil {
 		return err

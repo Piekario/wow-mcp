@@ -30,7 +30,9 @@ type Deps struct {
 	Characters app.Characters
 	Releases   app.ReleaseFeed
 	Help       help.Library
-	Log        *slog.Logger
+	// Board stores the coverage board's message; nil disables the board, the status line still updates.
+	Board app.BoardStore
+	Log   *slog.Logger
 }
 
 type Bot struct {
@@ -39,10 +41,13 @@ type Bot struct {
 	chars characters
 	feed  releaseFeed
 	help  helpLibrary
-	log   *slog.Logger
-	fetch fetchFunc
-	ready atomic.Bool
-	ctx   context.Context
+	board boardStore
+	// boardMu keeps two refreshes from both creating the board message.
+	boardMu sync.Mutex
+	log     *slog.Logger
+	fetch   fetchFunc
+	ready   atomic.Bool
+	ctx     context.Context
 }
 
 func New(token string, cfg Config, deps Deps) (*Bot, error) {
@@ -57,7 +62,11 @@ func New(token string, cfg Config, deps Deps) (*Bot, error) {
 		return nil, fmt.Errorf("discord: %w", err)
 	}
 	dg.Identify.Intents = intents
-	return newBot(liveSession{dg}, cfg, deps.Characters, deps.Releases, deps.Help, deps.Log), nil
+	bot := newBot(liveSession{dg}, cfg, deps.Characters, deps.Releases, deps.Help, deps.Log)
+	if deps.Board != nil {
+		bot.board = deps.Board
+	}
+	return bot, nil
 }
 
 func newBot(s session, cfg Config, c characters, f releaseFeed, h helpLibrary, log *slog.Logger) *Bot {
@@ -83,6 +92,7 @@ func (b *Bot) Run(ctx context.Context) error {
 	if _, err := b.s.ApplicationCommandBulkOverwrite(b.s.AppID(), b.cfg.GuildID, commandDefinitions()); err != nil {
 		return fmt.Errorf("discord: register commands: %w", err)
 	}
+	b.refreshCoverage(ctx)
 	var wg sync.WaitGroup
 	wg.Add(1)
 	go func() {
@@ -103,5 +113,9 @@ func (b *Bot) addHandlers() {
 	})
 	b.s.AddHandler(func(_ *discordgo.Session, _ *discordgo.Disconnect) { b.ready.Store(false) })
 	b.s.AddHandler(func(_ *discordgo.Session, _ *discordgo.Resumed) { b.ready.Store(true) })
-	b.s.AddHandler(func(_ *discordgo.Session, _ *discordgo.Connect) { b.ready.Store(true) })
+	b.s.AddHandler(func(_ *discordgo.Session, _ *discordgo.Connect) {
+		b.ready.Store(true)
+		// A new gateway session starts without a status line.
+		b.refreshCoverage(b.ctx)
+	})
 }

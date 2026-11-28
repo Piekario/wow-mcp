@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Piekasz (GitHub: Piekario). Author attribution must be kept: see NOTICE.
 
-// Package store is the bot's SQLite storage: linked characters, shared samples and the announcement log.
+// Package store is the bot's SQLite storage: linked characters, shared samples, the announcement log and
+// the coverage board's message.
 package store
 
 import (
@@ -20,6 +21,7 @@ var (
 	_ app.CharacterStore  = (*Store)(nil)
 	_ app.SampleStore     = (*Store)(nil)
 	_ app.AnnouncementLog = (*Store)(nil)
+	_ app.BoardStore      = (*Store)(nil)
 )
 
 // migrations are applied in order; PRAGMA user_version is the number already applied. Never edit an entry, append.
@@ -38,6 +40,10 @@ var migrations = []string{
 	`CREATE TABLE announced (
 		tag TEXT PRIMARY KEY,
 		announced_at INTEGER NOT NULL
+	)`,
+	`CREATE TABLE boards (
+		channel_id TEXT PRIMARY KEY,
+		message_id TEXT NOT NULL
 	)`,
 }
 
