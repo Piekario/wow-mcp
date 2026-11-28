@@ -9,6 +9,11 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
+  `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
+  strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture
+  (`testdata/shared/wow-mcp-dump-rogue-11-esES-...json`), so every tool is run on Spanish data. Still English-only on
+  such a client: the dungeon table of `wow_dungeons` when the client gives no dungeon list (`localeNote` says so).
 - **RestedXP guide progress** (#38): new dump section `rxp` and tool `wow_rxp`. The addon reads RXPGuides in game: the
   guide and group, the current step, up to 15 steps from the current one as text with their elements, the quest
   objectives RestedXP tracks and its per-level numbers. Every access is guarded: when the guide's step frames cannot be
