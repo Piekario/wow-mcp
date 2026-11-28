@@ -11,6 +11,14 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 - Documentation: the project's Discord server (https://discord.gg/5595CW6yY8) is linked from the README (badge and "Community and
   contributing"), SUPPORT.md and the issue form's contact links.
+- **Community Discord bot** (`server/cmd/community-bot`, a separate program; the MCP server is unchanged and still makes
+  no network connections). `/character link|show|unlink` shows a character card built from an anonymized dump written by
+  `wow_share_dump` (class, level, item level, talents, professions, gear; never a character, guild or realm name);
+  files posted in the sharing channel are checked by running the anonymizer again, summarized when clean and removed
+  when they are raw dumps; `/coverage` lists which classes, languages and client builds have been shared; new GitHub
+  releases are announced once with their notes, and `/release`, `/faq`, `/install` and `/tool` answer from the project's
+  own texts. Ships with a Dockerfile, an image workflow (`ghcr.io/piekario/wow-mcp-community-bot`) and a Helm chart in
+  `deploy/`. See [docs/COMMUNITY_BOT.md](docs/COMMUNITY_BOT.md). Not yet run against a real Discord server.
 
 ## 0.22.0 (2026-11-28)
 

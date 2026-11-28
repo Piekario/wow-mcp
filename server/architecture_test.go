@@ -100,10 +100,59 @@ func TestArchitectureAnonymizerIsPure(t *testing.T) {
 // open a network connection.
 func TestArchitectureNoNetwork(t *testing.T) {
 	for _, f := range productionFiles(t, ".") {
+		if isCommunityBot(f.path) {
+			continue
+		}
 		for _, spec := range f.ast.Imports {
 			path, _ := strconv.Unquote(spec.Path.Value)
 			if path == "net" || (strings.HasPrefix(path, "net/") && path != "net/url") {
 				t.Errorf("%s imports %q: the server makes no network connections", f.path, path)
+			}
+		}
+	}
+}
+
+// The community bot is a second program in this module (cmd/community-bot). It talks to Discord and GitHub,
+// so it is outside the no-network rule; the rules below keep it apart from the MCP server instead.
+func isCommunityBot(path string) bool {
+	return strings.HasPrefix(path, "internal/community/") || strings.HasPrefix(path, "cmd/community-bot/")
+}
+
+// TestArchitectureServerIgnoresCommunityBot: nothing the MCP server is built from imports the bot's packages.
+func TestArchitectureServerIgnoresCommunityBot(t *testing.T) {
+	for _, f := range productionFiles(t, ".") {
+		if isCommunityBot(f.path) {
+			continue
+		}
+		for _, spec := range f.ast.Imports {
+			path, _ := strconv.Unquote(spec.Path.Value)
+			if strings.HasPrefix(path, "wowmcp/internal/community") {
+				t.Errorf("%s imports %q: the server must not depend on the community bot", f.path, path)
+			}
+		}
+	}
+}
+
+var communityAdapters = map[string]bool{"discord": true, "github": true, "store": true}
+
+// TestArchitectureCommunityLayers: the bot's rules and use cases (every package but the adapters) use the
+// standard library without the network, and never an adapter.
+func TestArchitectureCommunityLayers(t *testing.T) {
+	for _, f := range productionFiles(t, "internal/community") {
+		pkg := filepath.Base(filepath.Dir(f.path))
+		if communityAdapters[pkg] {
+			continue
+		}
+		for _, spec := range f.ast.Imports {
+			path, _ := strconv.Unquote(spec.Path.Value)
+			adapter := strings.TrimPrefix(path, "wowmcp/internal/community/")
+			switch {
+			case path == "net" || strings.HasPrefix(path, "net/") || path == "os/exec":
+				t.Errorf("%s imports %q: no network or processes outside the adapters", f.path, path)
+			case communityAdapters[adapter]:
+				t.Errorf("%s imports %q: rules and use cases do not import adapters", f.path, path)
+			case strings.Contains(path, ".") && !strings.HasPrefix(path, "wowmcp/"):
+				t.Errorf("%s imports %q: no third-party code outside the adapters", f.path, path)
 			}
 		}
 	}

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "community-bot.fullname" . }}
+  labels:
+    {{- include "community-bot.labels" . | nindent 4 }}
+data:
+  DISCORD_GUILD_ID: {{ required "config.discordGuildId is required: set it to the Discord server (guild) ID, e.g. --set config.discordGuildId=123456789012345678" .Values.config.discordGuildId | toString | quote }}
+  ANNOUNCEMENTS_CHANNEL_ID: {{ .Values.config.announcementsChannelId | toString | quote }}
+  SHARE_DUMPS_CHANNEL_ID: {{ .Values.config.shareDumpsChannelId | toString | quote }}
+  TESTER_ROLE_ID: {{ .Values.config.testerRoleId | toString | quote }}
+  GITHUB_REPO: {{ .Values.config.githubRepo | quote }}
+  RELEASE_POLL_INTERVAL: {{ .Values.config.releasePollInterval | quote }}
+  DATABASE_PATH: {{ .Values.config.databasePath | quote }}
+  HEALTH_ADDR: {{ .Values.config.healthAddr | quote }}

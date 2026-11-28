@@ -1,0 +1,25 @@
+{
+  "title": "Shared dump coverage",
+  "description": "4 dumps shared so far. Share yours: see `/faq share-dump`.",
+  "color": 14722342,
+  "fields": [
+    {
+      "name": "Classes",
+      "value": "Mage: 3, highest level 80\n**Priest**: missing\nRogue: 1, highest level 41"
+    },
+    {
+      "name": "Still missing",
+      "value": "**Priest**"
+    },
+    {
+      "name": "Languages",
+      "value": "deDE, enUS",
+      "inline": true
+    },
+    {
+      "name": "Client builds",
+      "value": "12340",
+      "inline": true
+    }
+  ]
+}
