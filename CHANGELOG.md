@@ -9,9 +9,6 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
-- Fixed: `wow_buffs` told a non-English client that its missing class buffs were matched by English spell names "because
-  the addon is older than 0.22.0" also for a class that has no class buff groups at all (seen on a Rogue in a real esES
-  client, 2026-11-29). The note now appears only when the English rules were really used.
 - A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
   `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
   strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture
@@ -98,6 +95,13 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
   signed 32-bit integer and raises from 2^31. Whole-number table keys of the shared copy are now written with `%.0f`
   (#40). The addon harness applies the client's limit in the Forever modes, so a new `%d` on a large number fails the
   tests. Found by Alfredo Enrione in his fork.
+- Fixed: `wow_buffs` told a non-English client that its missing class buffs were matched by English spell names "because
+  the addon is older than 0.22.0" also for a class that has no class buff groups at all (seen on a Rogue in a real esES
+  client, 2026-11-29). The note now appears only when the English rules were really used.
+- Beast Lore: the addon no longer takes "the direct aura lookup (`C_UnitAuras.GetUnitAuraBySpellID`) answered nothing"
+  as "no aura" on the target; the scan of the target's auras decides. A precaution, not a bug seen in the game.
+  `/mcp probe` now also records what the aura scan of the target met (`probe.beastLore.auras`), so a real run shows
+  whether the client hides the aura.
 - Community bot: three new commands (#22). `/compare user [other]` shows two members' linked characters side by side.
   `/leaderboard [by]` ranks the linked characters by level, achievement points or play time (top 10, equal values share
   a place, a character whose dump lacks the value is left out). `/issue` opens a GitHub issue from a short form; it is

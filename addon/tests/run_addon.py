@@ -3568,6 +3568,18 @@ ELDER_NIGHTSABER = ('{ guid = "Creature-0-5827-0-12-2033-00004A1B2C", name = "El
                     ' "Abilities: Claw (Rank 2), Prowl 1" } }')
 
 
+def check_beast_lore_scan_decides() -> None:
+    """A client whose direct aura lookup answers nothing for the target: the scan of the target's auras decides."""
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute("C_UnitAuras.GetUnitAuraBySpellID = function() return nil end")
+    g.mockUnits.target = runtime.eval(ELDER_NIGHTSABER)
+    assert addon_ns.BeastLore.hasAura("target") is True
+    auras = addon_ns.BeastLore.probeTarget()["auras"]
+    assert auras["directLookup"] == "nil" and auras["count"] == 1 and auras["secret"] == 0 and auras["spellIDs"][1] == 1462, dict(auras)
+    g.mockUnits.target = runtime.eval('{ guid = "Creature-0-5827-0-12-2034-00004A1B2D", name = "Nightsaber Stalker", level = 13 }')
+    assert addon_ns.BeastLore.hasAura("target") is False
+
+
 def observe_beasts(g, on_event, runtime) -> None:
     """Addon 0.22.0: Beast Lore on one beast, then taming another; both land in the account-wide store."""
     g.clockNow = 1794759000
@@ -4115,6 +4127,7 @@ def main() -> int:
         check_surname()
         check_rxp_section()
         check_companions_section()
+        check_beast_lore_scan_decides()
         check_dungeon_loot_targets()
         check_beast_store_edges()
         check_class_buff_group_edges()

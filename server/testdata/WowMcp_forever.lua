@@ -2378,6 +2378,14 @@ true, -- [1]
 },
 },
 ["beastLore"] = {
+["auras"] = {
+["count"] = 1,
+["directLookup"] = "noFunction",
+["secret"] = 0,
+["spellIDs"] = {
+1462, -- [1]
+},
+},
 ["hasAura"] = true,
 ["lines"] = {
 "Elder Nightsaber", -- [1]

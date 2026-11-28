@@ -2076,6 +2076,15 @@ true, -- [1]
 },
 },
 ["beastLore"] = {
+["auras"] = {
+["count"] = 2,
+["directLookup"] = "nil",
+["secret"] = 0,
+["spellIDs"] = {
+8326, -- [1]
+13165, -- [2]
+},
+},
 ["hasAura"] = false,
 ["name"] = "Tankadin",
 ["target"] = true,
