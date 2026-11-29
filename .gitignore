@@ -1,5 +1,5 @@
-# binaries (built locally or by install.ps1)
-bin/*.exe
+# the server's own directory on a developer machine: binaries, dump history, its backups, shared dumps, exports
+bin/
 
 # addon backups made by install.ps1
 backup/
