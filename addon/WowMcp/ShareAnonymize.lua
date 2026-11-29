@@ -177,8 +177,10 @@ local function owner(characterKey, dump)
     local name, realms = character.name, {}
     if type(name) ~= "string" or name == "" then name = Aliases.baseName(characterKey) end
     local prefix = name .. "-"
-    if characterKey:sub(1, #prefix) == prefix and not isNumber(characterKey:sub(#prefix + 1)) then
-        realms[#realms + 1] = characterKey:sub(#prefix + 1)
+    local suffix = characterKey:sub(1, #prefix) == prefix and characterKey:sub(#prefix + 1)
+    -- "<realm number>-<character id>" is no realm name either.
+    if suffix and not isNumber(suffix) and not suffix:match("^%d+%-%x%x%x%x+$") then
+        realms[#realms + 1] = suffix
     end
     for _, field in ipairs({ "realm", "realmName" }) do
         local realm = character[field]
@@ -187,7 +189,7 @@ local function owner(characterKey, dump)
     return name, realms
 end
 
--- characterKey is the key the dump is saved under ("Name", "Name-Realm" or "Name-<realm number>").
+-- characterKey is the key the dump is saved under ("Name", "Name-Realm", "Name-<realm number>" or "Name-<realm number>-<character id>").
 -- Returns the anonymized snapshot, the names of its sections and the names of the sections left out for
 -- having no privacy rules; nil when the dump has nothing that can be shared.
 function ShareAnonymize.run(characterKey, dump)

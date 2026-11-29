@@ -56,7 +56,7 @@ func (r Report) Render(s snapshot.Snapshot) map[string]any {
 	if len(r.IDMismatches) > 0 {
 		out["groupIdMismatches"] = renderMismatches(r.IDMismatches)
 	}
-	if !r.ByClientNames {
+	if r.ByEnglishNames {
 		s.AddEnglishOnlyNote(out, "Missing class buff groups (the \"missing\" list) are matched by English spell names (e.g. Aspect of the ..., Arcane Intellect), because the dump has no classBuffGroups section (addon older than 0.22.0); the selfBuffsNotActive list uses spell IDs and icons instead")
 	}
 	return out

@@ -39,7 +39,7 @@ type Report struct {
 }
 
 // Anonymize builds the shareable copy of one character's dump. characterKey is the key the dump is stored under
-// ("Name", "Name-Realm" or "Name-<realm number>"). The given snapshot is not changed.
+// ("Name", "Name-Realm", "Name-<realm number>" or "Name-<realm number>-<character id>"). The given snapshot is not changed.
 func Anonymize(characterKey string, snap snapshot.Snapshot) (Shared, error) {
 	a := &anonymizer{aliases: newAliases()}
 	out := a.knownSections(snap)
@@ -71,7 +71,7 @@ func owner(characterKey string, snap snapshot.Snapshot) (name string, realms []s
 	if name == "" {
 		name = baseName(characterKey)
 	}
-	if realm := strings.TrimPrefix(characterKey, name+"-"); realm != characterKey && !isNumber(realm) {
+	if realm := snapshot.RealmOf(characterKey); realm != "" && !isNumber(realm) {
 		realms = append(realms, realm)
 	}
 	for _, field := range []string{"realm", "realmName"} {

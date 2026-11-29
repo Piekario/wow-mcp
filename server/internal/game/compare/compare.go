@@ -64,7 +64,7 @@ func find(db *snapshot.Database, query, fallback string) (string, error) {
 	var exact, prefix []string
 	for _, n := range db.CharacterNames() {
 		ln := strings.ToLower(n)
-		short, _, _ := strings.Cut(ln, "-")
+		short := strings.ToLower(snapshot.ParseKey(n).Name)
 		switch {
 		case ln == low || short == low:
 			exact = append(exact, n)

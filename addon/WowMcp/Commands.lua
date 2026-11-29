@@ -244,11 +244,11 @@ local function showStatus()
     local snapshot = Store.savedCurrentCharacter()
     if not snapshot or not snapshot.dumpedAtText then
         local lastKey = Store.lastSaved()
-        chat("No dump for character " .. Store.characterKey() .. ". Type /mcp reload."
+        chat("No dump for character " .. ns.CharacterKey.current() .. ". Type /mcp reload."
             .. (lastKey and (" Last dump on the account: " .. lastKey .. ".") or ""))
         return
     end
-    chat("Version " .. ns.ADDON_VERSION .. ". Last dump: " .. Store.characterKey() .. ", " .. snapshot.dumpedAtText
+    chat("Version " .. ns.ADDON_VERSION .. ". Last dump: " .. ns.CharacterKey.current() .. ", " .. snapshot.dumpedAtText
         .. (Snapshot.isUnsaved() and " (not on disk yet)" or ""))
     if ns.Periods.continues(snapshot) then
         chat("At the last logout the client no longer had character data, so the dump from "

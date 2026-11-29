@@ -221,3 +221,41 @@ func TestRepositoryDumps(t *testing.T) {
 		}
 	}
 }
+
+// RestedXP guide text belongs to a paid addon, so the rxp section never leaves the machine.
+func TestRestedXPGuideIsNeverShared(t *testing.T) {
+	snap := snapshot.Snapshot{
+		"dumpedAt": int64(1794840582), "addonVersion": "0.22.0",
+		"character": map[string]any{"name": "Hero", "classToken": "HUNTER", "level": int64(20)},
+		"rxp": map[string]any{
+			"addon": "RXPGuides", "currentGuideName": "1-6 Mulgore", "currentStep": int64(3),
+			"steps": []any{map[string]any{"index": int64(3), "text": "PAIDGUIDETEXT go to the camp"}},
+		},
+	}
+	shared, text := anonymize(t, "Hero", snap)
+	if _, kept := shared.Snapshot["rxp"]; kept || strings.Contains(text, "PAIDGUIDETEXT") || strings.Contains(text, "Mulgore") {
+		t.Errorf("the rxp section was shared: %s", text)
+	}
+	if got := shared.Report.LeftOut; len(got) != 1 || got[0] != "rxp" {
+		t.Errorf("the rxp section must be reported as left out: %v", got)
+	}
+}
+
+func TestCompanionsAreSharedWithoutScaleNames(t *testing.T) {
+	snap := snapshot.Snapshot{
+		"dumpedAt": int64(1794840582), "addonVersion": "0.22.0",
+		"character": map[string]any{"name": "Hero", "classToken": "HUNTER", "level": int64(20)},
+		"companions": map[string]any{
+			"sources":       []any{"whatsTraining", "pawn"},
+			"whatsTraining": []any{map[string]any{"id": int64(1130), "name": "Hunter's Mark", "level": int64(6), "cost": int64(100)}},
+			"pawn": []any{map[string]any{"id": int64(7005), "upgrades": []any{
+				map[string]any{"scale": "SECRET scale of Hero", "pct": int64(12), "replacesId": int64(5586)},
+			}}},
+		},
+	}
+	shared, text := anonymize(t, "Hero", snap)
+	if strings.Contains(text, "SECRET") || len(shared.Report.LeftOut) != 0 {
+		t.Errorf("companions: left out %v, text %s", shared.Report.LeftOut, text)
+	}
+	fixtures.WantAll(t, "shared companions", text, `"Hunter's Mark"`, `"Scale 1"`, `"replacesId": 5586`)
+}

@@ -10,15 +10,17 @@ import (
 )
 
 // Buyer is what a character needs to judge an offer (a vendor item or an auction house price):
-// level, money and the equipped items. The same judgement backs wow_vendor and wow_auctions.
+// level, money, the equipped items and what it can wield. The same judgement backs wow_vendor and wow_auctions.
 type Buyer struct {
 	Level, Money int64
 	Equipped     []Item
+	Arms         Arms
 }
 
 func NewBuyer(s snapshot.Snapshot) Buyer {
 	level, money := s.LevelAndMoney()
-	return Buyer{Level: level, Money: money, Equipped: readEquipment(s)}
+	equipped := readEquipment(s)
+	return Buyer{Level: level, Money: money, Equipped: equipped, Arms: readArms(s, equipped)}
 }
 
 // OfferFilter holds the filters shared by wow_vendor and wow_auctions.
@@ -50,7 +52,7 @@ type Offer struct {
 
 func (b Buyer) Assess(it Item, price int64, hasPrice bool) Offer {
 	o := Offer{HasPrice: hasPrice, CanAfford: hasPrice && price <= b.Money, LevelOk: it.LevelOk(b.Level), Quality: it.QualityName()}
-	if best, ok := bestSlot(GearOf(b.Equipped).Compare(it)); ok {
+	if best, ok := bestSlot(b.wieldable(it)); ok {
 		o.VsEquipped = &best
 	}
 	return o
@@ -71,10 +73,16 @@ func (b Buyer) UpgradeSlot(it Item) (string, bool) {
 	if !it.Equippable() || !it.LevelOk(b.Level) {
 		return "", false
 	}
-	for _, c := range GearOf(b.Equipped).Compare(it) {
+	for _, c := range b.wieldable(it) {
 		if c.LooksLikeUpgrade() {
 			return c.Slot, true
 		}
 	}
 	return "", false
+}
+
+// wieldable are the comparisons in the slots the character can use for the item.
+func (b Buyer) wieldable(it Item) []SlotComparison {
+	slots, _ := b.Arms.Fit(it, GearOf(b.Equipped).Compare(it))
+	return slots
 }

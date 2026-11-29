@@ -63,7 +63,7 @@ func TestEveryToolHasAnnotations(t *testing.T) {
 		}
 		if !a.ReadOnlyHint {
 			writers++
-			destroys, known := map[string]bool{"wow_goal_set": true, "wow_share_dump": false, "wow_send_shared_dump": false}[tl.Name]
+			destroys, known := map[string]bool{"wow_goal_set": true, "wow_share_dump": false, "wow_send_shared_dump": false, "wow_export_csv": false}[tl.Name]
 			if !known || a.DestructiveHint == nil || *a.DestructiveHint != destroys {
 				t.Errorf("%s: unexpected writer: %+v", tl.Name, a)
 			}
@@ -73,8 +73,8 @@ func TestEveryToolHasAnnotations(t *testing.T) {
 			t.Errorf("%s: read-only tools are idempotent", tl.Name)
 		}
 	}
-	if writers != 3 {
-		t.Errorf("%d tools are not read-only, want exactly 3", writers)
+	if writers != 4 {
+		t.Errorf("%d tools are not read-only, want exactly 4", writers)
 	}
 }
 

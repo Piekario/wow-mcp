@@ -37,14 +37,14 @@ func judge(s snapshot.Snapshot, w items.Weights, e Quest, suspect bool, inWindow
 	return j
 }
 
-// pick chooses the best reward. Upgrades (equippable, usable by the character, positive score) win,
+// pick chooses the best reward. Upgrades (equippable, usable and wieldable by the character today, positive score) win,
 // first those for a level the character has; a tie is broken by sell price. When there are no upgrades, the highest
 // vendor value wins. nil when there is nothing to base a choice on.
 func pick(list []RatedChoice) *Pick {
 	var upgrade *RatedChoice
 	for i := range list {
 		c := &list[i]
-		if c.Eval.Upgrade() && (upgrade == nil || betterUpgrade(*c, *upgrade)) {
+		if c.Eval.UpgradeNow() && (upgrade == nil || betterUpgrade(*c, *upgrade)) {
 			upgrade = c
 		}
 	}
@@ -63,10 +63,14 @@ func pick(list []RatedChoice) *Pick {
 	return nil
 }
 
-// betterUpgrade: the better one is for a level the character has; then the higher score; then the higher sell price.
+// betterUpgrade: the better one is for a level the character has; then a gain the stat weights confirm; then the
+// higher score; then the higher sell price.
 func betterUpgrade(a, b RatedChoice) bool {
 	if a.Eval.LevelOk != b.Eval.LevelOk {
 		return a.Eval.LevelOk
+	}
+	if a.Eval.Weighted != b.Eval.Weighted {
+		return a.Eval.Weighted
 	}
 	if a.Eval.Score != b.Eval.Score {
 		return a.Eval.Score > b.Eval.Score

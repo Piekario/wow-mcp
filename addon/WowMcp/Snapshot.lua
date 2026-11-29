@@ -232,7 +232,7 @@ end
 -- loot and XP collected since then) and only gets the lastSkippedLogoutAt marker.
 -- Returns the saved dump and true when the new one was skipped.
 function Snapshot.dump(reason)
-    local key = Store.characterKey()
+    local key = ns.CharacterKey.current()
     local previous = Store.openCharacters()[key]
     local snapshot = { errors = {} }
     local recorder = ns.Timing.newRecorder()

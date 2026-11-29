@@ -1,0 +1,75 @@
+# tool wow_price variant=by_id
+# args: {"item":"2589"}
+# isError: false
+--- content[0] ---
+{
+  "itemId": 2589,
+  "name": "Linen Cloth",
+  "query": "2589",
+  "realms": [
+    {
+      "afterCut": "42c",
+      "changePercent": -10,
+      "current": {
+        "listings": 21,
+        "min": "45c",
+        "quantity": 340,
+        "reference": "52c",
+        "scanned": "2025-11-17 17:20"
+      },
+      "estimatedSoldPerDay": 19,
+      "history": [
+        {
+          "intervalSeconds": 50000,
+          "listings": 21,
+          "min": "45c",
+          "quantity": 340,
+          "reference": "52c",
+          "sold": 10,
+          "time": "2025-11-17 17:20"
+        },
+        {
+          "intervalSeconds": 50000,
+          "listings": 19,
+          "min": "48c",
+          "quantity": 320,
+          "reference": "54c",
+          "sold": 12,
+          "time": "2025-11-17 03:26"
+        },
+        {
+          "listings": 18,
+          "min": "50c",
+          "quantity": 300,
+          "reference": "55c",
+          "time": "2025-11-16 13:33"
+        }
+      ],
+      "ownAuctions": [
+        {
+          "ask": "48c",
+          "count": 40,
+          "seen": "2025-11-17 14:33",
+          "sold": true
+        }
+      ],
+      "realm": "",
+      "soldNote": "Sales cannot be told apart from cancelled auctions, so this is a rough, slightly high estimate.",
+      "trend": "falling",
+      "verdict": "auction"
+    }
+  ],
+  "snapshot": {
+    "ageMinutes": 30,
+    "character": "Piekasz",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "source": {
+    "ageMinutes": 29,
+    "file": "Profiteer.lua",
+    "found": true,
+    "modified": "2026-11-15 16:26"
+  },
+  "sourceNote": "Numbers come from Profiteer's own records (its auction scans), not from the WowMcp dump: they can differ from wow_auctions and are as old as the last scan.",
+  "vendorPrice": "13c"
+}

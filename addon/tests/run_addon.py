@@ -2790,10 +2790,196 @@ def check_passed_guide_steps() -> None:
     assert [values(s["quests"])[0]["id"] for s in steps[5:]] == [62000, 62001]
 
 
+def check_surname() -> None:
+    """Forever: UnitNameUnmodified gives the surname that tells same-named characters apart; other clients give none."""
+    runtime, g, _ = load_addon("forever")
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    g.SlashCmdList["WOWMCP"]("")
+    assert g.WowMcpDB["characters"][g.WowMcpDB["last"]]["character"]["surname"] is None
+    runtime.execute('function UnitNameUnmodified(unit) if unit == "player" then return "Piekasz", "Tv" end end')
+    g.SlashCmdList["WOWMCP"]("")
+    assert g.WowMcpDB["characters"][g.WowMcpDB["last"]]["character"]["surname"] == "Tv"
+
+
+# RXPGuides as the real addon leaves it: per-character SavedVariables (RXPCTrackingData is an AceDB table) and the
+# parsed guide on the classic guide window's step frames. Guide text is invented.
+RXP_STUB = r"""
+RXPGuides = { RegisterGuide = function() end }
+RXPCData = {
+    currentGuideName = "1-6 Mulgore", currentGuideGroup = "RestedXP", currentStep = 3, currentStepId = 12345,
+    stepSkip = { [4] = true, [9] = true },
+    guideProgress = { playerGUID = "Player-6842-00000001" },
+    questObjectivesCache = {
+        [0] = 2,
+        [947] = { { type = "item", numRequired = 5, numFulfilled = 5, text = "|cff00ff00Scaber Stalk: 5/5|r", finished = true } },
+        [888] = { { type = "monster", numRequired = 1, numFulfilled = 0, text = "Not in the log", finished = false } },
+    },
+}
+for i = 1, 45 do RXPCData.guideProgress[string.format("RestedXP|Guide %02d", i)] = { step = i, stepId = 100 + i } end
+local levels = {}
+for level = 14, 20 do
+    levels[level] = {
+        deaths = level - 14, groupExperience = 0, timestamp = { started = 1000 + level },
+        mobs = { Mulgore = { xp = 100 * level, count = 10 }, Barrens = { xp = 50, count = 2 } },
+        quests = { Mulgore = { [900 + level] = 200 } },
+    }
+end
+RXPCTrackingData = {
+    profileKeys = { ["Otheralt - "] = "Otheralt - ", ["Piekasz - "] = "Piekasz - " },
+    profiles = { ["Otheralt - "] = { levels = { [60] = { deaths = 9 } } }, ["Piekasz - "] = { levels = levels } },
+}
+local mockGuide = { name = "Mulgore", group = "RestedXP", displayname = "1-6 |cffff0000Mulgore|r", steps = {} }
+for i = 1, 20 do
+    mockGuide.steps[i] = { index = i, elements = {
+        { text = "|cRXP_FRIENDLY_Step " .. i .. "|r text", questId = 2000 + i, tag = "accept" },
+        { text = "Go to spot", zone = 1439, x = 40 + i, y = 60 },
+    } }
+end
+RXPFrame = { ScrollChild = { framePool = { [1] = { guide = mockGuide } } } }
+"""
+
+
+def dump_now(g):
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    g.SlashCmdList["WOWMCP"]("")
+    snapshot = saved_character(g)
+    assert not values(snapshot["errors"]), values(snapshot["errors"])
+    return snapshot
+
+
+def check_rxp_section() -> None:
+    """The rxp section reads RestedXP progress, and degrades to progress only when the guide frames are out of reach."""
+    runtime, g, addon_ns = load_addon("forever")
+    assert dump_now(g)["rxp"] is None and "rxp" not in list(addon_ns.Snapshot.sectionNames().values())
+
+    runtime, g, _ = load_addon("forever", before_addon=RXP_STUB)
+    rxp = dump_now(g)["rxp"]
+    assert (rxp["currentGuideName"], rxp["currentGuideGroup"], rxp["currentStep"], rxp["currentStepId"]) == ("1-6 Mulgore", "RestedXP", 3, 12345)
+    assert rxp["skippedSteps"] == 2 and rxp["totalSteps"] == 20 and rxp["guideDisplayName"] == "1-6 Mulgore", dict(rxp)
+    steps = values(rxp["steps"])
+    assert [s["index"] for s in steps] == list(range(3, 18)), [s["index"] for s in steps]
+    assert steps[0]["text"] == "Step 3 text Go to spot" and steps[1]["skipped"] is True and steps[0]["skipped"] is None, dict(steps[0])
+    elements = values(steps[0]["elements"])
+    assert (elements[0]["questId"], elements[0]["tag"]) == (2003, "accept") and (elements[1]["zone"], elements[1]["x"]) == (1439, 43)
+    progress = values(rxp["guideProgress"])
+    assert len(progress) == 40 and rxp["guideProgressTotal"] == 45, "playerGUID is no guide"
+    assert (progress[0]["guide"], progress[0]["step"], progress[0]["stepId"]) == ("RestedXP|Guide 01", 1, 101)
+    quests = values(rxp["questObjectives"])
+    assert [q["questId"] for q in quests] == [947], [dict(q) for q in quests]
+    objective = values(quests[0]["objectives"])[0]
+    assert objective["text"] == "Scaber Stalk: 5/5" and objective["finished"] is True, dict(objective)
+    levels = values(rxp["levels"])
+    assert [lv["level"] for lv in levels] == [16, 17, 18, 19, 20], [dict(lv) for lv in levels]
+    assert (levels[0]["deaths"], levels[0]["totalMobXp"], levels[0]["totalQuestXp"]) == (2, 1650, 200), dict(levels[0])
+    assert rxp["stepsUnavailable"] is None
+
+    # The V2 guide window has no step frames: progress only.
+    runtime, g, _ = load_addon("forever", before_addon=RXP_STUB + "RXPFrame = nil")
+    rxp = dump_now(g)["rxp"]
+    assert rxp["stepsUnavailable"] is True and rxp["steps"] is None and rxp["currentStep"] == 3 and len(values(rxp["guideProgress"])) == 40
+
+    # A changed private layout that throws costs only its own part; old tracking data kept levels at the top.
+    broken = RXP_STUB + r"""
+        local throwing = { __index = function() error("layout changed") end }
+        RXPFrame = { ScrollChild = setmetatable({}, throwing) }
+        RXPCData.guideProgress = { ["RestedXP|Guide"] = setmetatable({}, throwing) }
+        RXPCTrackingData = { levels = { [5] = { deaths = 1, mobs = "not a table" } } }
+    """
+    runtime, g, _ = load_addon("forever", before_addon=broken)
+    rxp = dump_now(g)["rxp"]
+    assert rxp["stepsUnavailable"] is True and rxp["guideProgress"] is None and rxp["currentGuideName"] == "1-6 Mulgore", dict(rxp)
+    assert [(lv["level"], lv["deaths"], lv["totalMobXp"]) for lv in values(rxp["levels"])] == [(5, 1, 0)]
+
+    # Installed but never used on this character: only the addon name.
+    runtime, g, _ = load_addon("forever", before_addon="RXPGuides = {}")
+    assert dict(dump_now(g)["rxp"]) == {"addon": "RXPGuides", "stepsUnavailable": True}
+
+
+# The four addons' public APIs as their source defines them (WT_API is a read-only proxy in What's Training).
+COMPANION_ADDONS_STUB = r"""
+local wtSpells = { { id = 1, name = "Known Spell", level = 1, cost = 0, status = "known" },
+    { id = 2, name = "Demon Tome", level = 2, cost = 0, status = "pet" } }
+for i = 40, 1, -1 do
+    wtSpells[#wtSpells + 1] = { id = 100 + i, name = "Spell " .. i, subText = "Rank 1", level = i, cost = i * 10, status = "available" }
+end
+WT_API = setmetatable({}, { __index = {
+    IsReady = function() return true end,
+    GetSpells = function() return wtSpells end,
+}, __newindex = function() error("WT_API is read-only") end })
+auctionatorCallers = {}
+Auctionator = { API = { v1 = {
+    GetAuctionPriceByItemID = function(caller, id)
+        if type(caller) ~= "string" or caller == "" then error("Invalid callerID") end
+        auctionatorCallers[#auctionatorCallers + 1] = caller
+        if id == 2589 then return 15 end
+    end,
+    GetAuctionAgeByItemID = function(caller, id) return 2 end,
+} } }
+pawnRescan = {}
+function PawnIsReady() return true end
+function PawnGetItemData(link) if tostring(link):find("item:7005") then return { Link = link, InvType = "INVTYPE_WEAPON" } end end
+function PawnIsItemAnUpgrade(item, doNotRescan)
+    pawnRescan[#pawnRescan + 1] = doNotRescan
+    return { { ScaleName = "MyScale", LocalizedScaleName = "My Scale", PercentUpgrade = 0.123,
+        ExistingItemLink = "|cff1eff00|Hitem:5586:0:0:0|h[Curvewood Dagger]|h|r" } }
+end
+ForeverLevelingBiS_API = {
+    version = 2,
+    GetSpec = function() return "Beast Mastery" end,
+    GetWeights = function() return { agility = 1.0, stamina = 0.1, bogus = "text" } end,
+    GetGain = function(link) if tostring(link):find("item:5586") then return 12.5 end return 0 end,
+}
+"""
+
+
+def check_companions_section() -> None:
+    """The companions section reads other addons' public APIs, each behind pcall, and exists only with one of them."""
+    runtime, g, addon_ns = load_addon("forever")
+    assert dump_now(g)["companions"] is None and "companions" not in list(addon_ns.Snapshot.sectionNames().values())
+
+    runtime, g, _ = load_addon("forever", before_addon=COMPANION_ADDONS_STUB)
+    companions = dump_now(g)["companions"]
+    assert list(companions["sources"].values()) == ["whatsTraining", "pawn", "auctionator", "foreverBiS"], dict(companions)
+    # Not trained, up to the player's level + 5 (20 + 5), sorted by level although What's Training gives no order.
+    training = values(companions["whatsTraining"])
+    assert [t["level"] for t in training] == list(range(1, 26)), [t["level"] for t in training]
+    assert (training[4]["id"], training[4]["name"], training[4]["rank"], training[4]["cost"], training[4]["status"]) == (105, "Spell 5", "Rank 1", 50, "available")
+    pawn = values(companions["pawn"])
+    assert [p["id"] for p in pawn] == [7005], [dict(p) for p in pawn]
+    assert dict(values(pawn[0]["upgrades"])[0]) == {"scale": "My Scale", "pct": 12, "replacesId": 5586}
+    assert set(g.pawnRescan.values()) == {True}, "Pawn must not run its full scan inside the dump"
+    prices = values(companions["auctionator"])
+    assert [(p["id"], p["price"], p["age"]) for p in prices] == [(2589, 15, 2)], [dict(p) for p in prices]
+    assert set(g.auctionatorCallers.values()) == {"WowMcp"}
+    bis = companions["foreverBiS"]
+    assert bis["spec"] == "Beast Mastery" and bis["weights"]["agility"] == 1.0 and bis["weights"]["bogus"] is None
+    assert [(x["slot"], x["gainPct"]) for x in values(bis["equippedGains"])] == [(16, 12.5), (17, 0), (18, 0)]
+
+    # A throwing API drops only its own part, and nothing reaches the section errors.
+    runtime.execute("getmetatable(WT_API).__index.GetSpells = function() error('boom') end")
+    runtime.execute("function PawnGetItemData() error('boom') end")
+    runtime.execute("Auctionator.API = nil")
+    companions = dump_now(g)["companions"]
+    assert list(companions["sources"].values()) == ["foreverBiS"], dict(companions)
+
+    # What's Training before its login build, an unready Pawn, no prices: nothing answered, so no section.
+    stub = COMPANION_ADDONS_STUB + r"""
+        getmetatable(WT_API).__index.IsReady = function() return false end
+        function PawnIsReady() return false end
+        Auctionator.API.v1.GetAuctionPriceByItemID = function() return nil end
+        ForeverLevelingBiS_API = nil
+    """
+    runtime, g, _ = load_addon("forever", before_addon=stub)
+    assert dump_now(g)["companions"] is None
+
+    # ForeverWoWBiS has only data tables.
+    runtime, g, _ = load_addon("forever", before_addon='ForeverWoW_Data = { version = "2026.11", build = 3 }')
+    assert dict(dump_now(g)["companions"]["foreverBiS"]) == {"source": "ForeverWoWBiS", "version": "2026.11", "build": 3, "noApi": True}
+
+
 def check_realmless_key() -> None:
     """Addon 0.14.1: a client build that gives no realm name keeps the character's saved "Name-Realm" key."""
     runtime, g, addon_ns = load_addon("forever")
-    store = addon_ns.Store
     runtime.execute("""
         WowMcpDB.characters = {
             ["Piekasz-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "old" },
@@ -2802,7 +2988,7 @@ def check_realmless_key() -> None:
         }
         WowMcpDB.last = "Piekasz"
     """)
-    assert store.characterKey() == "Piekasz-Realm 7", store.characterKey()
+    assert addon_ns.CharacterKey.current() == "Piekasz-Realm 7", addon_ns.CharacterKey.current()
     event_dispatcher(g)(None, "PLAYER_LOGIN")
     characters = g.WowMcpDB["characters"]
     # The newer bare dump moved under the realm key; the other character is untouched.
@@ -2810,7 +2996,7 @@ def check_realmless_key() -> None:
     assert characters["Piekasz-Realm 2"]["dumpedAt"] == 300 and g.WowMcpDB["last"] == "Piekasz-Realm 7"
     # The key stays for the session even when the client no longer tells the class (character released at exit).
     runtime.execute("function UnitClass() return nil end")
-    assert store.characterKey() == "Piekasz-Realm 7"
+    assert addon_ns.CharacterKey.current() == "Piekasz-Realm 7"
     g.SlashCmdList["WOWMCP"]("reload")
     assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["last"] == "Piekasz-Realm 7"
 
@@ -2820,28 +3006,81 @@ def check_realmless_key() -> None:
         local same = { classToken = "HUNTER", raceToken = "NightElf" }
         WowMcpDB.characters = { ["Piekasz-A"] = { character = same }, ["Piekasz-B"] = { character = same } }
     """)
-    assert addon_ns.Store.characterKey() == "Piekasz"
-    # No realm name and no saved realm key: the realm number from the GUID keeps same-named characters apart,
-    # and the dump saved under the bare name moves to the new key.
+    assert addon_ns.CharacterKey.current() == "Piekasz"
+    # No realm name: the whole GUID keeps same-named characters of one realm apart (Forever shows "Piekasz Forever"
+    # and "Piekasz Bank" as "Piekasz"), and the dump saved under the bare name moves to the new key.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute("""
         function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end
         WowMcpDB.characters = { ["Piekasz"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "bare" } }
         WowMcpDB.last = "Piekasz"
     """)
-    assert addon_ns.Store.characterKey() == "Piekasz-5827", addon_ns.Store.characterKey()
+    key = "Piekasz-5827-0A1B2C3D"
+    assert addon_ns.CharacterKey.current() == key, addon_ns.CharacterKey.current()
     event_dispatcher(g)(None, "PLAYER_LOGIN")
-    assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["characters"]["Piekasz-5827"]["note"] == "bare"
+    assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["characters"][key]["note"] == "bare"
     g.SlashCmdList["WOWMCP"]("")
-    assert g.WowMcpDB["characters"]["Piekasz-5827"]["character"]["realmId"] == "5827"
+    character = g.WowMcpDB["characters"][key]["character"]
+    assert character["realmId"] == "5827" and character["guid"] == "Player-5827-0A1B2C3D", dict(character)
+
+    # The "Name-<realm number>" key of 0.20.0 to 0.22.0 was shared by every same-named character of the realm. The character
+    # of the dump's class and race takes it; the others start their own key and leave it alone.
+    shared = """
+        WowMcpDB.characters = {
+            ["Piekasz-5827"] = { dumpedAt = 200, character = { classToken = "%s", raceToken = "%s" }, note = "shared" },
+            ["Piekasz-5827-0000BEEF"] = { dumpedAt = 150, character = { classToken = "HUNTER", raceToken = "NightElf", guid = "Player-5827-0000BEEF" } },
+        }
+        WowMcpDB.last = "Piekasz-5827"
+    """
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
+    runtime.execute(shared % ("ROGUE", "Orc"))
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    g.SlashCmdList["WOWMCP"]("reload")
+    characters = g.WowMcpDB["characters"]
+    assert characters["Piekasz-5827"]["note"] == "shared" and characters[key]["note"] is None
+    assert characters["Piekasz-5827-0000BEEF"]["dumpedAt"] == 150 and g.WowMcpDB["last"] == key
+
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
+    runtime.execute(shared % ("HUNTER", "NightElf"))
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    characters = g.WowMcpDB["characters"]
+    # The same class and race as the twin with another GUID: only the dump without a GUID is taken.
+    assert characters["Piekasz-5827"] is None and characters[key]["note"] == "shared" and g.WowMcpDB["last"] == key
+    assert characters["Piekasz-5827-0000BEEF"]["dumpedAt"] == 150
+
+    # A shared dump that remembers a higher level than the player carried another character's deaths and events:
+    # it is dropped, not taken.
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
+    runtime.execute("""
+        WowMcpDB.characters = { ["Piekasz-5827"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf", level = 4 },
+            deaths = { count = 44, recent = { { level = 59, at = 100 } } } } }
+        WowMcpDB.last = "Piekasz-5827"
+    """)
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    assert g.WowMcpDB["characters"]["Piekasz-5827"] is None and g.WowMcpDB["last"] is None
+    g.SlashCmdList["WOWMCP"]("reload")
+    assert g.WowMcpDB["characters"][key]["deaths"] is None, dict(g.WowMcpDB["characters"][key])
+
+    # A "Name-Realm" key kept from before the realm number moves to the GUID key too.
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute("""
+        function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end
+        WowMcpDB.characters = { ["Piekasz-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "named" } }
+    """)
+    event_dispatcher(g)(None, "PLAYER_LOGIN")
+    characters = g.WowMcpDB["characters"]
+    assert characters["Piekasz-Realm 7"] is None and characters[key]["note"] == "named"
     # A GUID in another shape changes nothing.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function UnitGUID() return "0x0000000001" end')
-    assert addon_ns.Store.characterKey() == "Piekasz"
+    assert addon_ns.CharacterKey.current() == "Piekasz"
     # A realm name from the client always wins; the normalized name is the second choice.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function GetNormalizedRealmName() return "Realm2" end')
-    assert addon_ns.Store.characterKey() == "Piekasz-Realm2"
+    assert addon_ns.CharacterKey.current() == "Piekasz-Realm2"
 
 
 TOMTOM_STUB = r"""
@@ -3327,6 +3566,18 @@ def check_legacy_challenge_rules() -> None:
 ELDER_NIGHTSABER = ('{ guid = "Creature-0-5827-0-12-2033-00004A1B2C", name = "Elder Nightsaber", level = 12, family = "Cat",'
                     ' lore = true, tooltip = { "Elder Nightsaber", "Level 12 Beast", "Health: 450", "Diet: Meat, Fish",'
                     ' "Abilities: Claw (Rank 2), Prowl 1" } }')
+
+
+def check_beast_lore_scan_decides() -> None:
+    """A client whose direct aura lookup answers nothing for the target: the scan of the target's auras decides."""
+    runtime, g, addon_ns = load_addon("forever")
+    runtime.execute("C_UnitAuras.GetUnitAuraBySpellID = function() return nil end")
+    g.mockUnits.target = runtime.eval(ELDER_NIGHTSABER)
+    assert addon_ns.BeastLore.hasAura("target") is True
+    auras = addon_ns.BeastLore.probeTarget()["auras"]
+    assert auras["directLookup"] == "nil" and auras["count"] == 1 and auras["secret"] == 0 and auras["spellIDs"][1] == 1462, dict(auras)
+    g.mockUnits.target = runtime.eval('{ guid = "Creature-0-5827-0-12-2034-00004A1B2D", name = "Nightsaber Stalker", level = 13 }')
+    assert addon_ns.BeastLore.hasAura("target") is False
 
 
 def observe_beasts(g, on_event, runtime) -> None:
@@ -3873,6 +4124,10 @@ def main() -> int:
         check_passed_guide_steps()
         check_legacy_scan_only_when_needed()
         check_realmless_key()
+        check_surname()
+        check_rxp_section()
+        check_companions_section()
+        check_beast_lore_scan_decides()
         check_dungeon_loot_targets()
         check_beast_store_edges()
         check_class_buff_group_edges()

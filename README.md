@@ -278,6 +278,13 @@ After login (and after every `/reload`) the addon asks the game for play time, l
 | `wow_quest_lookup` | where a quest is picked up, done and turned in: NPC or object, zone, map coordinates, objective targets, next quest of the chain and a one-line `nextStep`; the data is read in game from the quest database the player has installed (QuestieDB, what Questie shows), never from memory or the quest text (`quest`: ID or a fragment of a quest or NPC name; `/mcp quest <name or ID>` in game adds any other quest) |
 | `wow_lookup` | what an item or spell really does in this game: the answers to `/mcp item` and `/mcp spell` typed in game plus everything else the dump knows under that name or ID (bags, bank, equipment, vendor and trainer offers, quest rewards, auctions, known spells), with the section each hit came from; when nothing is there it says what the player should type |
 | `wow_guide` | the next steps of the player's Guidelime leveling guide (for example TUGs) in guide order, as readable text with quest names, states and places |
+| `wow_rxp` | where the player is in their RestedXP guide: current step, the next steps as text, tracked quest objectives |
+| `wow_companions` | what other installed addons already know: untrained spells (What's Training), bag upgrades (Pawn), bag item prices (Auctionator), stat weights (Forever Leveling BiS) |
+| `wow_quest_story` | when the character accepted, finished and abandoned each quest and at which level, from the Questie addon's own file |
+| `wow_map_pins` | the waypoints and pins saved in TomTom and OpenMap, with map ID and coordinates; never sets or clears one |
+| `wow_economy` | the Profiteer addon's records: gold by day and category, the character's gold curve, own auctions, scanned inventories, unlearned recipes |
+| `wow_price` | one item's price in Profiteer's auction scans: lowest price, history and trend, estimated sales rate, auction or vendor |
+| `wow_export_csv` | writes one `wow_economy` view as a CSV file into the server's own export directory (`--export-dir`); sends nothing |
 | `wow_zone_progress` | how far the character is with a zone's quests: done, in the log and left (with level, required level, state and quest giver with coordinates) and unfinished quest chains; quests for another faction, race or class are left out and counted; the quest list is read in game from the quest database the player has installed (QuestieDB) for the current zone and the zones of the log quests (`zone`: name or fragment, default the current zone) |
 | `wow_social` | friends and guild from the most recently opened windows: who is online, level, class, zone, rank, note, counts and the age of the record; `includeOffline`; `limit` (guild members listed, default 40, closest to your level first; -1 = all) and `query` (filter by name, class, zone or rank); a roster `summary` (classes, level bands) and `groupCandidates` (online guild members and friends within `levelRange` levels of the character, by tank-, healer- or damage-capable class). The addon does not ask the game server for these lists on its own, so you must open them in the game (PvP is in `wow_character`) |
 | `wow_section` | any dump section by name, without filters: `actionBars`, `macros`, `completedQuests`, `flightPaths`, `stats`, `auras`, `currencies`, `probe`, `loot`, `xpGains`, `buyback`, `friends`, `guild`, `vendors`, `trainers`, `stable`, `questOffer`, `questTurnIn`, `achievements`, `statistics`, `titles`, `collections` and the rest |
@@ -367,6 +374,8 @@ The optional `weights.json` file (next to the goals file) sets stat weights for 
 {"characters":{"Thrall":{"agility":1,"attackPower":0.5}},"classes":{"HUNTER":{"agility":1}}}
 ```
 
+A character's entry is found by its full key from the dump (as `wow_status` lists it, e.g. `Thrall-6842-0A1B2C3D`) or by its name. When several characters of the dump share a name, an entry under the bare name is skipped (`weightsNote` says so) and the class entry applies; use the full key to give each of them its own weights.
+
 ### Server flags
 
 | Flag | Default | What it does |
@@ -383,6 +392,7 @@ The optional `weights.json` file (next to the goals file) sets stat weights for 
 | `--max-response-kb` | 48 | answers larger than this become a shortened envelope with a hint how to narrow the request; 0 = no cap |
 | `--account` (`WOW_ACCOUNT`) | newest dump | pins the account folder under `WTF/Account` when there are several |
 | `--client` (`WOW_CLIENT`) | newest dump | pins the client folder (`_forever_`, `_classic_`, ...) inside the game directory |
+| `--export-dir` | `exports` next to the history | where `wow_export_csv` writes its CSV files; a path inside the game directory is rejected |
 | `--share-dir` | `shared` next to the history | where anonymized dumps are written (`wow_share_dump`, `--share-dump`); a path in the game directory is rejected |
 | `--share-dump` | | writes an anonymized copy of the latest dump, prints what was removed and exits; `--share-character <name>` picks the character; with `--send` it then asks whether to send the file (type `yes`). See [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) |
 | `--auto-share` | off | the server sends a new anonymized dump to the project by itself when it adds something (a new class, client, language, addon version or section) or once a week per character; nobody reads the file before it is published, see [docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md#automatic-sharing) |
@@ -495,7 +505,7 @@ has no case). A new addon section is a file in `Sections/`, a registry call and 
 
 1. The addon only reads state through the official API.
 2. No actions in the game without a player click.
-3. The server reads only the file written by the game; it writes only the history, log, goals file (through `wow_goal_set`) and anonymized dumps you ask for (`wow_share_dump`) in its own directory, never in the game directory.
+3. The server reads only files written by the game (the WowMcp dump and, for the tools that say so, the SavedVariables file of another addon you have installed, such as Questie); it writes only the history, log, goals file (through `wow_goal_set`) and anonymized dumps you ask for (`wow_share_dump`) in its own directory, never in the game directory.
 4. Zero contact with the game process, its memory and network traffic. The server's only network connection sends an anonymized dump you read and agreed to share to the project's upload endpoint.
 
 ## What the addon dumps (v0.10.0)

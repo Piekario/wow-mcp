@@ -24,6 +24,8 @@ type CompareQuery struct {
 type Scoring struct {
 	Store WeightsStore // nil = no weights file
 	Key   string       // the character key in the dump (to choose weights from the file)
+	// Namesakes: another character of the dump has the same name, so a file entry under the bare name is ambiguous.
+	Namesakes bool
 }
 
 // ItemComparison is the answer of wow_compare_item before rendering. Choices is set instead of the rest when
@@ -36,6 +38,7 @@ type ItemComparison struct {
 	Slots          []SlotComparison
 	Scores         SlotScores
 	WeaponSkill    *WeaponSkill
+	Bar            WieldBar // why the character cannot wield the weapon now
 	EnglishTooltip bool
 }
 
@@ -59,9 +62,10 @@ func CompareItem(s snapshot.Snapshot, q CompareQuery, sc Scoring) (ItemCompariso
 		return ItemComparison{}, fmt.Errorf("%s cannot be equipped (no equipLoc in the dump), so there is nothing to compare with", it.nameLabel())
 	}
 	buyer := NewBuyer(s)
+	slots, bar := buyer.Arms.Fit(it, GearOf(buyer.Equipped).Compare(it))
 	r := ItemComparison{
 		Candidate: f, LevelOk: it.LevelOk(buyer.Level), CanAfford: it.HasPrice && it.Price <= buyer.Money,
-		Slots: GearOf(buyer.Equipped).Compare(it), EnglishTooltip: it.ReadsEnglishTooltip(),
+		Slots: slots, Bar: bar, EnglishTooltip: it.ReadsEnglishTooltip(),
 	}
 	scores, err := scoreSlots(r.Slots, s, q, sc)
 	if err != nil {
