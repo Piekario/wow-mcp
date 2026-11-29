@@ -9,6 +9,11 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- Repository: a path guard against committing local data. `scripts/check-paths.sh` refuses files outside the source
+  directories, databases, binaries, logs, archives, keys and files over 2 MB; `.githooks/pre-commit` and
+  `.githooks/pre-push` run it on what is about to be committed or pushed (enable with
+  `git config core.hooksPath .githooks`), and CI runs it on every tracked file. The whole `bin/` directory is ignored.
+
 - Fixed: `/mcp share` could fail with "integer overflow" on the Forever client, whose `string.format("%d")` takes a
   signed 32-bit integer and raises from 2^31. Whole-number table keys of the shared copy are now written with `%.0f`
   (#40). The addon harness applies the client's limit in the Forever modes, so a new `%d` on a large number fails the

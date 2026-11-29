@@ -48,6 +48,20 @@ in `server/testdata/shared/`.
 5. Open a pull request against `main` and fill in the template. CI must pass on Linux, macOS and Windows before merging.
    `main` is protected: changes from contributors go through a pull request.
 
+### Before your first commit: the path guard
+
+The repository is public and the tools around it handle private data: dump history, SavedVariables, shared dumps.
+Enable the hooks once per clone, so nothing of that kind can be committed or pushed by accident:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+`pre-commit` and `pre-push` run `scripts/check-paths.sh`, which refuses files outside the source directories, databases,
+binaries, logs, archives, keys and anything larger than 2 MB; CI runs the same check on every tracked file. Read the
+list of files before you commit (`git status --short`), and stage files by name instead of `git add -A`. Keep copies
+of your own dumps and history outside the repository directory.
+
 ## Code style
 
 The rules below are the result of a design review. `server/architecture_test.go` checks the ones marked *(checked)* on

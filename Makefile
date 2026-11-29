@@ -28,6 +28,8 @@ test-addon:
 
 lint:
 	luacheck addon
+	scripts/check-paths.sh --self-test
+	git ls-files | scripts/check-paths.sh
 
 build:
 	mkdir -p bin
