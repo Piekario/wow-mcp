@@ -3150,6 +3150,59 @@ C_Timer = { After = function(seconds, fn) timers[#timers + 1] = { seconds = seco
 """
 
 
+AUCTION_SCAN_STUB = """
+keyReads, searchReads = 0, 0
+local keyInfo = C_AuctionHouse.GetItemKeyInfo
+C_AuctionHouse.GetItemKeyInfo = function(key) keyReads = keyReads + 1 return keyInfo(key) end
+C_AuctionHouse.GetNumItemSearchResults = function() searchReads = searchReads + 1 return 1 end
+function scanRows(from, count)
+    local rows = {}
+    for level = from, from + count - 1 do rows[#rows + 1] = { itemKey = { itemID = 2508, itemLevel = level }, minPrice = 40 + level, totalQuantity = 2 } end
+    return rows
+end
+C_AuctionHouse.GetBrowseResults = function() browseReads = browseReads + 1 return scanRows(1, 300) end
+function runNextTimer() local timer = table.remove(timers, 1) timer.fn() return keyReads end
+"""
+
+
+def check_auction_scan() -> None:
+    """A full scan by another addon: thousands of browse rows and item searches cost a bounded, spread-out read."""
+    runtime, g, addon_ns = load_addon("forever", before_addon=TIMER_STUB)
+    runtime.execute(AUCTION_SCAN_STUB)
+    on_event = event_dispatcher(g)
+    on_event(None, "AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+    for page in range(100):
+        on_event(None, "AUCTION_HOUSE_BROWSE_RESULTS_ADDED", g.scanRows(301 + page * 50, 50))
+    assert g.browseReads == 1 and g.keyReads == 0, "added pages do not read the list again, and no row is read in the event"
+    assert len(g.timers) == 1, "one timer drains the queue"
+    read = 0
+    while len(g.timers) > 0:
+        now = g.runNextTimer()
+        assert now - read <= 10, "a slice reads a few rows"
+        read = now
+    limit = addon_ns.AuctionBrowseQueue.MAX_ROWS
+    assert read == limit, read
+    auctions = saved_character(g)["auctions"]
+    thread = auctions["prices"]["Silk Thread"]
+    assert thread["minBuyout"] == 41 and thread["quantity"] == 2 * limit, dict(thread)
+    assert dict(auctions["lastSearchPartial"]) == {"shown": limit, "total": 5300}, dict(auctions["lastSearchPartial"])
+
+    # The other addon then opens item after item: one read for the burst, of the latest item.
+    for item in range(200):
+        on_event(None, "ITEM_SEARCH_RESULTS_UPDATED", runtime.eval("{ itemID = 5586 }"))
+    assert g.searchReads == 0 and len(g.timers) == 1
+    g.runNextTimer()
+    assert g.searchReads == 1 and len(g.timers) == 0
+
+    # Closing the window drops the rows that were still waiting.
+    on_event(None, "AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+    on_event(None, "AUCTION_HOUSE_CLOSED")
+    before = g.keyReads
+    while len(g.timers) > 0:
+        g.runNextTimer()
+    assert g.keyReads == before
+
+
 def check_sharing() -> None:
     """The sharing window and its reminder: a report without names, a rare chat line, and an off switch."""
     # A first login has no dump: nothing is asked, and no setting is written.
@@ -3782,7 +3835,7 @@ def main() -> int:
         # The trinket's data arrives after the browse; the Ranger's Shortbow never loads, and the retries stay bounded.
         for _ in range(30):
             on_event(None, "GET_ITEM_INFO_RECEIVED", 1404, True)
-        assert 2 <= g.browseReads <= 9, g.browseReads
+        assert g.browseReads == 1, "a retry reads the waiting rows again, not the whole result list"
         on_event(None, "ITEM_SEARCH_RESULTS_UPDATED", runtime.eval("{ itemID = 12020, itemSuffix = 600 }"))
         on_event(None, "INSPECT_READY", "Player-1-TANK")
         # Death and note (letter case and spaces in the text stay).
@@ -4120,6 +4173,7 @@ def main() -> int:
         check_battle_net_friends()
         check_waypoint_links()
         check_sharing()
+        check_auction_scan()
         check_secret_group_range()
         check_passed_guide_steps()
         check_legacy_scan_only_when_needed()

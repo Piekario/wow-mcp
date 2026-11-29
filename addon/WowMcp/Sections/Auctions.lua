@@ -10,76 +10,15 @@
 local _, ns = ...
 local plain, callFirst, firstValue = ns.Compat.plain, ns.Compat.callFirst, ns.Compat.firstValue
 local Items, AuctionItems, pick = ns.Items, ns.AuctionItems, ns.Compat.pick
+local BrowseQueue, auctionsSection, storeAuctionPrices = ns.AuctionBrowseQueue, ns.AuctionPrices.section, ns.AuctionPrices.store
 
-local AUCTION_MAX_ITEMS = 400
-local AUCTION_MAX_SEEN = 5
-local SAME_VISIT_SECONDS = 600
 local AUCTION_STATUS_SOLD = 1
 local BROWSE_RETRY_SECONDS = 0.5
 local BROWSE_MAX_RETRIES = 8
+local SEARCH_SETTLE_SECONDS = 0.2
 
 -- Browse rows whose item data the client had not loaded yet are read again when the data arrives.
-local browse = { waiting = nil, scheduled = false, retries = 0 }
-
-local function auctionsSection()
-    local current = ns.Snapshot.current()
-    if type(current.auctions) ~= "table" then current.auctions = {} end
-    local auctions = current.auctions
-    if type(auctions.prices) ~= "table" then auctions.prices = {} end
-    return auctions
-end
-
--- Removes the longest-unseen prices when there are too many.
-local function pruneAuctionPrices(prices)
-    local names = {}
-    for name in pairs(prices) do names[#names + 1] = name end
-    if #names <= AUCTION_MAX_ITEMS then return end
-    table.sort(names, function(a, b) return (prices[a].seenAt or 0) > (prices[b].seenAt or 0) end)
-    for i = AUCTION_MAX_ITEMS + 1, #names do prices[names[i]] = nil end
-end
-
--- Appends a minimum to the history; the same visit overwrites the last point instead of adding a new one.
-local function recordSeenMinimum(entry, minBuyout, now)
-    entry.seen = type(entry.seen) == "table" and entry.seen or {}
-    local last = entry.seen[#entry.seen]
-    if last and now - (last.at or 0) < SAME_VISIT_SECONDS then
-        last.at, last.minBuyout = now, minBuyout
-    else
-        entry.seen[#entry.seen + 1] = { at = now, minBuyout = minBuyout }
-        while #entry.seen > AUCTION_MAX_SEEN do table.remove(entry.seen, 1) end
-    end
-end
-
--- Item details that stay on a price entry; a later visit with uncached data keeps what an earlier one saved.
-local function addItemDetails(entry, details)
-    if not details then
-        local _
-        _, details = AuctionItems.describeKey({ itemID = entry.id })
-    end
-    for key, value in pairs(details) do entry[key] = value end
-end
-
--- Stores the results gathered from one screen: observations[name] = {id, unitBuyout, unitBid, quantity, listings, details}.
-local function storeAuctionPrices(observations, source)
-    local auctions = auctionsSection()
-    local now = time()
-    auctions.capturedAt = now
-    for name, o in pairs(observations) do
-        local entry = auctions.prices[name] or { name = name }
-        entry.id = o.id or entry.id
-        pcall(addItemDetails, entry, o.details)
-        entry.minBuyout = o.unitBuyout
-        entry.minBid = o.unitBid
-        entry.quantity = o.quantity
-        entry.listings = o.listings
-        entry.seenAt = now
-        entry.source = source
-        if o.unitBuyout then recordSeenMinimum(entry, o.unitBuyout, now) end
-        auctions.prices[name] = entry
-    end
-    pruneAuctionPrices(auctions.prices)
-    ns.Snapshot.windowCaptured("auctions")
-end
+local browse = { waiting = {}, observations = {}, counted = {}, scheduled = false, retries = 0 }
 
 local function unitPrice(total, count)
     return math.floor(total / count + 0.5)
@@ -159,69 +98,83 @@ local function classicOwnedAuctions()
     return owned
 end
 
--- Adds a browse result to the observation. Several item keys (e.g. different levels)
--- may share a name: we take the lowest per-unit price and sum the quantities, as in observe.
-local function observeBrowseResult(observations, name, id, unitBuyout, quantity, details)
-    local o = observations[name]
+-- Adds a browse row to the search's observation. Several item keys (e.g. different levels) may share a name: we take
+-- the lowest per-unit price and sum the quantities, as in observe. A row read again only brings its details.
+local function observeBrowseRow(row, name, details)
+    local result = row.result
+    local o = browse.observations[name]
     if not o then
-        observations[name] = { id = id, unitBuyout = unitBuyout, quantity = quantity, listings = nil, details = details }
-        return
+        o = { id = plain(result.itemKey and result.itemKey.itemID) }
+        browse.observations[name] = o
     end
-    o.id = o.id or id
+    if browse.counted[row.id] == name then
+        o.details = details
+        return o
+    end
+    o.details = o.details or details
+    browse.counted[row.id] = name
+    local unitBuyout, quantity = plain(result.minPrice), plain(result.totalQuantity)
     if unitBuyout and (not o.unitBuyout or unitBuyout < o.unitBuyout) then o.unitBuyout = unitBuyout end
     if quantity then o.quantity = (o.quantity or 0) + quantity end
+    return o
 end
 
-local function browseRowID(key)
-    return tostring(plain(key.itemID)) .. ":" .. tostring(plain(key.itemLevel)) .. ":" .. tostring(plain(key.itemSuffix))
-end
-
--- Browse results (minimum per-unit price for each item). only limits the read to the rows still waiting for item data,
--- so a retry does not overwrite what the player has opened since.
-local function captureBrowseResults(only)
-    local r = callFirst({ "C_AuctionHouse.GetBrowseResults" })
-    if not r or type(r[1]) ~= "table" then return end
-    local observations, waiting = {}, {}
-    for _, result in ipairs(r[1]) do
-        local key = type(result.itemKey) == "table" and result.itemKey or {}
-        local row = browseRowID(key)
-        if not only or only[row] then
-            local name, details, complete = AuctionItems.describeKey(key)
-            if not complete then
-                waiting[row] = true
-                AuctionItems.requestData(key)
-            end
-            if name then
-                observeBrowseResult(observations, name, plain(key.itemID), plain(result.minPrice), plain(result.totalQuantity), details)
-            end
+-- Reads one slice of browse rows (minimum per-unit price for each item) and stores the items it touched.
+local function readBrowseRows(rows)
+    local touched = {}
+    for _, row in ipairs(rows) do
+        local key = type(row.result.itemKey) == "table" and row.result.itemKey or {}
+        local name, details, complete = AuctionItems.describeKey(key)
+        if not complete then
+            browse.waiting[#browse.waiting + 1] = row
+            AuctionItems.requestData(key)
         end
+        if name then touched[name] = observeBrowseRow(row, name, details) end
     end
-    browse.waiting = next(waiting) and waiting or nil
-    storeAuctionPrices(observations, "browse")
+    storeAuctionPrices(touched, "browse")
+end
+
+local function notePartialSearch()
+    local offered, taken = BrowseQueue.counts()
+    auctionsSection().lastSearchPartial = offered > taken and { shown = taken, total = offered } or nil
+end
+
+local function resetBrowse()
+    BrowseQueue.clear()
+    browse.waiting, browse.observations, browse.counted, browse.retries = {}, {}, {}, 0
 end
 
 local function captureNewBrowseResults()
-    browse.retries = 0
-    captureBrowseResults()
+    local r = callFirst({ "C_AuctionHouse.GetBrowseResults" })
+    if not r or type(r[1]) ~= "table" then return end
+    resetBrowse()
+    BrowseQueue.offer(r[1])
+    notePartialSearch()
 end
 
-local function captureAddedBrowseResults()
-    captureBrowseResults()
+-- The event carries only the rows that were added, so the whole list is not read again for every page.
+local function captureAddedBrowseResults(added)
+    if type(added) ~= "table" then return end
+    BrowseQueue.offer(added)
+    notePartialSearch()
 end
 
 local function retryBrowse()
     browse.scheduled = false
-    if not browse.waiting then return end
+    if #browse.waiting == 0 then return end
     browse.retries = browse.retries + 1
-    pcall(captureBrowseResults, browse.waiting)
+    local rows = browse.waiting
+    browse.waiting = {}
+    BrowseQueue.again(rows)
 end
 
 -- Item data arrives one item at a time, so one delayed read covers a whole page of rows.
 local function onItemDataLoaded()
-    if not browse.waiting or browse.scheduled or browse.retries >= BROWSE_MAX_RETRIES then return end
+    if #browse.waiting == 0 or browse.scheduled or browse.retries >= BROWSE_MAX_RETRIES then return end
     browse.scheduled = true
-    if C_Timer and C_Timer.After then
-        C_Timer.After(BROWSE_RETRY_SECONDS, retryBrowse)
+    local after = ns.Compat.resolve("C_Timer.After")
+    if after then
+        after(BROWSE_RETRY_SECONDS, retryBrowse)
     else
         retryBrowse()
     end
@@ -322,6 +275,22 @@ local function guarded(capture)
     return ns.Snapshot.whenEnabled("auctions", function(...) pcall(capture, ...) end)
 end
 
+-- A scan by another addon opens one item after another: only the latest one within SEARCH_SETTLE_SECONDS is read.
+local function latestOnly(capture)
+    local latest, waiting
+    return function(subject)
+        latest = subject
+        local after = ns.Compat.resolve("C_Timer.After")
+        if not after then return capture(subject) end
+        if waiting then return end
+        waiting = true
+        after(SEARCH_SETTLE_SECONDS, function()
+            waiting = false
+            pcall(capture, latest)
+        end)
+    end
+end
+
 -- Events: the classic window (older clients) and the new C_AuctionHouse. Forever 1.60.1 (per /mcp probe)
 -- knows only the new ones: AUCTION_HOUSE_BROWSE_RESULTS_*, ITEM_SEARCH_RESULTS_UPDATED,
 -- COMMODITY_SEARCH_RESULTS_UPDATED and OWNED_AUCTIONS_UPDATED; the client harmlessly rejects unknown events.
@@ -331,10 +300,11 @@ ns.Events.on("AUCTION_ITEM_LIST_UPDATE", guarded(captureClassicAuctionList))
 ns.Events.on("AUCTION_OWNED_LIST_UPDATE", guarded(captureOwnedAuctions))
 ns.Events.on("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED", guarded(captureNewBrowseResults))
 ns.Events.on("AUCTION_HOUSE_BROWSE_RESULTS_ADDED", guarded(captureAddedBrowseResults))
-ns.Events.on("COMMODITY_SEARCH_RESULTS_UPDATED", guarded(captureCommodityResults))
-ns.Events.on("ITEM_SEARCH_RESULTS_UPDATED", guarded(captureItemResults))
+ns.Events.on("COMMODITY_SEARCH_RESULTS_UPDATED", guarded(latestOnly(captureCommodityResults)))
+ns.Events.on("ITEM_SEARCH_RESULTS_UPDATED", guarded(latestOnly(captureItemResults)))
 ns.Events.on("OWNED_AUCTIONS_UPDATED", guarded(captureOwnedAuctions))
-ns.Events.on("AUCTION_HOUSE_CLOSED", function() browse.waiting = nil end)
+BrowseQueue.setReader(readBrowseRows)
+ns.Events.on("AUCTION_HOUSE_CLOSED", resetBrowse)
 for _, event in ipairs({ "GET_ITEM_INFO_RECEIVED", "ITEM_DATA_LOAD_RESULT", "ITEM_KEY_ITEM_INFO_RECEIVED" }) do
     ns.Events.on(event, guarded(onItemDataLoaded))
 end
