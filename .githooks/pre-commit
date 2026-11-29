@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Piekasz (GitHub: Piekario). Author attribution must be kept: see NOTICE.
+# Stops a commit that would add local data or files from outside the source directories.
+# Enable once per clone: git config core.hooksPath .githooks
+set -eu
+root=$(git rev-parse --show-toplevel)
+git diff --cached --name-only --diff-filter=ACMR | sh "$root/scripts/check-paths.sh"
