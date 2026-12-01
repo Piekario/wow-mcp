@@ -22,6 +22,8 @@ Addon 0.23.1 and server 0.23.1 (the server only changes its version number). Not
   after item) is read once per 0.2 s, for the latest item. A search the player makes by hand is saved as before, a
   fraction of a second later. The saved prices moved to `AuctionPrices.lua`. New addon files: restart the game after
   updating, `/reload` is not enough.
+- The CurseForge package no longer carries the repository's `deploy/` and `worker/` directories (0.23.0 shipped them
+  inside the addon folder; they are not loaded by the game and can be deleted).
 
 ## 0.23.0 (2026-11-29)
 
