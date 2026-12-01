@@ -7,9 +7,10 @@ errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section error
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
 based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
 
-## 0.23.1 (unreleased)
+## 0.23.1 (2026-12-01)
 
-Addon 0.23.1 and server 0.23.1 (the server only changes its version number). Not yet run in a real client.
+Addon 0.23.1 and server 0.23.1 (the server only changes its version number). The addon ran in a real Forever client on
+2026-12-01: a full auction house scan by another addon no longer loads the CPU.
 
 - **The addon no longer eats the CPU while another addon scans the auction house.** A full scan (TradeSkillMaster,
   Auctionator) delivers its browse results page after page, and for every page the addon read the whole list again,
