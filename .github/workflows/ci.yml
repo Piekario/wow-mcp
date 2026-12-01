@@ -72,7 +72,7 @@ jobs:
         with:
           go-version-file: server/go.mod
       - name: shellcheck
-        run: shellcheck install.sh scripts/*.sh .githooks/*
+        run: shellcheck install.sh scripts/*.sh .githooks/* deploy/community-bot/auto-update/*.sh
       - name: No local data or stray files in the repository
         run: |
           scripts/check-paths.sh --self-test

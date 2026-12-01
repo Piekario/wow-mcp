@@ -201,6 +201,41 @@ chart creates no Service and no Ingress: nothing connects to the bot except the 
 allows ingress from nothing, and egress only to DNS and TCP 443 outside private ranges; it needs a CNI that enforces
 NetworkPolicy. The full value list is in `deploy/helm/community-bot/README.md`.
 
+### Following releases automatically
+
+A dump from a new addon needs a bot of the same release, so the bot should be upgraded with every release.
+`deploy/community-bot/auto-update/` does that on the cluster host itself. The host asks GitHub for the newest stable
+release and upgrades; nothing outside the host holds a credential for the cluster.
+
+The script expects a checkout of the chart and a values file with a pinned tag on its own line:
+
+```yaml
+image:
+  tag: "0.23.0"
+```
+
+Install it once, as root on the host:
+
+```sh
+install -m 0755 wow-mcp-bot-update.sh /usr/local/sbin/wow-mcp-bot-update
+install -m 0644 wow-mcp-bot-update.service wow-mcp-bot-update.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now wow-mcp-bot-update.timer
+```
+
+Every 15 minutes the timer runs the script, which:
+
+- reads the newest stable release (pre-releases are ignored) and stops unless it is newer than the tag in the values
+  file, so a hand-installed development build is never downgraded;
+- waits for the next run if the image of that release is not published yet;
+- writes the new tag to the values file and runs `helm upgrade --atomic`; when the new pod does not become ready,
+  Helm rolls back and the old tag is restored.
+
+Only the image tag changes. A release that changes the chart or needs a new value is still applied by hand. Paths
+and names default to `/root/wow-mcp-community-bot` and `wow-mcp-community-bot`; the variables at the top of the
+script override them (set them with `Environment=` in a drop-in for the service). `journalctl -u wow-mcp-bot-update`
+shows what it did, and `systemctl disable --now wow-mcp-bot-update.timer` turns it off.
+
 ## Code layout
 
 Packages under `server/internal/community`:

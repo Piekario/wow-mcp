@@ -12,6 +12,10 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 - **Community bot:** a shared-dump issue whose dump the bot refuses is now written to the bot's log once, with the reason.
   Before, it was skipped without a trace, which hid dumps made by an addon newer than the running bot (their new
   sections have no privacy rules in an older build).
+- **Community bot:** the bot can follow releases on its own. `deploy/community-bot/auto-update/` holds a script and a
+  systemd timer for the cluster host: every 15 minutes it compares the newest stable release with the deployed image
+  tag and runs `helm upgrade` when a newer image is published. A failed upgrade rolls back. The host pulls, so no
+  cluster credential is stored in GitHub.
 
 ## 0.23.0 (2026-11-29)
 
