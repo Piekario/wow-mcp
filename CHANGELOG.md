@@ -7,6 +7,16 @@ errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section error
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
 based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
 
+## Unreleased
+
+- **Community bot:** a shared-dump issue whose dump the bot refuses is now written to the bot's log once, with the reason.
+  Before, it was skipped without a trace, which hid dumps made by an addon newer than the running bot (their new
+  sections have no privacy rules in an older build).
+- **Community bot:** the bot can follow releases on its own. `deploy/community-bot/auto-update/` holds a script and a
+  systemd timer for the cluster host: every 15 minutes it compares the newest stable release with the deployed image
+  tag and runs `helm upgrade` when a newer image is published. A failed upgrade rolls back. The host pulls, so no
+  cluster credential is stored in GitHub.
+
 ## 0.23.0 (2026-11-29)
 
 Addon 0.23.0 and server 0.23.0. A build of these changes ran in a real Forever 1.60.1 client (build 71139) on

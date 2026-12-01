@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -100,7 +101,10 @@ func TestImportWithoutAnOwnerTrustsNobody(t *testing.T) {
 func TestImportRemembersWhatWasNotAccepted(t *testing.T) {
 	imp, src := newImporter(t, issue(5, "Piekario", "Piekario", gistID))
 	src.files[gistID] = []byte("WowMcpDB = {\n}")
-	for range 3 {
+	if got, err := imp.Import(context.Background()); err == nil || !strings.Contains(err.Error(), "issue 5: dump refused") || len(got) != 0 {
+		t.Fatalf("first import: got %+v, %v", got, err)
+	}
+	for range 2 {
 		if got, err := imp.Import(context.Background()); err != nil || len(got) != 0 {
 			t.Fatalf("got %+v, %v", got, err)
 		}
