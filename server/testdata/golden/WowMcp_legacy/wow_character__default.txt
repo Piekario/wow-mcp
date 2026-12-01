@@ -5,7 +5,7 @@
 {
   "auras": [],
   "character": {
-    "addonVersion": "0.23.0",
+    "addonVersion": "0.23.1",
     "bindLocation": "Auberdine",
     "class": "Hunter",
     "classToken": "HUNTER",

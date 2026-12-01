@@ -7,6 +7,25 @@ errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section error
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
 based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
 
+## 0.23.1 (2026-12-01)
+
+Addon 0.23.1 and server 0.23.1 (the server only changes its version number). The addon ran in a real Forever client on
+2026-12-01: a full auction house scan by another addon no longer loads the CPU.
+
+- **The addon no longer eats the CPU while another addon scans the auction house.** A full scan (TradeSkillMaster,
+  Auctionator) delivers its browse results page after page, and for every page the addon read the whole list again,
+  with two tooltips per row: the work grew with the square of the scan. Now `AUCTION_HOUSE_BROWSE_RESULTS_ADDED` reads
+  only the rows the event brings, rows are read 10 at a time every 0.1 s instead of inside the event
+  (`AuctionBrowseQueue.lua`), and only the first 400 rows of a search are read at all, which is what the `auctions`
+  section keeps; a longer search sets `auctions.lastSearchPartial` (`shown`, `total`). A row whose item data arrives
+  later is read again on its own, without another pass over the list, and closing the auction window drops the rows
+  still waiting. A burst of `ITEM_SEARCH_RESULTS_UPDATED` / `COMMODITY_SEARCH_RESULTS_UPDATED` (the scan opening item
+  after item) is read once per 0.2 s, for the latest item. A search the player makes by hand is saved as before, a
+  fraction of a second later. The saved prices moved to `AuctionPrices.lua`. New addon files: restart the game after
+  updating, `/reload` is not enough.
+- The CurseForge package no longer carries the repository's `deploy/` and `worker/` directories (0.23.0 shipped them
+  inside the addon folder; they are not loaded by the game and can be deleted).
+
 ## 0.23.0 (2026-11-29)
 
 Addon 0.23.0 and server 0.23.0. A build of these changes ran in a real Forever 1.60.1 client (build 71139) on

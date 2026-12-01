@@ -6,7 +6,7 @@ WowMcpDB = {
 ["Piekasz"] = {
 ["actionBars"] = {
 },
-["addonVersion"] = "0.23.0",
+["addonVersion"] = "0.23.1",
 ["auras"] = {
 },
 ["bags"] = {
@@ -30,7 +30,7 @@ WowMcpDB = {
 ["beasts"] = {
 },
 ["character"] = {
-["addonVersion"] = "0.23.0",
+["addonVersion"] = "0.23.1",
 ["bindLocation"] = "Auberdine",
 ["class"] = "Hunter",
 ["classToken"] = "HUNTER",

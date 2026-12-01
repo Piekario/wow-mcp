@@ -3,7 +3,7 @@
 ## Notes: Saves character state to SavedVariables, from where a local MCP server reads it. Read-only, no automation.
 ## Author: Piekasz (GitHub: Piekario)
 ## X-License: GPL-3.0-or-later, author attribution must be kept (see NOTICE)
-## Version: 0.23.0
+## Version: 0.23.1
 ## OptionalDeps: QuestieDB, Questie, Guidelime, TomTom, RXPGuides, WhatsTraining, Pawn, Auctionator, ForeverWoWBiS
 ## SavedVariables: WowMcpDB
 
@@ -18,6 +18,7 @@ Waypoints.lua
 Items.lua
 PetFood.lua
 AuctionItems.lua
+AuctionBrowseQueue.lua
 EncounterJournal.lua
 QuestRewards.lua
 TalentGrid.lua
@@ -29,6 +30,7 @@ Events.lua
 Timing.lua
 LogoutGuard.lua
 Snapshot.lua
+AuctionPrices.lua
 BeastLore.lua
 Periods.lua
 LegacyDiscovery.lua
