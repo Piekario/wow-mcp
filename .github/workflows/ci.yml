@@ -1,12 +1,20 @@
 # CI: server tests (Go, three operating systems), upload endpoint tests (Node), addon tests (Lua), shell script lint and the Windows installer test.
 name: CI
 
+# A branch with a pull request is tested once, by the pull request: a second run for the push doubled the macOS jobs,
+# and GitHub cancels a macOS job that waits 15 minutes for a runner.
 on:
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   go:

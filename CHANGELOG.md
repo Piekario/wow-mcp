@@ -7,6 +7,15 @@ errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section error
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
 based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
 
+## Unreleased
+
+- CI: a branch with a pull request is tested once (by the pull request) instead of twice, and a newer push to a pull
+  request cancels the run of the older one. The doubled macOS jobs waited for a runner past GitHub's 15 minute limit
+  and were cancelled, which turned `main` and the `v0.23.1` tag red although nothing had failed.
+- `scripts/project-deployed.sh` looks the project up as the token owner's (`@me`) instead of by login, so the
+  `PROJECT_TOKEN` secret with only the `project` scope works: it stopped with "unknown owner type" on `v0.23.0` and
+  `v0.23.1`. The "Project deployed" workflow can also be started by hand for a tag that is already out.
+
 ## 0.23.1 (2026-12-01)
 
 Addon 0.23.1 and server 0.23.1 (the server only changes its version number). The addon ran in a real Forever client on
