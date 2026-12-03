@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Moves Done items of the GitHub project to Deployed when their pull request is part of a release tag.
 # An issue counts through the merged pull requests that closed it. Usage: scripts/project-deployed.sh v0.23.0
-# Needs gh with the `project` scope (GH_TOKEN) and the tag fetched locally.
+# Needs gh with the `project` scope (GH_TOKEN) and the tag fetched locally. The project is looked up as the token
+# owner's (`@me`): looking it up by login also queries organizations, which a token without `read:org` may not do,
+# and gh then stops with "unknown owner type".
 set -euo pipefail
 
 tag=${1:?usage: $0 <tag>}
-owner=${PROJECT_OWNER:-Piekario}
+owner=${PROJECT_OWNER:-@me}
 number=${PROJECT_NUMBER:-5}
 repo=${GITHUB_REPOSITORY:-Piekario/wow-mcp}
 
