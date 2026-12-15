@@ -78,32 +78,6 @@
           ]
         },
         {
-          "boss": "Edwin VanCleef",
-          "items": [
-            {
-              "delta": {
-                "Agility": -3,
-                "DPS": -1.5,
-                "Item Level": 24,
-                "Stamina": 5
-              },
-              "id": 5201,
-              "itemLevel": 24,
-              "levelOk": true,
-              "name": "Emberstone Staff",
-              "quality": "Rare",
-              "replaces": [
-                "Curvewood Dagger",
-                "Webwood Slicer"
-              ],
-              "requiredLevel": 19,
-              "score": 22.5,
-              "slot": "mainHand",
-              "verdict": "upgrade"
-            }
-          ]
-        },
-        {
           "boss": "(boss not given by the journal)",
           "items": [
             {
@@ -132,6 +106,7 @@
       "readAt": "2026-11-15 16:26",
       "skipped": {
         "laterLevel": 1,
+        "noGain": 1,
         "notForClass": 1,
         "stillLoading": 1
       },

@@ -61,3 +61,16 @@ func TestChooseWeightsArgumentBeatsFileAndRejectsNaN(t *testing.T) {
 		t.Error("without an argument and a file there are no weights")
 	}
 }
+
+func TestWithoutWeightsLessOfACoreStatIsNoUpgrade(t *testing.T) {
+	b := Buyer{Level: 30, Equipped: []Item{worn("chest", 20, map[string]float64{"ITEM_MOD_STRENGTH_SHORT": 5})}}
+	robe := Item{EquipLoc: "INVTYPE_CHEST", ItemLevel: 30, HasItemLevel: true,
+		Stats: map[string]float64{"ITEM_MOD_SPIRIT_SHORT": 9}}
+	e := b.Evaluate(robe, nil)
+	if e.Score <= 0 || len(e.Losses) != 1 || e.Losses[0] != "Strength" || e.Upgrade() {
+		t.Errorf("an item level gain with less Strength is not an upgrade without weights: %+v", e)
+	}
+	if e := b.Evaluate(robe, Weights{"spirit": 1}); len(e.Losses) != 0 {
+		t.Errorf("weights from the player take priority: %+v", e)
+	}
+}

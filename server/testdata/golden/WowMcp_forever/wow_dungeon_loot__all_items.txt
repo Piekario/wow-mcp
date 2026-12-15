@@ -57,7 +57,7 @@
               "requiredLevel": 18,
               "score": 17.7,
               "slot": "mainHand",
-              "verdict": "upgrade"
+              "verdict": "noGain"
             }
           ]
         }
@@ -198,7 +198,7 @@
               "requiredLevel": 19,
               "score": 22.5,
               "slot": "mainHand",
-              "verdict": "upgrade"
+              "verdict": "noGain"
             },
             {
               "id": 5191,
