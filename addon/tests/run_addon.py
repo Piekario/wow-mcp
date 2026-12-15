@@ -590,8 +590,8 @@ C_TooltipInfo = {
         if id == 1225451 then return { lines = { { leftText = "Working Overtime" }, { leftText = "Passive" } } } end
         if id == 1225440 then return { lines = { { leftText = "Gourmand" }, { leftText = "Passive" }, { leftText = "Food heals you more." } } } end
         if id == 3044 then return { lines = { { leftText = "Arcane Shot", rightText = "Rank 1" }, { leftText = "50 Mana", rightText = "35 yd range" }, { leftText = "Instant" }, { leftText = "An instant shot that causes 15 Arcane damage." } } } end
-        if id == 19426 then return { lines = { { leftText = "Lethal Shots" }, { leftText = "Increases your critical strike chance with ranged weapons by |cffffffff1%|r." } } } end
-        if id == 19295 then return { lines = { { leftText = "Deflection" }, { leftText = "Increases your Parry chance by 1%." } } } end
+        if id == 19426 then return { lines = { { leftText = "Lethal Shots" }, { leftText = "Passive" }, { leftText = "Increases your critical strike chance with ranged weapons by |cffffffff1%|r." } } } end
+        if id == 19295 then return { lines = { { leftText = "Deflection" }, { leftText = "Passive" }, { leftText = "Increases your Parry chance by 1%." } } } end
     end,
 }
 C_UnitAuras = {
@@ -4035,7 +4035,7 @@ def main() -> int:
         assert nodes["Efficiency"]["descriptionSource"] is None
         # Empty API description: text from the spell tooltip (without the name line).
         lethal = nodes["Lethal Shots"]
-        assert lethal["description"] == "Increases your critical strike chance with ranged weapons by 1%.", lethal["description"]
+        assert lethal["description"] == "Passive\nIncreases your critical strike chance with ranged weapons by 1%.", lethal["description"]
         assert lethal["descriptionSource"] == "tooltip"
         # No description and no tooltip: a spell data request and a counter for the server.
         assert nodes["Focused Fire"]["description"] is None and talents["missingDescriptions"] == 1

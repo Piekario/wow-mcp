@@ -106,3 +106,21 @@ func TestOldAddonDumpIsReported(t *testing.T) {
 		t.Error("no lookups section in the dump")
 	}
 }
+
+// The addon version is blamed only when the addon really is older than 0.21.0 (#70).
+func TestAddonNoteBlamesOnlyAnOldAddon(t *testing.T) {
+	for _, tc := range []struct {
+		version string
+		old     bool
+	}{{"", true}, {"0.20.9", true}, {"0.21.0", false}, {"0.23.1", false}} {
+		s := snapshot.Snapshot{"addonVersion": tc.version}
+		r := find(t, s, "arcane", "")
+		if r.OldAddon != tc.old {
+			t.Errorf("addon %q: OldAddon = %v, want %v", tc.version, r.OldAddon, tc.old)
+		}
+		note, _ := r.Render(snapshot.Freshness{})["addonNote"].(string)
+		if (note == oldAddonHint) != tc.old || note == "" {
+			t.Errorf("addon %q: note %q", tc.version, note)
+		}
+	}
+}

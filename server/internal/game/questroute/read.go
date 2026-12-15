@@ -12,3 +12,9 @@ func readPosition(s snapshot.Snapshot) (zone string, mapID int64) {
 	mapID, _ = snapshot.AsInt(c["mapID"])
 	return zone, mapID
 }
+
+// readClass is the localized class name the quest log uses as a header for class quests ("" when the dump has none).
+func readClass(s snapshot.Snapshot) string {
+	class, _ := s.Character()["class"].(string)
+	return class
+}
