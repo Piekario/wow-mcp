@@ -23,12 +23,13 @@ type professionTool struct {
 	skill    int64
 }
 
-// professionTools: Skinning Knife (7005), Mining Pick (2901), Fishing Pole (6256, and any item of the Fishing
+// professionTools: Skinning Knife (7005), Mining Pick (2901), Blacksmith Hammer (5956), Fishing Pole (6256, and any item of the Fishing
 // Pole weapon subclass).
 var professionTools = []professionTool{
 	{[]int64{6256}, "Fishing Pole", professions.SkillFishing},
 	{[]int64{2901}, "Mining Pick", professions.SkillMining},
 	{[]int64{7005}, "Skinning Knife", professions.SkillSkinning},
+	{[]int64{5956}, "Blacksmith Hammer", professions.SkillBlacksmithing},
 }
 
 func (t professionTool) matches(it items.Item, name string) bool {
