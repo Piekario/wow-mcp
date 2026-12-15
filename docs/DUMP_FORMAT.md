@@ -83,6 +83,8 @@ The server treats `timings` and `disabledSections` as diagnostic fields, not cha
 `rangedCritChance`, `dodgeChance`, `parryChance`, `healthMax`, `manaMax`, `meleeDamageMin/Max`, `meleeSpeed`,
 `rangedDamageMin/Max`, `rangedSpeed`. Fields the client does not return are omitted. Since ≤0.4.0.
 
+Caster and tank numbers (unreleased): `spellPower` (highest spell damage bonus over the schools Holy to Arcane, from `GetSpellBonusDamage`), `healingPower` (`GetSpellBonusHealing`), `spellCritChance` (highest of `GetSpellCritChance` over the same schools; `critChance` is melee), `manaRegen` and `manaRegenCasting` (mana per second outside and while casting, from `GetManaRegen`), `blockChance` (`GetBlockChance`) and `defense` (`UnitDefense`, base plus bonus). A function the client does not have leaves its key out; the names are to be confirmed in a real client.
+
 ### `auras`: buffs and debuffs (list, up to 40)
 
 `{id, name}` (number, string). Since ≤0.4.0. Additional fields: `harmful` (`true` for a debuff), `stacks` (when more than 1),

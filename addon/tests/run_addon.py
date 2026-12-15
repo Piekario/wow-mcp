@@ -533,6 +533,12 @@ function GetCritChance() return 6.04 end
 function GetRangedCritChance() return 8.26 end
 function GetDodgeChance() return 9.5 end
 function GetParryChance() return 5 end
+function GetSpellBonusDamage(school) return 40 + school end
+function GetSpellBonusHealing() return 95 end
+function GetSpellCritChance(school) return 3.04 + school end
+function GetManaRegen() return 0.2345, 0.0612 end
+function GetBlockChance() return 7.46 end
+function UnitDefense() return 60, 4 end
 function UnitRangedDamage() return 2.5, 31.2, 58.9, 0, 0, 1 end
 function UnitDamage() return 21.4, 33.8, 10, 14, 0, 0, 1 end
 function UnitAttackSpeed() return 1.8, 1.5 end
@@ -4157,6 +4163,10 @@ def main() -> int:
         check_pet_food(snapshot, mode)
         check_beasts(snapshot, mode)
     check_class_buff_groups(snapshot, mode)
+    if mode == "forever":
+        st = snapshot["stats"]
+        assert (st["spellPower"], st["healingPower"], st["spellCritChance"], st["manaRegen"], st["manaRegenCasting"],
+                st["blockChance"], st["defense"]) == (47, 95, 10.0, 0.23, 0.06, 7.5, 64), dict(st)
 
     dump = g.SerializeSavedVariable("WowMcpDB", g.WowMcpDB)
     assert "INVTYPE_NON_EQUIP_IGNORE" not in dump, "equipLoc = INVTYPE_NON_EQUIP_IGNORE should not reach the dump"

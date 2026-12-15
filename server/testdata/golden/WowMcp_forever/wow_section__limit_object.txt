@@ -6,19 +6,19 @@
   "limited": {
     "kind": "map",
     "nextKeys": [
+      "blockChance",
       "critChance",
+      "defense",
       "dodgeChance",
+      "healingPower",
       "healthMax",
       "intellect",
       "manaMax",
-      "meleeDamageMax",
-      "meleeDamageMin",
-      "meleeSpeed",
-      "parryChance",
-      "rangedAttackPower"
+      "manaRegen",
+      "manaRegenCasting"
     ],
     "shown": 3,
-    "total": 20
+    "total": 27
   },
   "snapshot": {
     "ageMinutes": 30,
