@@ -170,6 +170,7 @@
       "GetRewardText",
       "GetRewardXP",
       "GetSavedInstanceInfo",
+      "GetSpellCritChance",
       "GetStatistic",
       "GetStatisticsCategoryList",
       "GetTaxiMapID",

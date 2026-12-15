@@ -38,7 +38,8 @@ func (c SlotComparison) LooksLikeUpgrade() bool {
 }
 
 // Compare compares an item with what is equipped in each slot it fits; nil when it cannot be equipped.
-// A two-handed weapon is compared with the sum of mainHand + offHand, because it removes both.
+// A two-handed weapon is compared with the sum of mainHand + offHand, because it removes both; an off-hand item
+// is compared with the two-handed weapon in the main hand, because that has to come off.
 func (g Gear) Compare(cand Item) []SlotComparison {
 	slots := cand.Slots()
 	if len(slots) == 0 {
@@ -51,8 +52,13 @@ func (g Gear) Compare(cand Item) []SlotComparison {
 		if w, ok := g[slot]; ok {
 			replaced = append(replaced, w)
 		}
-		if off, ok := g["offHand"]; ok && cand.TwoHanded() {
+		if off, ok := g[offHandSlot]; ok && cand.TwoHanded() {
 			replaced = append(replaced, off)
+		}
+		// An off-hand item cannot be worn with a two-handed weapon: the weapon has to come off, so it is what
+		// the candidate replaces, not an empty slot.
+		if main, ok := g["mainHand"]; ok && slot == offHandSlot && main.TwoHanded() {
+			replaced = append(replaced, main)
 		}
 		current := wornNumbers(replaced)
 		out = append(out, SlotComparison{Slot: slot, Replaced: replaced, Equipped: current,

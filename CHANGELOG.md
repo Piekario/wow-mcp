@@ -9,6 +9,15 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- **Off-hand items are compared with the two-handed weapon (#64).** With a two-hander equipped, an off-hand item
+  replaces it instead of an empty slot, so `wow_compare_item`, `wow_quest_rewards` and `wow_bag_plan` count the loss.
+- **`wow_bag_plan` keeps the Blacksmith Hammer (#66)** (item 5956) for a character with Blacksmithing.
+- **Rewards and loot without stat weights (#65).** An item with less armor, a primary stat, spell power or attack power
+  than the equipped one is no longer called an upgrade on item level alone; the answer lists the stats (`lessOf`) and the
+  method says this is an assumption. Weights given by the player take priority.
+- **Paladin auras (#69).** `classBuffGroups` gets an "Aura" group, and `wow_buffs` reports a missing aura.
+- **More `stats` (#68).** `spellPower`, `healingPower`, `spellCritChance`, `manaRegen`, `manaRegenCasting`,
+  `blockChance` and `defense`, where the client has the function; see `docs/DUMP_FORMAT.md`.
 - **Talents with only the spell type as a description (#63).** A tooltip with a single line under the name ("Passive",
   "Pasivo") is no longer saved as a talent's description: the spell data is requested and `talents.missingDescriptions`
   counts the gap, so `wow_talents` warns, as for Legacy perks.

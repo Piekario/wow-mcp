@@ -30,6 +30,7 @@ local GROUPS = {
     },
     PALADIN = {
         { label = "Blessing", ids = { 19740, 19742, 20217, 1038, 19977, 20911 } },
+        { label = "Aura", ids = { 465, 7294, 19746, 20218, 19876, 19888, 19891, 32223 } },
     },
     WARLOCK = {
         { label = "Armor", ids = { 687, 706, 28176 } },

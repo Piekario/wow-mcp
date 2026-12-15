@@ -6,6 +6,7 @@ package questrewards
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"wowmcp/internal/game/items"
 	"wowmcp/internal/snapshot"
@@ -73,7 +74,8 @@ func (m Method) render() map[string]any {
 	} else {
 		out["method"] = "item level and DPS"
 		out["how"] = "without weights the server only counts the change in item level and DPS relative to the equipped item; this is a rough approximation, " +
-			"pass weights (e.g. {\"agility\":1}) or a weights.json file to take stats into account"
+			"pass weights (e.g. {\"agility\":1}) or a weights.json file to take stats into account. " +
+			"Assumption: a reward with less armor, a primary stat or power than the equipped item is not recommended as an upgrade, whatever its item level"
 	}
 	if m.Note != "" {
 		out["weightsNote"] = m.Note
@@ -197,6 +199,11 @@ func (c RatedChoice) render() map[string]any {
 		if len(e.Ignored) > 0 {
 			out["ignoredStats"] = e.Ignored
 		}
+	}
+	if len(e.Losses) > 0 {
+		out["lessOf"] = e.Losses
+		out["scoreBasis"] = "item level + DPS gain, but the reward has less of " + strings.Join(e.Losses, ", ") +
+			" than the equipped item; without stat weights the server does not call it an upgrade"
 	}
 	if e.WeightsSilent {
 		out["scoreBasis"] = "item level + DPS: the stat weights name none of the stats this reward changes"

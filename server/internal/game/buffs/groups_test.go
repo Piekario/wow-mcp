@@ -129,3 +129,23 @@ func TestGermanFixtureFindsMissingAspect(t *testing.T) {
 		t.Errorf("the English fixture's IDs fit the rules: %v, %v", present, bad)
 	}
 }
+
+func TestPaladinAuraGroupReportsAMissingAura(t *testing.T) {
+	s := snapshot.Snapshot{
+		"character": map[string]any{"classToken": "PALADIN", "locale": "enUS"},
+		"auras":     []any{},
+		"spells":    spells("Devotion Aura", "Retribution Aura"),
+		"classBuffGroups": []any{map[string]any{"label": "Aura",
+			"spells": groupSpells(465, "Devotion Aura", 7294, "Retribution Aura", 19746, "Concentration Aura")}},
+	}
+	if _, mismatches := CheckGroupIDs(s); len(mismatches) != 0 {
+		t.Errorf("mismatches: %v", mismatches)
+	}
+	if got := missingGroups(View(s, fixtures.At(0))); got != "Aura" {
+		t.Errorf("no aura is active, so one is missing: %q", got)
+	}
+	s["auras"] = []any{map[string]any{"id": int64(10291), "name": "Devotion Aura"}}
+	if got := missingGroups(View(s, fixtures.At(0))); got != "" {
+		t.Errorf("an active rank of an aura is enough: %q", got)
+	}
+}

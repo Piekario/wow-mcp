@@ -9,6 +9,8 @@ import (
 	"testing"
 
 	"wowmcp/internal/fixtures"
+	"wowmcp/internal/game/items"
+	"wowmcp/internal/game/professions"
 	"wowmcp/internal/snapshot"
 )
 
@@ -160,5 +162,16 @@ func TestAnalyseTotalsFollowTheSuggestions(t *testing.T) {
 		if rank(plan.Suggestions[i-1].Action) > rank(plan.Suggestions[i].Action) {
 			t.Fatalf("suggestions out of order at %d: %+v", i, plan.Suggestions)
 		}
+	}
+}
+
+func TestBlacksmithHammerIsKeptForABlacksmith(t *testing.T) {
+	hammer := Stack{Name: "Hammer in another language", Count: 1, Item: items.Item{ID: 5956}}
+	smith := &context{skills: []professions.Profession{{Name: "Blacksmithing", SkillID: professions.SkillBlacksmithing, HasSkillID: true}}}
+	if sg := smith.decide(hammer); sg.Action != Keep || !strings.Contains(sg.Reason, "profession tool") {
+		t.Errorf("a Blacksmith keeps the hammer, recognised by ID: %+v", sg)
+	}
+	if sg := (&context{}).decide(hammer); sg.Action == Keep && strings.Contains(sg.Reason, "profession tool") {
+		t.Errorf("without Blacksmithing it is no tool of the character: %+v", sg)
 	}
 }

@@ -71,6 +71,37 @@ local function attackPower(apiName)
     return nil
 end
 
+-- The strongest value over the spell schools (2 Holy ... 7 Arcane; 1 is physical): the number a caster reads on the
+-- character sheet. nil when the client has no such function.
+local function bestSchool(apiName)
+    local best
+    for school = 2, 7 do
+        local value = plain(firstValue({ apiName }, school))
+        if type(value) == "number" and (best == nil or value > best) then best = value end
+    end
+    return best
+end
+
+local function round2(number)
+    if type(number) ~= "number" then return nil end
+    return math.floor(number * 100 + 0.5) / 100
+end
+
+-- Caster and tank numbers; a function the client does not have leaves its key out.
+local function addDefenseAndSpells(s)
+    s.spellPower = bestSchool("GetSpellBonusDamage")
+    s.healingPower = plain(firstValue({ "GetSpellBonusHealing" }))
+    s.spellCritChance = round1(bestSchool("GetSpellCritChance"))
+    local regen = callFirst({ "GetManaRegen" })
+    if regen then
+        s.manaRegen = round2(plain(regen[1]))
+        s.manaRegenCasting = round2(plain(regen[2]))
+    end
+    s.blockChance = round1(firstValue({ "GetBlockChance" }))
+    local defense = callFirst({ "UnitDefense" }, "player")
+    if defense and plain(defense[1]) then s.defense = defense[1] + (plain(defense[2]) or 0) end
+end
+
 local function addRangedDamage(s)
     local ranged = callFirst({ "UnitRangedDamage" }, "player")
     if ranged and plain(ranged[1]) then
@@ -111,6 +142,7 @@ local function collectStats()
     s.rangedCritChance = round1(firstValue({ "GetRangedCritChance" }))
     s.dodgeChance = round1(firstValue({ "GetDodgeChance" }))
     s.parryChance = round1(firstValue({ "GetParryChance" }))
+    addDefenseAndSpells(s)
 
     addRangedDamage(s)
     addMeleeDamage(s)
