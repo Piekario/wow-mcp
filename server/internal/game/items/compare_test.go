@@ -121,3 +121,18 @@ func TestOneHanderWithoutDualWieldIsComparedWithTheMainHandOnly(t *testing.T) {
 		t.Errorf("an off-hand weapon without Dual Wield: bar %v", bar)
 	}
 }
+
+func TestOffHandItemIsComparedWithEquippedTwoHander(t *testing.T) {
+	two := worn("mainHand", 30, map[string]float64{"ITEM_MOD_STRENGTH_SHORT": 8})
+	two.EquipLoc = "INVTYPE_2HWEAPON"
+	gear := GearOf([]Item{two})
+	shield := Item{EquipLoc: "INVTYPE_SHIELD", ItemLevel: 25, HasItemLevel: true,
+		Stats: map[string]float64{"ITEM_MOD_STAMINA_SHORT": 3}}
+	cmp := gear.Compare(shield)
+	if len(cmp) != 1 || cmp[0].Slot != "offHand" || cmp[0].Empty() || len(cmp[0].Replaced) != 1 {
+		t.Fatalf("the off-hand item replaces the two-hander, not an empty slot: %+v", cmp)
+	}
+	if d := cmp[0].Delta; d["Strength"] != -8 || d["Stamina"] != 3 {
+		t.Errorf("the loss of the two-hander is counted: %v", d)
+	}
+}
