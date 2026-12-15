@@ -14,7 +14,13 @@ import (
 
 const neverGuess = "This is everything the dump knows. Describe the item or spell only from these fields: World of Warcraft: Forever differs from other game versions, so do not fill gaps from memory."
 
-const noAddonHint = "The dump has no lookups section: it needs addon 0.21.0 or newer and /mcp reload."
+// lookupsAddon is the first addon version that saves the lookups section.
+const lookupsAddon = "0.21.0"
+
+const (
+	oldAddonHint     = "The dump has no lookups section: it needs addon " + lookupsAddon + " or newer and /mcp reload."
+	nothingSavedHint = "Nothing has been saved yet: look an item or spell up in game with /mcp item or /mcp spell, then /mcp reload."
+)
 
 // Render builds the wow_lookup answer.
 func (r Result) Render(fresh snapshot.Freshness) map[string]any {
@@ -39,7 +45,10 @@ func (r Result) Render(fresh snapshot.Freshness) map[string]any {
 		out["ask"] = hint
 	}
 	if !r.HasLookups {
-		out["addonNote"] = noAddonHint
+		out["addonNote"] = nothingSavedHint
+		if r.OldAddon {
+			out["addonNote"] = oldAddonHint
+		}
 	}
 	return out
 }

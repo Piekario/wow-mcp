@@ -9,6 +9,12 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- **Talents with only the spell type as a description (#63).** A tooltip with a single line under the name ("Passive",
+  "Pasivo") is no longer saved as a talent's description: the spell data is requested and `talents.missingDescriptions`
+  counts the gap, so `wow_talents` warns, as for Legacy perks.
+- **`wow_lookup` and `wow_quest_route` answers (#70).** `wow_lookup` blames the addon version only for an addon older
+  than 0.21.0; otherwise it says nothing has been saved yet. A quest log header equal to the character's class name is
+  listed as "(class quests)", not as a zone. New shared dumps: Warlock enUS, Rogue enUS, Hunter enUS (addon 0.22.0).
 - **`wow_dungeons` and `wow_legacy` work on non-English clients.** Dungeons and raids are recognised by the LFG
   `categoryID` (2 and 114), not by the English category name, so an esES or frFR client gets `source: "game"` instead of
   the built-in classic table. The Legacy challenges are recognised by achievement ID in the addon and in the server's

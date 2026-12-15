@@ -41,6 +41,9 @@ type WindowStatus struct {
 	Captured snapshot.Captured
 }
 
+// Older says whether the addon version is older than the given one; an empty (unknown) version counts as older.
+func Older(version, than string) bool { return version == "" || versionLess(version, than) }
+
 // versionLess compares versions such as 0.2.0 < 0.3.0 numerically.
 func versionLess(a, b string) bool {
 	pa, pb := strings.Split(a, "."), strings.Split(b, ".")

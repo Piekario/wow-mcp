@@ -3,7 +3,7 @@
 # isError: false
 --- content[0] ---
 {
-  "addonNote": "The dump has no lookups section: it needs addon 0.21.0 or newer and /mcp reload.",
+  "addonNote": "Nothing has been saved yet: look an item or spell up in game with /mcp item or /mcp spell, then /mcp reload.",
   "ask": "The dump only mentions this by name or ID and holds no full in-game description of it. For the real text ask the player to type /mcp item 5586 or /mcp spell 5586 in game, then /mcp reload.",
   "elsewhere": [
     {
