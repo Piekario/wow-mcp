@@ -99,3 +99,36 @@ func TestAnalyseFromTableSplitsByLevel(t *testing.T) {
 		t.Errorf("deadmines quests: %+v", deadmines.Quests)
 	}
 }
+
+// A non-English client words the LFG category in its own language; the categoryID is the same everywhere.
+func TestSharedDumpsGiveGameDungeonsInEveryLanguage(t *testing.T) {
+	for _, file := range []string{"wow-mcp-dump-paladin-36-enUS.json", "wow-mcp-dump-mage-36-esES.json", "wow-mcp-dump-rogue-10-frFR.json"} {
+		t.Run(file, func(t *testing.T) {
+			r := Analyse(fixtures.Shared(t, "shared/"+file), Query{All: true}, fixtures.At(0))
+			if r.Source != FromGame {
+				t.Errorf("source = %v, want the dungeon list from the game", r.Source)
+			}
+		})
+	}
+	es := fixtures.JSON(t, View(fixtures.Shared(t, "shared/wow-mcp-dump-mage-36-esES.json"), Query{All: true}, fixtures.At(0)))
+	fixtures.WantAll(t, "esES dungeons", es, `"source":"game"`)
+}
+
+func TestActivityKindByCategoryIDThenText(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		activity   map[string]any
+		keep, raid bool
+	}{
+		{"esES dungeon", map[string]any{"category": "Mazmorras", "categoryID": int64(2)}, true, false},
+		{"esES raid", map[string]any{"category": "Bandas", "categoryID": int64(114)}, true, true},
+		{"battleground by ID", map[string]any{"category": "Dungeon-like text", "categoryID": int64(118)}, false, false},
+		{"English text without ID", map[string]any{"category": "Dungeons"}, true, false},
+		{"English raid text without ID", map[string]any{"category": "Raids"}, true, true},
+		{"other text without ID", map[string]any{"category": "Custom"}, false, false},
+	} {
+		if keep, raid := activityKind(tc.activity); keep != tc.keep || raid != tc.raid {
+			t.Errorf("%s: keep=%v raid=%v, want %v %v", tc.name, keep, raid, tc.keep, tc.raid)
+		}
+	}
+}

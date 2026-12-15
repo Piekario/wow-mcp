@@ -7,6 +7,14 @@ errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section error
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
 based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
 
+## Unreleased
+
+- **`wow_dungeons` and `wow_legacy` work on non-English clients.** Dungeons and raids are recognised by the LFG
+  `categoryID` (2 and 114), not by the English category name, so an esES or frFR client gets `source: "game"` instead of
+  the built-in classic table. The Legacy challenges are recognised by achievement ID in the addon and in the server's
+  fallback for existing dumps; the English text stays as the fallback. New shared dumps: Paladin enUS, Mage esES, Rogue
+  frFR.
+
 ## 0.23.1 (2026-12-01)
 
 Addon 0.23.1 and server 0.23.1 (the server only changes its version number). The addon ran in a real Forever client on
