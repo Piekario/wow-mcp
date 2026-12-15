@@ -151,7 +151,7 @@ func rules() map[string][]group {
 		"PRIEST":  {{label: "Power Word: Fortitude", names: []string{"Power Word: Fortitude"}}},
 		"DRUID":   {{label: "Mark of the Wild", names: []string{"Mark of the Wild"}}},
 		"WARRIOR": {{label: "Battle Shout", names: []string{"Battle Shout"}}},
-		"PALADIN": {{label: "Blessing", prefixes: []string{"Blessing of "}}},
+		"PALADIN": {{label: "Blessing", prefixes: []string{"Blessing of "}}, {label: "Aura", names: []string{"Devotion Aura", "Retribution Aura", "Concentration Aura", "Sanctity Aura", "Shadow Resistance Aura", "Frost Resistance Aura", "Fire Resistance Aura", "Crusader Aura"}}},
 		"WARLOCK": {{label: "Armor", names: []string{"Demon Skin", "Demon Armor", "Fel Armor"}}},
 		"SHAMAN":  {{label: "Shield", names: []string{"Lightning Shield", "Water Shield"}}},
 	}
