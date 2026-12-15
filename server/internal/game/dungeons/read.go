@@ -18,6 +18,24 @@ func firstPositive(vals ...any) int64 {
 	return 0
 }
 
+// LFG categories of the client, the same in every language: 2 is Dungeons, 114 is Raids.
+const (
+	categoryDungeons = 2
+	categoryRaids    = 114
+)
+
+// activityKind tells whether an LFG activity is a dungeon or a raid. It goes by categoryID; the English category name
+// is only the fallback for dumps without the ID.
+func activityKind(a map[string]any) (keep, raid bool) {
+	cat, _ := a["category"].(string)
+	if id, ok := snapshot.AsInt(a["categoryID"]); ok && id > 0 {
+		return id == categoryDungeons || id == categoryRaids, id == categoryRaids
+	}
+	lc := strings.ToLower(cat)
+	isRaid := strings.Contains(lc, "raid")
+	return cat == "" || isRaid || strings.Contains(lc, "dungeon"), isRaid
+}
+
 // readClientDungeons reads level ranges from client data (C_LFGList or GetLFGDungeonInfo).
 func readClientDungeons(s snapshot.Snapshot) []Dungeon {
 	d := s.Map("dungeons")
@@ -26,9 +44,8 @@ func readClientDungeons(s snapshot.Snapshot) []Dungeon {
 	for _, raw := range snapshot.AsList(d["activities"]) {
 		a := snapshot.AsMap(raw)
 		name, _ := a["name"].(string)
-		cat, _ := a["category"].(string)
-		lc := strings.ToLower(cat)
-		if name == "" || seen[name] || (cat != "" && !strings.Contains(lc, "dungeon") && !strings.Contains(lc, "raid")) {
+		keep, isRaid := activityKind(a)
+		if name == "" || seen[name] || !keep {
 			continue
 		}
 		seen[name] = true
@@ -39,7 +56,7 @@ func readClientDungeons(s snapshot.Snapshot) []Dungeon {
 			Min:     firstPositive(a["minLevelSuggestion"], a["minLevel"]),
 			Max:     firstPositive(a["maxLevelSuggestion"], a["maxLevel"]),
 			Players: players,
-			Raid:    strings.Contains(lc, "raid") || players > 5,
+			Raid:    isRaid || players > 5,
 		})
 	}
 	for _, raw := range snapshot.AsList(d["lfg"]) {
