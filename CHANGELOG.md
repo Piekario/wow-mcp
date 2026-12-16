@@ -9,6 +9,8 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+- **Recipe lists on Forever.** Opening several professions before one `/mcp reload` keeps their recipes separate,
+  even when the client returns a blank child profession name or the previous window's recipes during a switch.
 - **Off-hand items are compared with the two-handed weapon (#64).** With a two-hander equipped, an off-hand item
   replaces it instead of an empty slot, so `wow_compare_item`, `wow_quest_rewards` and `wow_bag_plan` count the loss.
 - **`wow_bag_plan` keeps the Blacksmith Hammer (#66)** (item 5956) for a character with Blacksmithing.
