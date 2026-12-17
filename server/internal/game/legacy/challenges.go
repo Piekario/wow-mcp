@@ -14,6 +14,13 @@ const (
 	ChallengesFromRewards = "achievementRewards"
 )
 
+// addonIDRule is how the addon names its match by achievement ID in matchedBy. Keep in sync with ID_RULE in
+// addon/WowMcp/AchievementCategories.lua.
+const addonIDRule = "achievement ID is a known Legacy challenge"
+
+// matchedByIDs is the matchedBy of challenges the server derived by achievement ID.
+const matchedByIDs = "derived from the achievements section: the achievement IDs of the Legacy challenges"
+
 // rewardFragment is how the real client words the reward of a Legacy challenge ("Earn 1 Legacy Point."), English client text.
 const rewardFragment = "Legacy Point"
 
@@ -23,7 +30,7 @@ const rewardFragment = "Legacy Point"
 // have). It returns nil when the dump has no achievements or none of them rewards Legacy Points.
 func deriveChallenges(s snapshot.Snapshot) *ChallengeReport {
 	entries, found := achievements.WithIDs(s, challengeIDs)
-	matched := "derived from the achievements section: the achievement IDs of the Legacy challenges"
+	matched := matchedByIDs
 	if len(entries) == 0 {
 		entries, found = achievements.WithReward(s, rewardFragment)
 		matched = `derived from the achievements section: reward text contains "Legacy Point" (English client text)`

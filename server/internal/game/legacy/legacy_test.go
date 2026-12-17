@@ -275,3 +275,46 @@ func TestChallengesByIDInEveryLanguage(t *testing.T) {
 		}
 	}
 }
+
+func withLocale(s snapshot.Snapshot, locale string) snapshot.Snapshot {
+	s["character"] = map[string]any{"locale": locale}
+	return s
+}
+
+// A config found by its trait tree IDs needs no English-only note; one found only by English tab names keeps it.
+func TestLocaleNoteOnlyForTabNames(t *testing.T) {
+	if note := Analyse(withLocale(snap(realShape()), "ruRU"), Query{}).LocaleNote; note != "" {
+		t.Fatalf("tree IDs on ruRU: localeNote = %q, want none", note)
+	}
+	if note := Analyse(withLocale(snap(legacyConfig(3)), "ruRU"), Query{}).LocaleNote; !strings.Contains(note, "tab names") {
+		t.Fatalf("tab names on ruRU: localeNote = %q, want the tab-name note", note)
+	}
+	if note := Analyse(withLocale(snap(legacyConfig(3)), "enUS"), Query{}).LocaleNote; note != "" {
+		t.Fatalf("enUS: localeNote = %q, want none", note)
+	}
+}
+
+// Challenges matched by achievement ID (addon or server) need no English-only note; text rules keep it.
+func TestLocaleNoteOnlyForChallengeText(t *testing.T) {
+	fromAddon := func(matchedBy string) snapshot.Snapshot {
+		return withLocale(snapshot.Snapshot{"legacy": map[string]any{"configs": []any{realShape()}, "challenges": map[string]any{
+			"matchedBy": matchedBy, "list": []any{map[string]any{"name": "Novice Paladin", "completed": true}}}}}, "ruRU")
+	}
+	if note := Analyse(fromAddon(addonIDRule), Query{}).LocaleNote; note != "" {
+		t.Fatalf("addon by ID: localeNote = %q, want none", note)
+	}
+	if note := Analyse(fromAddon(addonIDRule+" + reward text contains Legacy Point"), Query{}).LocaleNote; note != "" {
+		t.Fatalf("addon by ID and reward: localeNote = %q, want none", note)
+	}
+	if note := Analyse(fromAddon("reward text contains Legacy Point"), Query{}).LocaleNote; !strings.Contains(note, "reward text") {
+		t.Fatalf("addon by reward text: localeNote = %q, want the challenge note", note)
+	}
+	derived := withLocale(snapshot.Snapshot{
+		"legacy":       map[string]any{"configs": []any{realShape()}, "challenges": map[string]any{"matchedBy": "none matched", "list": []any{}}},
+		"achievements": achievementsSection(),
+	}, "ruRU")
+	r := Analyse(derived, Query{})
+	if r.Challenges == nil || r.Challenges.MatchedBy != matchedByIDs || r.LocaleNote != "" {
+		t.Fatalf("derived by ID: challenges = %+v, localeNote = %q", r.Challenges, r.LocaleNote)
+	}
+}
