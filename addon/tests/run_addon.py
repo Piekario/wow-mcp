@@ -3424,6 +3424,129 @@ def check_unnamed_profession_window() -> None:
     assert sorted(books) == ["Unnamed profession"], sorted(books)
     book = books["Unnamed profession"]
     assert len(values(book["recipes"])) == 3 and book["windowInfo"]["professionID"] == 2777, dict(book)
+
+    # Reordering the same IDs refreshes the entry. A different unidentified list needs its own key.
+    for ids in ("{3816, 2149, 3756}", "{2149}"):
+        runtime.execute("C_TradeSkillUI.GetAllRecipeIDs = function() return " + ids + " end")
+        on_event(None, "TRADE_SKILL_SHOW")
+    books = dict(addon_ns.Snapshot.current()["recipes"])
+    assert set(books) == {"Unnamed profession", "Unnamed profession #2"}, sorted(books)
+    assert books["Unnamed profession"]["recipes"][1]["id"] == 3816
+    assert len(books["Unnamed profession #2"]["recipes"]) == 1
+
+
+def check_profession_switch() -> None:
+    """Forever can return a blank child and the new base profession while still listing the previous recipes."""
+    runtime, g, ns = load_addon("forever")
+    on_event = event_dispatcher(g)
+    on_event(None, "PLAYER_LOGIN")
+    runtime.execute(TIMER_STUB + """
+        function tick() table.remove(timers, 1).fn() end
+        local api = C_TradeSkillUI
+        api.GetChildProfessionInfo = function() return { professionName = "", professionID = 0 } end
+        api.GetBaseProfessionInfo = function() return { professionName = header, skillLevel = rank, maxSkillLevel = 150 } end
+        api.IsTradeSkillReady = function() return ready end
+        api.IsDataSourceChanging = function() return changing end
+        api.GetAllRecipeIDs = function() return { recipeID } end
+        api.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = true } end
+        header, rank, recipeID, ready, changing = "Engineering", 62, 3918, true, false
+    """)
+    on_event(None, "TRADE_SKILL_SHOW")
+    if len(g.timers):
+        g.tick()
+    books = ns.Snapshot.current()["recipes"]
+    assert books["Engineering"] and books["Engineering"]["rank"] == 62, list(books.keys())
+
+    # An early LIST_UPDATE can still have the previous window's IDs, even with a ready flag.
+    g.header, g.rank = "Alchemy", 150
+    on_event(None, "TRADE_SKILL_SHOW")
+    for _ in range(10):
+        on_event(None, "TRADE_SKILL_LIST_UPDATE")
+    assert len(g.timers) == 1
+    g.tick()
+    assert books["Alchemy"] is None and len(g.timers) == 1
+    g.recipeID, g.changing = 7837, True
+    g.tick()
+    g.changing, g.ready = False, False
+    g.tick()
+    assert books["Alchemy"] is None
+    g.ready = True
+    g.tick()
+    assert books["Alchemy"]["recipes"][1]["id"] == 7837
+
+    # The last update in a burst must still run, and closing a window cancels a pending read.
+    g.recipeID = 3173
+    on_event(None, "TRADE_SKILL_LIST_UPDATE")
+    on_event(None, "TRADE_SKILL_LIST_UPDATE")
+    assert len(g.timers) == 1 and g.timers[1].seconds >= 1
+    g.tick()
+    g.header = "First Aid"
+    on_event(None, "TRADE_SKILL_SHOW")
+    on_event(None, "TRADE_SKILL_CLOSE")
+    g.tick()
+    g.SlashCmdList["WOWMCP"]("reload")
+    saved = saved_character(g)
+    books = saved["recipes"]
+    assert not values(saved["errors"]), values(saved["errors"])
+    assert set(books.keys()) == {"Engineering", "Alchemy"}, list(books.keys())
+    assert books["Engineering"]["recipes"][1]["id"] == 3918
+    assert books["Alchemy"]["recipes"][1]["id"] == 3173
+
+
+def check_recipe_profession_info() -> None:
+    """Recover a missing name by skill ID and reject a list belonging to a different window."""
+    runtime, g, ns = load_addon("forever")
+    on_event = event_dispatcher(g)
+    on_event(None, "PLAYER_LOGIN")
+    g.SlashCmdList["WOWMCP"]("")  # the skills list supplies the localized name for ID 185
+    runtime.execute(TIMER_STUB + """
+        C_TradeSkillUI.GetProfessionInfoByRecipeID = function(id)
+            if id == 9999 then return { professionName = "Unlearned" } end
+            return { parentProfessionID = 185 }
+        end
+        C_TradeSkillUI.GetAllRecipeIDs = function() return {2538, 9999} end
+        C_TradeSkillUI.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = id ~= 9999 } end
+    """)
+    on_event(None, "TRADE_SKILL_SHOW")  # Leatherworking header, Cooking recipe
+    for _ in range(10):
+        if not len(g.timers):
+            break
+        runtime.execute("table.remove(timers, 1).fn()")
+    assert not len(g.timers) and ns.Snapshot.current()["recipes"] is None
+    runtime.execute("C_TradeSkillUI.GetBaseProfessionInfo = function() return {professionName = ''} end")
+    on_event(None, "TRADE_SKILL_DATA_SOURCE_CHANGED")
+    runtime.execute("table.remove(timers, 1).fn()")
+    assert ns.Snapshot.current()["recipes"]["Cooking"]["recipes"][1]["id"] == 2538
+
+
+def check_mixed_recipe_professions() -> None:
+    """A matching first recipe must not let a mixed list through while the window is switching."""
+    runtime, g, ns = load_addon("forever")
+    on_event = event_dispatcher(g)
+    on_event(None, "PLAYER_LOGIN")
+    runtime.execute(TIMER_STUB + """
+        function tick() table.remove(timers, 1).fn() end
+        local api = C_TradeSkillUI
+        api.GetBaseProfessionInfo = function() return { professionName = "Alchemy" } end
+        api.GetAllRecipeIDs = function() return {7837, 3918} end
+        api.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = true } end
+        api.GetProfessionInfoByRecipeID = function(id)
+            return { professionName = id == 3918 and "Engineering" or "Alchemy" }
+        end
+    """)
+    on_event(None, "TRADE_SKILL_SHOW")
+    g.tick()
+    assert ns.Snapshot.current()["recipes"] is None, "saved mixed Alchemy and Engineering recipes"
+    assert len(g.timers) == 1
+
+    # The pending retry should capture the clean list without another event.
+    runtime.execute("C_TradeSkillUI.GetAllRecipeIDs = function() return {7837} end")
+    g.tick()
+    books = ns.Snapshot.current()["recipes"]
+    assert set(books.keys()) == {"Alchemy"} and not len(g.timers)
+    assert [r["id"] for r in values(books["Alchemy"]["recipes"])] == [7837]
+
+
 def check_battle_net_friends() -> None:
     """Battle.net friends who are in the game join the list as their character; other programs, offline accounts and a
     character already on the list are skipped, and no account name is saved. An empty list is not saved by a dump alone."""
@@ -4180,6 +4303,9 @@ def main() -> int:
     if mode == "forever":
         check_quest_sources_absent()
         check_unnamed_profession_window()
+        check_profession_switch()
+        check_recipe_profession_info()
+        check_mixed_recipe_professions()
         check_battle_net_friends()
         check_waypoint_links()
         check_sharing()
