@@ -3519,6 +3519,34 @@ def check_recipe_profession_info() -> None:
     assert ns.Snapshot.current()["recipes"]["Cooking"]["recipes"][1]["id"] == 2538
 
 
+def check_mixed_recipe_professions() -> None:
+    """A matching first recipe must not let a mixed list through while the window is switching."""
+    runtime, g, ns = load_addon("forever")
+    on_event = event_dispatcher(g)
+    on_event(None, "PLAYER_LOGIN")
+    runtime.execute(TIMER_STUB + """
+        function tick() table.remove(timers, 1).fn() end
+        local api = C_TradeSkillUI
+        api.GetBaseProfessionInfo = function() return { professionName = "Alchemy" } end
+        api.GetAllRecipeIDs = function() return {7837, 3918} end
+        api.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = true } end
+        api.GetProfessionInfoByRecipeID = function(id)
+            return { professionName = id == 3918 and "Engineering" or "Alchemy" }
+        end
+    """)
+    on_event(None, "TRADE_SKILL_SHOW")
+    g.tick()
+    assert ns.Snapshot.current()["recipes"] is None, "saved mixed Alchemy and Engineering recipes"
+    assert len(g.timers) == 1
+
+    # The pending retry should capture the clean list without another event.
+    runtime.execute("C_TradeSkillUI.GetAllRecipeIDs = function() return {7837} end")
+    g.tick()
+    books = ns.Snapshot.current()["recipes"]
+    assert set(books.keys()) == {"Alchemy"} and not len(g.timers)
+    assert [r["id"] for r in values(books["Alchemy"]["recipes"])] == [7837]
+
+
 def check_battle_net_friends() -> None:
     """Battle.net friends who are in the game join the list as their character; other programs, offline accounts and a
     character already on the list are skipped, and no account name is saved. An empty list is not saved by a dump alone."""
@@ -4277,6 +4305,7 @@ def main() -> int:
         check_unnamed_profession_window()
         check_profession_switch()
         check_recipe_profession_info()
+        check_mixed_recipe_professions()
         check_battle_net_friends()
         check_waypoint_links()
         check_sharing()

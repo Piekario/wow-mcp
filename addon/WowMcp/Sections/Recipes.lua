@@ -173,7 +173,7 @@ local function windowProfession()
     return skillName(child), child or base or {}
 end
 
--- Use only learned recipes and leave mixed windows unidentified.
+-- Missing metadata is fine, but conflicting professions mean the list is still changing.
 local function recipeProfession(recipes)
     if not C_TradeSkillUI.GetProfessionInfoByRecipeID then return nil end
     local name, info
@@ -181,7 +181,7 @@ local function recipeProfession(recipes)
         local source = professionInfo("C_TradeSkillUI.GetProfessionInfoByRecipeID", recipe.id)
         local candidate = professionName(source) or skillName(source)
         if candidate then
-            if name and name ~= candidate then return nil end
+            if name and name ~= candidate then return nil, nil, true end
             name, info = candidate, source
         end
     end
@@ -210,8 +210,8 @@ local function collectModernRecipes()
     end
     if #profession.recipes == 0 then return nil end
     -- On a switch, the header can change before GetAllRecipeIDs does. Wait for the list to catch up.
-    local recipeName, source = recipeProfession(profession.recipes)
-    if name and recipeName and name ~= recipeName then return nil end
+    local recipeName, source, mixed = recipeProfession(profession.recipes)
+    if mixed or (name and recipeName and name ~= recipeName) then return nil end
     if not name and recipeName then name, info = recipeName, source end
     profession.name = name or UNNAMED_PROFESSION
     profession.rank, profession.maxRank = plain(info.skillLevel), plain(info.maxSkillLevel)
