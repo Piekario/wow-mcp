@@ -72,6 +72,7 @@ func readChallenge(m map[string]any) Challenge {
 	ch := Challenge{Name: m["name"], Category: m["category"], Description: m["description"], Reward: m["reward"], Points: m["points"]}
 	ch.Completed, _ = m["completed"].(bool)
 	ch.CompletedOn, _ = m["completedOn"].(string)
+	ch.id, _ = snapshot.AsInt(m["id"])
 	for _, raw := range snapshot.AsList(m["criteria"]) {
 		c := snapshot.AsMap(raw)
 		if done, _ := c["completed"].(bool); done {

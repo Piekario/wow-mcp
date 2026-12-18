@@ -11,6 +11,11 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 - **Recipe lists on Forever.** Opening several professions before one `/mcp reload` keeps their recipes separate,
   even when the client returns a blank child profession name or the previous window's recipes during a switch.
+- **`wow_legacy` drops the English-only note when nothing was matched by text.** A Legacy config found by its trait
+  tree IDs (1187, 1188, 1189) and challenges that all have a known achievement ID (checked for each entry the addon
+  listed, or found by ID in the server's fallback) no longer carry the `localeNote` that asks to treat the result as
+  incomplete; the note stays when the tab names were used or any challenge was kept only by the reward text or
+  category title. Checked on a real ruRU dump (Paladin 44, addon 0.23.1): 65 challenges, 2 completed, no `localeNote`.
 - **Off-hand items are compared with the two-handed weapon (#64).** With a two-hander equipped, an off-hand item
   replaces it instead of an empty slot, so `wow_compare_item`, `wow_quest_rewards` and `wow_bag_plan` count the loss.
 - **`wow_bag_plan` keeps the Blacksmith Hammer (#66)** (item 5956) for a character with Blacksmithing.

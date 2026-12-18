@@ -89,6 +89,7 @@ type Challenge struct {
 	CompletedOn                                 string
 	Missing                                     []string // criteria still to do (incomplete challenges)
 	MoreMissing                                 int64
+	id                                          int64 // achievement ID, 0 when the dump has none; not reported
 }
 
 type Section struct {
@@ -204,15 +205,21 @@ func Analyse(s snapshot.Snapshot, q Query) Report {
 		r.Discovery = true
 	} else {
 		r.analyseConfig(*r.Config, q.Tree)
-		notes = append(notes, s.EnglishOnlyNote("recognising the Legacy tree among several trait trees by its tab names"))
+		if !r.Config.byTreeID() {
+			notes = append(notes, s.EnglishOnlyNote("recognising the Legacy tree among several trait trees by its tab names"))
+		}
 	}
 	if section.Challenges != nil && len(*section.Challenges) > 0 {
 		r.Challenges = summariseChallenges(*section.Challenges)
 		r.Challenges.Source, r.Challenges.MatchedBy = ChallengesFromAddon, section.MatchedBy
-		notes = append(notes, s.EnglishOnlyNote("finding Legacy challenges by the achievement category title or reward text"))
+		if !allKnownIDs(*section.Challenges) {
+			notes = append(notes, s.EnglishOnlyNote("finding Legacy challenges by the achievement category title or reward text"))
+		}
 	} else if derived := deriveChallenges(s); derived != nil {
 		r.Challenges = derived
-		notes = append(notes, s.EnglishOnlyNote("finding Legacy challenges by the reward text \""+rewardFragment+"\""))
+		if derived.MatchedBy != matchedByIDs {
+			notes = append(notes, s.EnglishOnlyNote("finding Legacy challenges by the reward text \""+rewardFragment+"\""))
+		}
 	} else if section.Challenges != nil {
 		r.Challenges = summariseChallenges(nil)
 		r.Challenges.Source, r.Challenges.MatchedBy = ChallengesFromAddon, section.MatchedBy
@@ -274,6 +281,17 @@ func (c Config) legacyScore() int {
 		}
 	}
 	return score
+}
+
+// byTreeID says whether the config holds a Legacy trait tree by its ID. The IDs are the same in every client language,
+// so a config found this way needs no note about English tab names.
+func (c Config) byTreeID() bool {
+	for _, t := range c.Trees {
+		if id, ok := snapshot.AsInt(t.ID); ok && treeNames[id] != "" {
+			return true
+		}
+	}
+	return false
 }
 
 func (c Config) tabNames() []string {
