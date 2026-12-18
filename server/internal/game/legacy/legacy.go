@@ -89,6 +89,7 @@ type Challenge struct {
 	CompletedOn                                 string
 	Missing                                     []string // criteria still to do (incomplete challenges)
 	MoreMissing                                 int64
+	id                                          int64 // achievement ID, 0 when the dump has none; not reported
 }
 
 type Section struct {
@@ -211,7 +212,7 @@ func Analyse(s snapshot.Snapshot, q Query) Report {
 	if section.Challenges != nil && len(*section.Challenges) > 0 {
 		r.Challenges = summariseChallenges(*section.Challenges)
 		r.Challenges.Source, r.Challenges.MatchedBy = ChallengesFromAddon, section.MatchedBy
-		if !strings.Contains(section.MatchedBy, addonIDRule) {
+		if !allKnownIDs(*section.Challenges) {
 			notes = append(notes, s.EnglishOnlyNote("finding Legacy challenges by the achievement category title or reward text"))
 		}
 	} else if derived := deriveChallenges(s); derived != nil {
