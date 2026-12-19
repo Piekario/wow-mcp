@@ -36,6 +36,8 @@ merge_commits() {
   if [ "$kind" = PullRequest ]; then
     gh api "repos/$repo/pulls/$n" --jq 'select(.merged) | .merge_commit_sha // empty'
   elif [ "$kind" = Issue ]; then
+    # GraphQL variables must remain literal; gh binds them through -f/-F arguments.
+    # shellcheck disable=SC2016
     result=$(gh api graphql -f query='query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){issue(number:$number){closedByPullRequestsReferences(first:100){nodes{repository{nameWithOwner} mergeCommit{oid}} pageInfo{hasNextPage}}}}}' -f owner="${repo%/*}" -f name="${repo#*/}" -F number="$n") || return 1
     # Never silently truncate closing PRs or consider another repository's commit.
     jq -e '.data.repository.issue.closedByPullRequestsReferences.pageInfo.hasNextPage == false' <<< "$result" >/dev/null || return 1
@@ -47,6 +49,8 @@ cursor=""
 while :; do
   args=(-f id="$project_id")
   if [ -n "$cursor" ]; then args+=(-f cursor="$cursor"); fi
+  # GraphQL variables must remain literal; gh binds them through -f/-F arguments.
+  # shellcheck disable=SC2016
   page=$(gh api graphql -f query='query($id:ID!,$cursor:String){node(id:$id){... on ProjectV2{items(first:100,after:$cursor){nodes{id fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}} content{__typename ... on Issue{number repository{nameWithOwner}} ... on PullRequest{number repository{nameWithOwner}}}} pageInfo{hasNextPage endCursor}}}}}' "${args[@]}")
   jq -e '.data.node.items | (.nodes|type)=="array" and (.pageInfo.hasNextPage|type)=="boolean"' <<< "$page" >/dev/null
   rows=$(jq -cr '.data.node.items.nodes[]' <<< "$page")
@@ -65,6 +69,8 @@ while :; do
       if in_tag "$commit"; then included=true; break; fi
     done
     if [ "$included" = true ]; then
+      # GraphQL variables must remain literal; gh binds them through -f/-F arguments.
+      # shellcheck disable=SC2016
       gh api graphql -f query='mutation($project:ID!,$item:ID!,$field:ID!,$option:String!){updateProjectV2ItemFieldValue(input:{projectId:$project,itemId:$item,fieldId:$field,value:{singleSelectOptionId:$option}}){projectV2Item{id}}}' -f project="$project_id" -f item="$item" -f field="$field_id" -f option="$deployed" >/dev/null
       echo "Deployed: $item $kind #$n"
     else
