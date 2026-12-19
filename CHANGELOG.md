@@ -9,6 +9,12 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
+## 0.23.2
+
+Addon 0.23.2 and server 0.23.2. Release preparation only; no broad in-game validation of this
+version has been performed. Existing shared dumps and API mocks cover individual fixes.
+The release date will be recorded when published.
+
 - **Recipe lists on Forever.** Opening several professions before one `/mcp reload` keeps their recipes separate,
   even when the client returns a blank child profession name or the previous window's recipes during a switch.
 - **`wow_legacy` drops the English-only note when nothing was matched by text.** A Legacy config found by its trait
