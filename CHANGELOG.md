@@ -46,15 +46,6 @@ performed; synthetic regression fixtures and API mocks cover individual fixes.
   fallback for existing dumps; the English text stays as the fallback. New shared dumps: Paladin enUS, Mage esES, Rogue
   frFR.
 
-## Unreleased
-
-- CI: a branch with a pull request is tested once (by the pull request) instead of twice, and a newer push to a pull
-  request cancels the run of the older one. The doubled macOS jobs waited for a runner past GitHub's 15 minute limit
-  and were cancelled, which turned `main` and the `v0.23.1` tag red although nothing had failed.
-- `scripts/project-deployed.sh` looks the project up as the token owner's (`@me`) instead of by login, so the
-  `PROJECT_TOKEN` secret with only the `project` scope works: it stopped with "unknown owner type" on `v0.23.0` and
-  `v0.23.1`. The "Project deployed" workflow can also be started by hand for a tag that is already out.
-
 ## 0.23.1 (2026-12-01)
 
 Addon 0.23.1 and server 0.23.1 (the server only changes its version number). The addon ran in a real Forever client on
