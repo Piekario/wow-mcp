@@ -102,8 +102,9 @@ func (s *SharedIssues) importIssue(ctx context.Context, issue SharedIssue) (Impo
 		return ImportedDump{}, false, err
 	}
 	if !sub.Accepted() {
-		s.strikes[issue.Number] = maxStrikes
-		return ImportedDump{}, false, nil
+		// Reported once: a dump from a newer addon than this build is refused for a section it does not know.
+		s.strikes[issue.Number] = maxStrikes - 1
+		return ImportedDump{}, false, fmt.Errorf("dump refused: %s", sub.Assessment.Reason)
 	}
 	return ImportedDump{IssueURL: issue.URL, Submission: sub}, true, nil
 }

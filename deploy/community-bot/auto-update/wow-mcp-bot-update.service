@@ -1,0 +1,8 @@
+[Unit]
+Description=Update the wow-mcp community bot to the newest stable release
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/wow-mcp-bot-update

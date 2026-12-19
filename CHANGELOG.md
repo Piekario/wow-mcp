@@ -65,6 +65,16 @@ Addon 0.23.1 and server 0.23.1 (the server only changes its version number). The
 - The CurseForge package no longer carries the repository's `deploy/` and `worker/` directories (0.23.0 shipped them
   inside the addon folder; they are not loaded by the game and can be deleted).
 
+## Unreleased
+
+- **Community bot:** a shared-dump issue whose dump the bot refuses is now written to the bot's log once, with the reason.
+  Before, it was skipped without a trace, which hid dumps made by an addon newer than the running bot (their new
+  sections have no privacy rules in an older build).
+- **Community bot:** the bot can follow releases on its own. `deploy/community-bot/auto-update/` holds a script and a
+  systemd timer for the cluster host: every 15 minutes it compares the newest stable release with the deployed image
+  tag and runs `helm upgrade` when a newer image is published. A failed upgrade rolls back. The host pulls, so no
+  cluster credential is stored in GitHub.
+
 ## 0.23.0 (2026-11-29)
 
 Addon 0.23.0 and server 0.23.0. A build of these changes ran in a real Forever 1.60.1 client (build 71139) on
