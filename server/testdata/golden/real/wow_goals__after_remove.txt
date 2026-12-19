@@ -4,55 +4,60 @@
 --- content[0] ---
 {
   "count": 6,
-  "done": 2,
+  "done": 1,
   "goals": [
     {
-      "current": "level 22 (68.4% XP)",
+      "current": "level 20 (5.6% XP)",
       "done": false,
       "eta": {
         "assumption": "the server does not know the XP table of later levels, so I assume each needs as much XP as the current one; in reality it is often more, so this is a lower bound",
-        "basis": "XP rate: 13800 per hour of play (current session, play time from /played)",
-        "duration": "4 h 34 min",
-        "playHours": 4.6,
+        "basis": "XP rate: 10800 per hour of play (current session, play time from /played)",
+        "duration": "9 h 45 min",
+        "playHours": 9.8,
         "sessionLength": "on average 2 h of play per session from history",
-        "sessions": 2.3
+        "sessions": 4.9
       },
       "goal": "Level 25",
       "id": "g1",
-      "missing": "3 levels",
+      "missing": "5 levels",
       "note": "for Deadmines",
-      "percent": 90.4,
+      "percent": 79.4,
       "percentBasis": "computed from level 1 to the target level, with the fraction of XP of the current level",
       "type": "level",
-      "xpNeededAtLeast": 63224
+      "xpNeededAtLeast": 105300
     },
     {
-      "current": "Honored (11972)",
       "done": false,
       "goal": "Revered with Darnassus",
       "id": "g3",
-      "missing": 9028,
-      "percent": 57,
-      "standingThreshold": 21000,
-      "thresholdSource": "classic table (approximation; Forever may have different thresholds)",
+      "missing": "the whole goal",
+      "notes": [
+        "faction \"Darnassus\" is not in the dump (reputation section); the character does not know it yet or the name does not match"
+      ],
+      "percent": 0,
       "type": "reputation"
     },
     {
-      "current": "Friendly (5445)",
       "done": false,
       "goal": "9000 reputation with Stormwind",
       "id": "g4",
-      "missing": 3555,
-      "percent": 60.5,
+      "missing": "the whole goal",
+      "notes": [
+        "faction \"Stormwind\" is not in the dump (reputation section); the character does not know it yet or the name does not match"
+      ],
+      "percent": 0,
       "type": "reputation"
     },
     {
-      "current": "62/150",
+      "current": "71/75",
       "done": false,
       "goal": "Mining 100",
       "id": "g5",
-      "missing": 38,
-      "percent": 62,
+      "missing": 29,
+      "notes": [
+        "the skill cap in the dump (maxRank) is 75, less than the goal 100: training alone is not enough, check in game with a profession trainer what raises the cap"
+      ],
+      "percent": 71,
       "type": "profession"
     },
     {
@@ -64,17 +69,18 @@
       "type": "spell"
     },
     {
-      "current": "2124 (bags 2124, bank 0, equipped 0)",
-      "done": true,
+      "current": "200 (bags 200, bank 0, equipped 0)",
+      "done": false,
       "goal": "1500 x Sharp Arrow",
       "id": "g7",
-      "percent": 100,
+      "missing": 1300,
+      "percent": 13.3,
       "type": "item"
     }
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   }
 }

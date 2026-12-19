@@ -6,37 +6,46 @@ This is the player's first encounter with this server, or a new character. Brief
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
   "addon": {
     "addonUpdate": "Dump from addon 0.7.0; the server supports 0.23.2 (currencies, cooldowns, recipes, mail, played time, panel, note, deaths, dump timings, quest rewards, loot, stable, multiple vendors and trainers, XP by source, buyback list, equipment sets, PvP, friends and guild, zone and dungeon IDs, weapon speed, quest locations and guide steps). Copy the new addon into AddOns and run /reload.",
     "addonVersion": "0.7.0",
-    "dumpTimeMs": 28.9
+    "disabledNote": "Sections disabled in the addon: macros (wow_section). Tools that use them have no fresh data; enable a section in game with the command \"/mcp on section_name\" and run /mcp reload.",
+    "disabledSections": [
+      "macros"
+    ],
+    "dumpTimeMs": 81
   },
   "character": {
     "class": "Hunter",
-    "level": 22,
-    "name": "Piekasz",
+    "level": 20,
+    "name": "SampleHero",
     "race": "Night Elf",
-    "zone": "Westfall"
+    "zone": "Stormwind City"
   },
   "expectedAddonVersion": "0.23.2",
   "sectionsInSnapshot": [
+    "achievements",
     "actionBars",
+    "auctions",
     "auras",
     "bags",
+    "beasts",
     "character",
-    "completedQuests",
-    "cooldowns",
-    "currencies",
+    "collections",
+    "dungeonLoot",
     "dungeons",
     "equipment",
     "equipmentSets",
-    "flightPaths",
-    "macros",
-    "mail",
+    "eventLog",
+    "friends",
+    "group",
+    "guild",
+    "legacy",
+    "loot",
     "pet",
     "played",
     "professions",
@@ -44,30 +53,31 @@ Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever
     "quests",
     "reputation",
     "spells",
+    "stable",
+    "statistics",
     "stats",
     "talents",
+    "titles",
     "trainer",
-    "vendor"
+    "trainers",
+    "xpGains"
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   },
   "windows": [
     {
       "captured": true,
-      "capturedAgeMinutes": 215,
-      "capturedAt": "2026-11-15 19:37",
-      "capturedNote": "This is the state from a visit 3 h 35 min ago; it may have changed. For fresh data: open the window in game and type /mcp reload.",
+      "capturedAgeMinutes": 30,
+      "capturedAt": "2026-11-15 16:26",
       "open": "class or profession trainer window (the addon remembers up to 10 latest in the trainers field)",
       "section": "trainer",
       "tool": "wow_trainer"
     },
     {
-      "captured": true,
-      "capturedAgeMinutes": 32,
-      "capturedAt": "2026-11-15 22:40",
+      "captured": false,
       "open": "vendor window (preferably one that repairs; up to 10 latest in the vendors field)",
       "section": "vendor",
       "tool": "wow_vendor"
@@ -85,9 +95,7 @@ Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever
       "tool": "wow_bank"
     },
     {
-      "captured": true,
-      "capturedAgeMinutes": 37,
-      "capturedAt": "2026-11-15 22:35",
+      "captured": false,
       "open": "flight map at a flight master",
       "section": "flightPaths",
       "tool": "wow_section flightPaths"
@@ -99,22 +107,23 @@ Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever
       "tool": "wow_recipes"
     },
     {
-      "captured": true,
-      "capturedAgeMinutes": 187,
-      "capturedAt": "2026-11-15 20:05",
-      "capturedNote": "This is the state from a visit 3 h 7 min ago; it may have changed. For fresh data: open the window in game and type /mcp reload.",
+      "captured": false,
       "open": "mailbox",
       "section": "mail",
       "tool": "wow_mail"
     },
     {
-      "captured": false,
+      "captured": true,
+      "capturedAgeMinutes": 30,
+      "capturedAt": "2026-11-15 16:26",
       "open": "auction house: search for items and open the Auctions tab",
       "section": "auctions",
       "tool": "wow_auctions"
     },
     {
-      "captured": false,
+      "captured": true,
+      "capturedAgeMinutes": 30,
+      "capturedAt": "2026-11-15 16:26",
       "open": "stable window (Stable Master)",
       "section": "stable",
       "tool": "wow_pet"
@@ -132,13 +141,17 @@ Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever
       "tool": "wow_quest_rewards"
     },
     {
-      "captured": false,
+      "captured": true,
+      "capturedAgeMinutes": 30,
+      "capturedAt": "2026-11-15 16:26",
       "open": "social window with the friends list (the addon does not request the list from the server itself)",
       "section": "friends",
       "tool": "wow_social"
     },
     {
-      "captured": false,
+      "captured": true,
+      "capturedAgeMinutes": 30,
+      "capturedAt": "2026-11-15 16:26",
       "open": "guild window (only when the character is in a guild; the addon does not request the list from the server itself)",
       "section": "guild",
       "tool": "wow_social"

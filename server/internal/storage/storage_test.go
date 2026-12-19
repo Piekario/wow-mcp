@@ -48,7 +48,7 @@ func TestStoreLoad(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if name != "Piekasz" {
+		if name != "SampleHero" {
 			t.Errorf("character = %q", name)
 		}
 		if _, ok := s["quests"].([]any); !ok {
@@ -217,22 +217,22 @@ func TestHistoryLoadRejectsNonObject(t *testing.T) {
 func TestHistorySkipsUnloadedDumps(t *testing.T) {
 	h := &History{Dir: t.TempDir(), Keep: 50}
 	for _, s := range []snapshot.Snapshot{fixtures.RealUnloaded(t), fixtures.Real(t)} {
-		if err := h.Save("Piekasz", s); err != nil {
+		if err := h.Save("SampleHero", s); err != nil {
 			t.Fatal(err)
 		}
 	}
-	times, err := h.List("Piekasz")
+	times, err := h.List("SampleHero")
 	if err != nil || len(times) != 1 || times[0] != fixtures.RealDumpedAt {
 		t.Fatalf("List = %v (%v), want only %d", times, err, fixtures.RealDumpedAt)
 	}
-	if n := h.SkippedUnloaded("Piekasz"); n != 1 {
+	if n := h.SkippedUnloaded("SampleHero"); n != 1 {
 		t.Errorf("SkippedUnloaded = %d, want 1", n)
 	}
-	entries, _ := h.entries("Piekasz")
+	entries, _ := h.entries("SampleHero")
 	if len(entries) != 2 {
 		t.Errorf("the empty dump must stay on disk, but entries = %d", len(entries))
 	}
-	if _, err := h.Load("Piekasz", fixtures.RealUnloadedDumpedAt); err != nil {
+	if _, err := h.Load("SampleHero", fixtures.RealUnloadedDumpedAt); err != nil {
 		t.Errorf("the skipped dump can still be loaded directly: %v", err)
 	}
 	if h.SkippedUnloaded("Inna") != 0 {

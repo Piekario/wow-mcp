@@ -3,10 +3,47 @@
 # isError: false
 --- content[0] ---
 {
-  "note": "No Legacy data in the dump. Update the addon to 0.15.0 or newer, open the Legacy window in game (default key Y), type /mcp reload and ask again.",
+  "challenges": {
+    "completed": 1,
+    "completedList": [
+      {
+        "category": "Classic",
+        "completedOn": "2026-10-01",
+        "name": "Novice Mage"
+      }
+    ],
+    "completedNames": [
+      "Novice Mage"
+    ],
+    "matchedBy": "reward text contains Legacy Point",
+    "open": [
+      {
+        "category": "Classic",
+        "description": "Reach 150 Alchemy skill.",
+        "missing": [
+          "150 Alchemy Skill (0/150)"
+        ],
+        "name": "Journeyman Alchemist",
+        "points": 0,
+        "reward": "Earn 1 Legacy Point."
+      }
+    ],
+    "source": "addon",
+    "total": 2
+  },
+  "discovery": {
+    "enums": [],
+    "frames": [],
+    "globals": [],
+    "members": [],
+    "namespaces": [],
+    "readings": []
+  },
+  "howToUse": "Legacy Points are earned once per account from Legacy challenges and each character spends its own on perks. Base advice on the perk descriptions in this dump (there is no built-in perk list). status: available = a point can go there now (the game's own flag), locked = an arrow prerequisite (requires) or a points-spent gate (requiresSpent) is not met, maxed = full rank. unrevealed = a \"?\" perk the game does not name yet: do not recommend it. The tool and the addon never learn perks: the player clicks the perk and Apply Changes in the Legacy window (default key Y).",
+  "note": "The client gave the addon no Legacy perk tree. Open the Legacy window (default key Y) so the game loads it, type /mcp reload and ask again. If it is still missing, the discovery field lists the Legacy API names this client has: pass it on to the wow-mcp developer.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   }
 }

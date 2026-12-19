@@ -1,5 +1,5 @@
 # tool wow_share_dump variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {

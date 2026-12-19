@@ -3,11 +3,62 @@
 # isError: false
 --- content[0] ---
 {
-  "myAverageItemLevel": 21.2,
-  "note": "The character was not in a group at dump time. Join a party or raid and type /mcp reload.",
+  "classes": {
+    "Hunter": 1,
+    "Paladin": 1,
+    "Priest": 1
+  },
+  "levels": {
+    "average": 20.3,
+    "max": 22,
+    "min": 19
+  },
+  "lootMethod": "group",
+  "members": [
+    {
+      "class": "Hunter",
+      "classToken": "HUNTER",
+      "level": 20,
+      "name": "SampleHero",
+      "online": true,
+      "race": "Night Elf",
+      "role": "dps"
+    },
+    {
+      "class": "Paladin",
+      "classToken": "PALADIN",
+      "inRange": true,
+      "leader": true,
+      "level": 22,
+      "name": "Tankadin",
+      "online": true,
+      "race": "Human",
+      "role": "tank"
+    },
+    {
+      "class": "Priest",
+      "classToken": "PRIEST",
+      "inRange": false,
+      "level": 19,
+      "name": "Healbot",
+      "online": true,
+      "race": "Dwarf",
+      "role": "healer"
+    }
+  ],
+  "roles": {
+    "dps": 1,
+    "healer": 1,
+    "tank": 1
+  },
+  "size": 3,
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
-  }
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
+  },
+  "type": "party",
+  "warnings": [
+    "Healbot is out of range"
+  ]
 }

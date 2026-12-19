@@ -6,7 +6,7 @@
   "added": {
     "id": "g1",
     "type": "level",
-    "character": "Piekasz",
+    "character": "SampleHero",
     "target": 25,
     "note": "for Deadmines"
   },

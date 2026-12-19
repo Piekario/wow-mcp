@@ -6,7 +6,7 @@
   "added": {
     "id": "g4",
     "type": "reputation",
-    "character": "Piekasz",
+    "character": "SampleHero",
     "target": 9000,
     "faction": "Stormwind"
   },

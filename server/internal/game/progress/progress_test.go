@@ -70,9 +70,9 @@ func TestProgress(t *testing.T) {
 		mk(t0+7200, 310800, 21, 3500, 25212),
 	}
 	for _, s := range snaps[:3] {
-		history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+		history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 	}
-	out, err := tracker.Pace("Piekasz", snaps[3], progress.PaceQuery{})
+	out, err := tracker.Pace("SampleHero", snaps[3], progress.PaceQuery{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +91,7 @@ func TestProgress(t *testing.T) {
 	if next["etaAtSessionRate"] == nil {
 		t.Errorf("no time to level-up: %v", next)
 	}
-	if w, _ := tracker.Pace("Piekasz", snaps[3], progress.PaceQuery{SinceHours: 3}); snapshot.AsMap(w["overall"])["snapshots"] != 3 {
+	if w, _ := tracker.Pace("SampleHero", snaps[3], progress.PaceQuery{SinceHours: 3}); snapshot.AsMap(w["overall"])["snapshots"] != 3 {
 		t.Errorf("sinceHours: %v", w["overall"])
 	}
 }
@@ -136,10 +136,10 @@ func TestPaceNeverLeaksHelperFields(t *testing.T) {
 		snapshot.AsMap(s["played"])["totalSeconds"] = int64(360000) + i*3600
 		last = s
 		if i < 2 {
-			history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+			history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 		}
 	}
-	out, err := tracker.Pace("Piekasz", last, progress.PaceQuery{})
+	out, err := tracker.Pace("SampleHero", last, progress.PaceQuery{})
 	if err != nil {
 		t.Fatal(err)
 	}

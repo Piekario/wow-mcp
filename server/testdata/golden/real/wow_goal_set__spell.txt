@@ -6,7 +6,7 @@
   "added": {
     "id": "g6",
     "type": "spell",
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
+    "character": "SampleHero",
     "name": "Aimed Shot"
   },
   "file": "<GOALS>",

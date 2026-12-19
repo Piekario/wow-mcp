@@ -33,7 +33,7 @@
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "source": "The zone's quest list, levels, prerequisites and quest givers come from the quest database installed in the game (QuestieDB, what Questie shows), read by the addon; done quests come from the client's list of completed quests. Repeatable quests are not counted.",

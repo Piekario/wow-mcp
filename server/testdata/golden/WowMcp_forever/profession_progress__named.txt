@@ -1,12 +1,12 @@
 # prompt profession_progress variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # description: How to raise professions as cheaply as possible: what to craft now from the materials in the bags and bank, what is missing, which recipes no longer give skill points. Combines wow_recipes, professions and bags.
 --- message[0] role=user ---
 Advise how to raise the character's professions. First what can be crafted right away from materials (skillUpCraftableNow, canCraft, materials in the bank), then what is missing and where to get it (without guessing auction prices). Point out recipes that have stopped giving skill points, and say at which skill rank it is worth returning to the trainer for new ones. If there is Beast Training, compare the cost of the abilities with the pet's free training points.
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
@@ -82,7 +82,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "trainer": [

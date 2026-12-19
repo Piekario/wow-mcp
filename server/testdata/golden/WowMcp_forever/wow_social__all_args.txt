@@ -1,5 +1,5 @@
 # tool wow_social variant=all_args
-# args: {"character":"Piekasz","includeOffline":true,"levelRange":10,"limit":2,"query":"a"}
+# args: {"character":"SampleHero","includeOffline":true,"levelRange":10,"limit":2,"query":"a"}
 # isError: false
 --- content[0] ---
 {
@@ -170,7 +170,7 @@
   "privacy": "The addon reads only what the client has in memory after the social or guild window is opened; it never asks the game server for these lists itself. The list is the state at the time of saving (capturedAge), so who is online may have changed.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

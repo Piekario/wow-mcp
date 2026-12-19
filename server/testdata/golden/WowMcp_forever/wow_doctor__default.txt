@@ -76,7 +76,7 @@
     {
       "check": "history",
       "status": "ok",
-      "detail": "<HISTORY> is writable; 3 usable snapshot(s) of Piekasz.",
+      "detail": "<HISTORY> is writable; 3 usable snapshot(s) of SampleHero.",
       "fix": ""
     },
     {

@@ -6,7 +6,7 @@
   "added": {
     "id": "g2",
     "type": "gold",
-    "character": "Piekasz",
+    "character": "SampleHero",
     "target": 100000
   },
   "file": "<GOALS>",

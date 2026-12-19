@@ -29,14 +29,14 @@ func TestSeriesExtendsGoldHistory(t *testing.T) {
 		seriesPoint(-30*day, 100), seriesPoint(-20*day, 300),
 		seriesPoint(-day, 999999), seriesPoint(0, 999999), // the same dumps as the files: the files win
 	}}
-	out, err := tracker.GoldHistory("Piekasz", cur, progress.GoldQuery{Days: 60})
+	out, err := tracker.GoldHistory("SampleHero", cur, progress.GoldQuery{Days: 60})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if out["snapshots"] != 4 || out["first"] != "1s 0c" || out["last"] != "60s 0c" || out["totalChangeCopper"] != int64(5900) {
 		t.Errorf("gold with the long history: %v", out)
 	}
-	whole, err := tracker.WholeHistory("Piekasz", cur)
+	whole, err := tracker.WholeHistory("SampleHero", cur)
 	if err != nil || len(whole.Snapshots) != 2 || whole.ElapsedSeconds != day {
 		t.Errorf("a stretch hands out only the dumps it has: %+v %v", whole, err)
 	}
@@ -44,9 +44,9 @@ func TestSeriesExtendsGoldHistory(t *testing.T) {
 
 func TestSeriesErrorFallsBackToFiles(t *testing.T) {
 	tracker, cur := goldTracker(t, []int64{-day, 0}, []int64{5000, 6000})
-	want, _ := tracker.GoldHistory("Piekasz", cur, progress.GoldQuery{Days: 60})
+	want, _ := tracker.GoldHistory("SampleHero", cur, progress.GoldQuery{Days: 60})
 	tracker.Series = fakeSeries{points: []progress.Point{seriesPoint(-30*day, 100)}, err: errors.New("locked")}
-	got, err := tracker.GoldHistory("Piekasz", cur, progress.GoldQuery{Days: 60})
+	got, err := tracker.GoldHistory("SampleHero", cur, progress.GoldQuery{Days: 60})
 	if err != nil || fixtures.JSON(t, got) != fixtures.JSON(t, want) {
 		t.Errorf("a Series error must leave the file answer: %v %v", got, err)
 	}
@@ -58,7 +58,7 @@ func TestPastSessions(t *testing.T) {
 	older := seriesPoint(-10*day+3600, 1600)
 	older.XP = 700
 	tracker.Series = fakeSeries{points: []progress.Point{seriesPoint(-10*day, 1000), older, seriesPoint(-5*day, 2000)}}
-	past, err := tracker.PastSessions("Piekasz", cur)
+	past, err := tracker.PastSessions("SampleHero", cur)
 	if err != nil || len(past) != 2 {
 		t.Fatalf("past sessions: %+v %v", past, err)
 	}
@@ -68,11 +68,11 @@ func TestPastSessions(t *testing.T) {
 	if past[1].Points != 1 {
 		t.Errorf("a one-point session: %+v", past[1])
 	}
-	sessions, err := tracker.Sessions("Piekasz", cur, 0)
+	sessions, err := tracker.Sessions("SampleHero", cur, 0)
 	if err != nil || len(sessions) != 1 || len(sessions[0].Snapshots) != 2 {
 		t.Errorf("sessions with dumps: %+v %v", sessions, err)
 	}
-	if none, _ := (progress.Tracker{History: tracker.History}).PastSessions("Piekasz", cur); len(none) != 0 {
+	if none, _ := (progress.Tracker{History: tracker.History}).PastSessions("SampleHero", cur); len(none) != 0 {
 		t.Errorf("without Series there are no past sessions: %+v", none)
 	}
 }
@@ -83,7 +83,7 @@ func TestSeriesUnknownNumbers(t *testing.T) {
 	noLevel, noMoney := seriesPoint(-3*3600, 100), seriesPoint(-2*3600, -1)
 	noLevel.Level = -1
 	tracker.Series = fakeSeries{points: []progress.Point{noLevel, noMoney}}
-	out, err := tracker.Pace("Piekasz", cur, progress.PaceQuery{})
+	out, err := tracker.Pace("SampleHero", cur, progress.PaceQuery{})
 	if err != nil || out["snapshotsInHistory"] != 2 || out["levelUps"] != nil {
 		t.Errorf("pace: %v %v", out, err)
 	}
@@ -96,7 +96,7 @@ func TestSeriesXPSourcesCountedFrom(t *testing.T) {
 	older := seriesPoint(-2*3600, 4000)
 	older.Level = 20
 	tracker.Series = fakeSeries{points: []progress.Point{older}}
-	out, err := tracker.Pace("Piekasz", cur, progress.PaceQuery{})
+	out, err := tracker.Pace("SampleHero", cur, progress.PaceQuery{})
 	if err != nil {
 		t.Fatal(err)
 	}

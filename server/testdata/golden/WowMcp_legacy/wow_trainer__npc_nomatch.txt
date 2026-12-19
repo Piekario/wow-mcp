@@ -10,7 +10,7 @@
   "note": "I do not remember the trainer Zzzz. Remembered ones are in the known field; open that trainer's window in game and type /mcp reload.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

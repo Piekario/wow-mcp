@@ -15,7 +15,7 @@ import (
 func goodFacts() Facts {
 	return Facts{
 		ServerVersion: "1.0.0", File: "/x/WowMcp.lua", FileModified: time.Unix(fixtures.ForeverDumpedAt, 0),
-		Account: "ACC", Character: "Piekasz", HistoryDir: "/h", HistoryEntries: 5, GoalsFile: "/g.json",
+		Account: "ACC", Character: "SampleHero", HistoryDir: "/h", HistoryEntries: 5, GoalsFile: "/g.json",
 	}
 }
 

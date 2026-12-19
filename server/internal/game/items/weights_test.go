@@ -51,11 +51,11 @@ func TestNoWeightsMeansNoScore(t *testing.T) {
 
 func TestWeightsFromFileByCharacterThenClass(t *testing.T) {
 	file := memWeights{data: []byte(`{
-		"characters": {"piekasz": {"Attack Power": 1}},
+		"characters": {"samplehero": {"Attack Power": 1}},
 		"classes": {"HUNTER": {"agility": 3}, "MAGE": {"intellect": 1}}}`)}
-	s := fixtures.Forever(t) // name Piekasz, class Hunter
+	s := fixtures.Forever(t) // name SampleHero, class Hunter
 
-	w, src, _, err := ResolveWeights(file, Scoring{Key: "Piekasz-Realm"}, s) // the key does not match, the dump name does
+	w, src, _, err := ResolveWeights(file, Scoring{Key: "SampleHero-Realm"}, s) // the key does not match, the dump name does
 	if err != nil || w["Attack Power"] != 1 || !strings.Contains(src, "character") {
 		t.Errorf("character weights: %v %q %v", w, src, err)
 	}
@@ -107,9 +107,9 @@ func TestNormStat(t *testing.T) {
 }
 
 func TestSharedNameEntryNamesNobody(t *testing.T) {
-	s := fixtures.Forever(t) // name Piekasz, class Hunter
-	const key = "Piekasz-6842-0A1B2C3D"
-	byName := memWeights{data: []byte(`{"characters": {"Piekasz": {"spellPower": 1}}, "classes": {"HUNTER": {"agility": 3}}}`)}
+	s := fixtures.Forever(t) // name SampleHero, class Hunter
+	const key = "SampleHero-6842-0A1B2C3D"
+	byName := memWeights{data: []byte(`{"characters": {"SampleHero": {"spellPower": 1}}, "classes": {"HUNTER": {"agility": 3}}}`)}
 
 	w, src, note, err := ResolveWeights(byName, Scoring{Key: key}, s)
 	if err != nil || w["spellPower"] != 1 || note != "" || !strings.Contains(src, "character") {
@@ -119,16 +119,16 @@ func TestSharedNameEntryNamesNobody(t *testing.T) {
 	if err != nil || w["agility"] != 3 || !strings.Contains(src, "class") {
 		t.Errorf("namesakes fall back to the class: %v %q %v", w, src, err)
 	}
-	if !strings.Contains(note, `"Piekasz"`) || !strings.Contains(note, key) {
+	if !strings.Contains(note, `"SampleHero"`) || !strings.Contains(note, key) {
 		t.Errorf("the note should name the skipped entry and the key to use: %q", note)
 	}
-	for _, entry := range []string{"Piekasz-6842", "piekasz"} {
+	for _, entry := range []string{"SampleHero-6842", "samplehero"} {
 		noClass := memWeights{data: []byte(`{"characters": {"` + entry + `": {"spellPower": 1}}}`)}
 		if w, _, note, _ := ResolveWeights(noClass, Scoring{Key: key, Namesakes: true}, s); w != nil || note == "" {
 			t.Errorf("%s: a shared entry without class weights gives no weights and a note: %v %q", entry, w, note)
 		}
 	}
-	byKey := memWeights{data: []byte(`{"characters": {"piekasz-6842-0a1b2c3d": {"spellPower": 2}, "Piekasz": {"spellPower": 1}}}`)}
+	byKey := memWeights{data: []byte(`{"characters": {"samplehero-6842-0a1b2c3d": {"spellPower": 2}, "SampleHero": {"spellPower": 1}}}`)}
 	if w, _, note, _ := ResolveWeights(byKey, Scoring{Key: key, Namesakes: true}, s); w["spellPower"] != 2 || note != "" {
 		t.Errorf("the full key wins without a note: %v %q", w, note)
 	}

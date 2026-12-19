@@ -12,7 +12,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
   "note": "The dump has no full tree (addon older than 0.4.0). Update the addon and type /mcp reload, then all talents with descriptions and what can be bought now will appear.",
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."

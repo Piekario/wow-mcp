@@ -3,90 +3,123 @@
 # isError: false
 --- content[0] ---
 {
-  "ammo": {
-    "name": "Sharp Arrow",
-    "note": "the ammo did not decrease in the measured stretch of history, so there is nothing to compute a purchase from",
-    "perHour": 0,
-    "sellers": [
-      {
-        "npc": "Quartermaster Lewis",
-        "pack": "50c",
-        "stack": 200,
-        "unitPrice": "0.2 c"
-      }
-    ],
-    "toBuy": 0,
-    "total": 2124
-  },
   "budget": {
     "canAffordAll": true,
-    "leftAfterAll": "3g 68s 97c",
-    "steps": [],
-    "totalCost": "0c"
+    "leftAfterAll": "15s 12c",
+    "steps": [
+      {
+        "cost": "37s 0c",
+        "covered": true,
+        "leftAfter": "15s 12c",
+        "what": "trainer skills"
+      }
+    ],
+    "totalCost": "37s 0c"
   },
-  "level": 22,
-  "money": "3g 68s 97c",
+  "level": 20,
+  "money": "52s 12c",
   "note": "Vendor prices come from remembered windows (vendors) and may be old; the price in the vendor window is per pack (stack), the price of one piece is the pack price divided by its size. The server buys, teaches and repairs nothing.",
   "order": "purchase priority: trainer skills, repair, ammo, food and materials",
   "petFood": {
-    "foodInBags": 30,
+    "foodInBags": 0,
     "foodTypes": [
       "Meat",
       "Fish"
     ],
-    "vendorFood": [
-      {
-        "item": "Refreshing Spring Water",
-        "npc": "Quartermaster Lewis",
-        "pack": "25c",
-        "stack": 5
-      },
-      {
-        "item": "Ice Cold Milk",
-        "npc": "Quartermaster Lewis",
-        "pack": "1s 25c",
-        "stack": 5
-      }
-    ],
-    "vendorFoodNote": "foodInBags is food from bags by item subtype; the server has no table of which food is meat, fish, cheese etc. Match it to the pet's foodTypes by name, and when unsure, say so plainly."
+    "note": "there is no food in the bags that can be given to the pet (subtype Food); a hungry pet loses happiness"
   },
   "planningHours": 2,
   "repair": {
-    "lowest": "Canvas Shoulderpads 100%",
-    "needed": false,
-    "overallPercent": 100
+    "costNote": "no repair quote (no vendor has been opened since the gear was damaged)",
+    "lowest": "Curvewood Dagger 85.7%",
+    "needed": true,
+    "overallPercent": 85.7
   },
   "returnToTown": {
-    "ammo": {
-      "hoursLeft": "no data",
-      "name": "Sharp Arrow",
-      "note": "ammo did not decrease in the measured stretch of history",
-      "total": 2124
-    },
     "bags": {
-      "freeSlots": 14,
+      "freeSlots": 27,
       "gainedSlotsPerHour": 0,
       "hoursUntilFull": "no data",
       "note": "used bag slots did not grow in the measured stretch of history",
-      "totalSlots": 60,
+      "totalSlots": 32,
       "window": "current session"
     },
     "durability": {
-      "lowest": "Canvas Shoulderpads 100%",
-      "overallPercent": 100
+      "lowest": "Curvewood Dagger 85.7%",
+      "overallPercent": 85.7
     },
     "note": "Forecasts rely on the rate from dump history (the same window as wow_progress), so they are approximations; purchases and sales between dumps distort the bag-filling rate.",
+    "returnNow": [
+      "skills to buy from the trainer (2)"
+    ],
     "soonestHours": "no data",
     "trainer": {
-      "note": "no data: no saved trainer offers (open a trainer window in game and run /mcp reload)"
+      "availableNow": [
+        "Disengage Rank 1",
+        "Track Undead"
+      ],
+      "next": {
+        "level": 40,
+        "levelsAway": 20,
+        "skills": [
+          "Volley Rank 1"
+        ],
+        "trainers": [
+          "Einris Brightspear"
+        ]
+      }
     }
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   },
   "trainer": {
-    "note": "No saved trainer offers. Open the class (and profession) trainer window in game, then type /mcp reload."
+    "canAffordAll": true,
+    "offers": [
+      {
+        "capturedAgeMinutes": 30,
+        "capturedAt": "2026-11-15 16:26",
+        "npc": "Einris Brightspear",
+        "services": [
+          {
+            "canAfford": true,
+            "cost": "21s 0c",
+            "levelRequired": 20,
+            "name": "Disengage",
+            "rank": "Rank 1"
+          },
+          {
+            "canAfford": true,
+            "cost": "16s 0c",
+            "levelRequired": 18,
+            "name": "Track Undead"
+          }
+        ],
+        "totalCost": "37s 0c"
+      }
+    ],
+    "toLearn": [
+      {
+        "canAfford": true,
+        "cost": "16s 0c",
+        "levelRequired": 18,
+        "npcs": [
+          "Einris Brightspear"
+        ],
+        "skill": "Track Undead"
+      },
+      {
+        "canAfford": true,
+        "cost": "21s 0c",
+        "levelRequired": 20,
+        "npcs": [
+          "Einris Brightspear"
+        ],
+        "skill": "Disengage Rank 1"
+      }
+    ],
+    "totalCost": "37s 0c"
   }
 }

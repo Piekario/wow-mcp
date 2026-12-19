@@ -247,16 +247,16 @@ func TestSpellGoalBlockersAndKnown(t *testing.T) {
 	svc := snapshot.AsMap(snapshot.AsList(s.Map("trainer")["services"])[0])
 	name := svc["name"].(string)
 	svc["costCopper"], svc["levelRequired"] = int64(999999), int64(40)
-	r := evalOne(t, Goal{Type: Spell, Name: name}, Env{Character: "Piekasz", Snap: s})
+	r := evalOne(t, Goal{Type: Spell, Name: name}, Env{Character: "SampleHero", Snap: s})
 	missing, _ := r["missing"].([]string)
 	if len(missing) != 2 || !strings.Contains(missing[0], "level 40") || !strings.Contains(missing[1], "costs") {
 		t.Errorf("blockers: %v", r["missing"])
 	}
-	known := evalOne(t, Goal{Type: Spell, Name: "aimed shot"}, Env{Character: "Piekasz", Snap: s})
+	known := evalOne(t, Goal{Type: Spell, Name: "aimed shot"}, Env{Character: "SampleHero", Snap: s})
 	if known["done"] != true {
 		t.Errorf("Aimed Shot is in the spellbook: %v", known)
 	}
-	none := evalOne(t, Goal{Type: Spell, Name: "Nonexistent Spell"}, Env{Character: "Piekasz", Snap: s})
+	none := evalOne(t, Goal{Type: Spell, Name: "Nonexistent Spell"}, Env{Character: "SampleHero", Snap: s})
 	if none["done"] != false || none["notes"] == nil {
 		t.Errorf("unknown spell: %v", none)
 	}

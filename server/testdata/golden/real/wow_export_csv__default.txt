@@ -15,6 +15,6 @@
     "ageMinutes": 29,
     "file": "Profiteer.lua",
     "found": true,
-    "modified": "2026-11-15 22:43"
+    "modified": "2026-11-15 16:26"
   }
 }

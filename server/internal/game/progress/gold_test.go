@@ -25,7 +25,7 @@ func goldTracker(t *testing.T, offsets []int64, money []int64) (progress.Tracker
 		delete(s, "played") // time counted from the clock
 		last = s
 		if i < len(offsets)-1 {
-			history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+			history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 		}
 	}
 	return progress.Tracker{History: history}, last
@@ -38,7 +38,7 @@ func TestGoldHistory(t *testing.T) {
 	tracker, cur := goldTracker(t,
 		[]int64{-3 * day, -2 * day, -2*day + 3600, -day, 0},
 		[]int64{1000, 1000, 21000, 4000, 4500})
-	out, err := tracker.GoldHistory("Piekasz", cur, progress.GoldQuery{})
+	out, err := tracker.GoldHistory("SampleHero", cur, progress.GoldQuery{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +64,7 @@ func TestGoldHistory(t *testing.T) {
 
 func TestGoldHistoryWindowAndErrors(t *testing.T) {
 	tracker, cur := goldTracker(t, []int64{-10 * day, -day, 0}, []int64{100, 5000, 6000})
-	out, err := tracker.GoldHistory("Piekasz", cur, progress.GoldQuery{Days: 3})
+	out, err := tracker.GoldHistory("SampleHero", cur, progress.GoldQuery{Days: 3})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -73,14 +73,14 @@ func TestGoldHistoryWindowAndErrors(t *testing.T) {
 		t.Errorf("3-day window: %v", out)
 	}
 	tracker, cur = goldTracker(t, []int64{-10 * day, 0}, []int64{100, 6000})
-	one, _ := tracker.GoldHistory("Piekasz", cur, progress.GoldQuery{Days: 3})
+	one, _ := tracker.GoldHistory("SampleHero", cur, progress.GoldQuery{Days: 3})
 	if one["snapshots"] != 1 || one["note"] == nil || one["days"] != nil {
 		t.Errorf("one dump in the window: %v", one)
 	}
-	if _, err := tracker.GoldHistory("Piekasz", cur, progress.GoldQuery{Days: -2}); err == nil {
+	if _, err := tracker.GoldHistory("SampleHero", cur, progress.GoldQuery{Days: -2}); err == nil {
 		t.Error("negative days should give an error")
 	}
-	if _, err := (progress.Tracker{}).GoldHistory("Piekasz", cur, progress.GoldQuery{}); err == nil {
+	if _, err := (progress.Tracker{}).GoldHistory("SampleHero", cur, progress.GoldQuery{}); err == nil {
 		t.Error("disabled history should give an error")
 	}
 	noTime := snapshot.Snapshot{}
@@ -92,15 +92,15 @@ func TestGoldHistoryWindowAndErrors(t *testing.T) {
 func TestStretches(t *testing.T) {
 	tracker, cur := goldTracker(t, []int64{-5 * day, -3600, 0}, []int64{1, 2, 3})
 	// Without /played the clock time counts.
-	whole, err := tracker.WholeHistory("Piekasz", cur)
+	whole, err := tracker.WholeHistory("SampleHero", cur)
 	if err != nil || len(whole.Snapshots) != 3 || whole.ElapsedSeconds != 5*day || whole.Label != "whole history" {
 		t.Errorf("whole history: %+v %v", whole, err)
 	}
-	session, err := tracker.CurrentSession("Piekasz", cur)
+	session, err := tracker.CurrentSession("SampleHero", cur)
 	if err != nil || len(session.Snapshots) != 2 || session.ElapsedSeconds != 3600 || session.Hours() != 1 {
 		t.Errorf("session: %+v %v", session, err)
 	}
-	if _, err := (progress.Tracker{}).CurrentSession("Piekasz", cur); err == nil {
+	if _, err := (progress.Tracker{}).CurrentSession("SampleHero", cur); err == nil {
 		t.Error("without history there should be an error")
 	}
 	if _, err := tracker.WholeHistory("Nobody", snapshot.Snapshot{}); err == nil {

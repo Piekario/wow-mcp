@@ -114,7 +114,7 @@ func TestRunShareDump(t *testing.T) {
 		t.Fatalf("files in the share directory: %v, returned %q", written, name)
 	}
 	data, _ := os.ReadFile(written[0])
-	if bytes.Contains(data, []byte("Piekasz")) {
+	if bytes.Contains(data, []byte("SampleHero")) {
 		t.Error("the character name is in the shared file")
 	}
 	fixtures.WantAll(t, "--share-dump output", out.String(), written[0], "Removed or replaced:", "Kept:", "Nothing was sent anywhere", sharedump.IssueURL)

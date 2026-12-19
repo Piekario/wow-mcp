@@ -72,9 +72,9 @@
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
-  "text": "# Journal: Piekasz (level 20 Hunter)\n\n## 2026-11-15 14:26 - 2026-11-15 16:26 (2 h)\n- Level: 19 -\u003e 20, XP: 21600\n- Gold: +25s 0c\n- New quests (1): Cave Mushrooms\n- XP by source: kills 360, quests 2300, other 80\n- Zones: Stormwind City\n\n## Records\n- Longest session: 2 h (from 2026-11-15 14:26)\n- Best gold session: +25s 0c (from 2026-11-15 14:26, +12s 50c per hour)\n- Fastest level: 19 in 2 h of play\n",
+  "text": "# Journal: SampleHero (level 20 Hunter)\n\n## 2026-11-15 14:26 - 2026-11-15 16:26 (2 h)\n- Level: 19 -\u003e 20, XP: 21600\n- Gold: +25s 0c\n- New quests (1): Cave Mushrooms\n- XP by source: kills 360, quests 2300, other 80\n- Zones: Stormwind City\n\n## Records\n- Longest session: 2 h (from 2026-11-15 14:26)\n- Best gold session: +25s 0c (from 2026-11-15 14:26, +12s 50c per hour)\n- Fastest level: 19 in 2 h of play\n",
   "totalSessions": 1
 }

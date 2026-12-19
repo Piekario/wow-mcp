@@ -24,7 +24,7 @@ import (
 func TestCharacterDirNameIsOneSafePathElement(t *testing.T) {
 	long := strings.Repeat("Ä", 120) // 240 bytes
 	cases := map[string]string{
-		"Piekasz-Realm":       "Piekasz-Realm", // ordinary keys stay as they are (existing history keeps working)
+		"SampleHero-Realm":       "SampleHero-Realm", // ordinary keys stay as they are (existing history keeps working)
 		"Zoë-Ångström":        "Zoë-Ångström",
 		"":                    "_",
 		".":                   "_",

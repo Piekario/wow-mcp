@@ -1,5 +1,5 @@
 # tool wow_talents variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {
@@ -119,7 +119,7 @@
   "note": "No free talent points (unspent = 0), so canBuyNow is empty. The canPurchase flag from the game only reflects the tree requirements, not free points. 3 of 6 talents have no description. Assumption: the game provides descriptions only after the talent window is opened, so open it in game, type /mcp reload and ask again. Do not judge a talent by its name alone without a description.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "source": "traits",

@@ -1,5 +1,5 @@
 # tool wow_quest_rewards variant=all_args
-# args: {"character":"Piekasz","quest":"Cave","weights":{"agility":2}}
+# args: {"character":"SampleHero","quest":"Cave","weights":{"agility":2}}
 # isError: false
 --- content[0] ---
 {
@@ -67,7 +67,7 @@
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

@@ -1,12 +1,12 @@
 # tool wow_goal_set variant=named_with_note
-# args: {"character":"Piekasz","note":"alt","target":30,"type":"level"}
+# args: {"character":"SampleHero","note":"alt","target":30,"type":"level"}
 # isError: false
 --- content[0] ---
 {
   "added": {
     "id": "g8",
     "type": "level",
-    "character": "Piekasz",
+    "character": "SampleHero",
     "target": 30,
     "note": "alt"
   },

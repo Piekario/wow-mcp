@@ -15,7 +15,7 @@ import (
 	"wowmcp/internal/storage"
 )
 
-const realChar = "Piekasz"
+const realChar = "SampleHero"
 
 func setItemCount(s snapshot.Snapshot, name string, n int64) {
 	for _, bag := range s.Bags() {

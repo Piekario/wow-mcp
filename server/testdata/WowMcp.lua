@@ -3,7 +3,7 @@ WowMcpDB = {
 ["beasts"] = {
 },
 ["characters"] = {
-["Piekasz"] = {
+["SampleHero"] = {
 ["achievements"] = {
 ["categories"] = {
 {
@@ -436,7 +436,7 @@ WowMcpDB = {
 ["locale"] = "enUS",
 ["mapID"] = 1453,
 ["moneyCopper"] = 5212,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["race"] = "Night Elf",
 ["raceToken"] = "NightElf",
 ["restedXp"] = 4000,
@@ -654,7 +654,7 @@ WowMcpDB = {
 ["class"] = "Hunter",
 ["classToken"] = "HUNTER",
 ["level"] = 20,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["online"] = true,
 ["race"] = "Night Elf",
 ["role"] = "DAMAGER",
@@ -1203,7 +1203,7 @@ WowMcpDB = {
 },
 },
 },
-["last"] = "Piekasz",
+["last"] = "SampleHero",
 ["schema"] = 2,
 ["settings"] = {
 ["disabledSections"] = {

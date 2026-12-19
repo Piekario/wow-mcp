@@ -28,7 +28,7 @@ func TestAutoShareSendsOnceThenWaits(t *testing.T) {
 	dir := t.TempDir()
 	sender := &countingSender{}
 	cfg := Config{Version: "test", Shares: storage.ShareDir{Dir: dir}, Sender: sender}
-	db := &snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz-6842": fixtures.Forever(t)}}
+	db := &snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero-6842": fixtures.Forever(t)}}
 	now := time.Unix(1_800_000_000, 0)
 
 	for i, at := range []time.Time{now, now.Add(time.Hour), now.Add(8 * 24 * time.Hour)} {

@@ -6,7 +6,7 @@
   "count": 3,
   "matches": [
     {
-      "character": "Piekasz",
+      "character": "SampleHero",
       "container": "Backpack",
       "count": 14,
       "id": 2589,
@@ -14,7 +14,7 @@
       "where": "bags"
     },
     {
-      "character": "Piekasz",
+      "character": "SampleHero",
       "container": "Bank",
       "count": 20,
       "id": 2589,
@@ -23,9 +23,9 @@
       "where": "bank"
     },
     {
-      "character": "Piekasz",
+      "character": "SampleHero",
       "count": 20,
-      "from": "Altpiekasz",
+      "from": "Altsamplehero",
       "id": 2589,
       "name": "Linen Cloth",
       "subject": "mats",
@@ -35,7 +35,7 @@
   "query": "2589",
   "searched": {
     "characters": [
-      "Piekasz"
+      "SampleHero"
     ],
     "where": "bags, equipment, bank (state from the last visit) and mail (state from the last time the mailbox was opened)"
   },

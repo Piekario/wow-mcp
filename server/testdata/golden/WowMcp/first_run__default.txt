@@ -6,7 +6,7 @@ This is the player's first encounter with this server, or a new character. Brief
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
@@ -21,7 +21,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   "character": {
     "class": "Hunter",
     "level": 20,
-    "name": "Piekasz",
+    "name": "SampleHero",
     "race": "Night Elf",
     "zone": "Stormwind City"
   },
@@ -63,7 +63,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "windows": [

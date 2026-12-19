@@ -103,7 +103,7 @@ func TestMiddlewareCapsResourceReads(t *testing.T) {
 	read := func(limitKB int) string {
 		t.Helper()
 		cs := connectSession(t, Config{Name: "wow-mcp", Version: "test", Snapshots: &storage.Store{File: dump}, Freshness: fixtures.At(0), MaxResponseKB: limitKB})
-		res, err := cs.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: resourceURI("Piekasz", "bags")})
+		res, err := cs.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: resourceURI("SampleHero", "bags")})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -125,8 +125,8 @@ func TestResourceURIsReadOnlySections(t *testing.T) {
 	writeDump(t, dump, fixtures.Forever(t))
 	cs := connectSession(t, Config{Name: "wow-mcp", Version: "test", Snapshots: &storage.Store{File: dump}, Freshness: fixtures.At(0)})
 	for _, uri := range []string{
-		"wow://Piekasz/dumpedAt", "wow://Piekasz/errors", "wow://Piekasz/..%2F..%2Fgoals.json", "wow://..%2F..%2Fetc/passwd",
-		"wow://Piekasz/%2E%2E", "file:///etc/passwd", "wow://Piekasz/bags/items",
+		"wow://SampleHero/dumpedAt", "wow://SampleHero/errors", "wow://SampleHero/..%2F..%2Fgoals.json", "wow://..%2F..%2Fetc/passwd",
+		"wow://SampleHero/%2E%2E", "file:///etc/passwd", "wow://SampleHero/bags/items",
 	} {
 		if res, err := cs.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: uri}); err == nil {
 			t.Errorf("%s: expected an error, got %.200v", uri, res.Contents[0].Text)

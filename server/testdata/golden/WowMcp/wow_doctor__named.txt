@@ -1,5 +1,5 @@
 # tool wow_doctor variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {
@@ -70,7 +70,7 @@
     {
       "check": "history",
       "status": "ok",
-      "detail": "<HISTORY> is writable; 3 usable snapshot(s) of Piekasz.",
+      "detail": "<HISTORY> is writable; 3 usable snapshot(s) of SampleHero.",
       "fix": ""
     },
     {

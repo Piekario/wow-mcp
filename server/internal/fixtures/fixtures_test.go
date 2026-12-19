@@ -10,7 +10,7 @@ import (
 
 // The testdata path must work from any package, and the clock must be fixed.
 func TestFixtures(t *testing.T) {
-	if Forever(t).Character()["name"] != "Piekasz" || Modern(t).Character()["name"] != "Piekasz" {
+	if Forever(t).Character()["name"] != "SampleHero" || Modern(t).Character()["name"] != "SampleHero" {
 		t.Error("bad test data")
 	}
 	if got := At(time.Hour).Now(); got.Unix() != ForeverDumpedAt+3600 {

@@ -1,5 +1,5 @@
 # tool wow_alt_mail variant=from
-# args: {"from":"Piekasz"}
+# args: {"from":"SampleHero"}
 # isError: false
 --- content[0] ---
 {

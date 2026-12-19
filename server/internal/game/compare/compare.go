@@ -19,7 +19,7 @@ type Query struct {
 }
 
 // Resolve picks two different characters: empty a = the most recently dumped, empty b = the only other character.
-// A name can be the full key ("Piekasz-Realm"), a name without the realm or an unambiguous prefix, case-insensitive.
+// A name can be the full key ("SampleHero-Realm"), a name without the realm or an unambiguous prefix, case-insensitive.
 func Resolve(db *snapshot.Database, q Query) (a, b string, err error) {
 	if db == nil || len(db.Characters) == 0 {
 		return "", "", fmt.Errorf("no characters in the dump. %s", snapshot.AltsHint)

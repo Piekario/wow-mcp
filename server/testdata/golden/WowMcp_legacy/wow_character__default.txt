@@ -16,7 +16,7 @@
     "level": 20,
     "locale": "enUS",
     "moneyCopper": 5212,
-    "name": "Piekasz",
+    "name": "SampleHero",
     "race": "Night Elf",
     "raceToken": "NightElf",
     "restedXp": 4000,
@@ -42,7 +42,7 @@
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "stats": [],

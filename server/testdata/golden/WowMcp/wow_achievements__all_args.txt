@@ -1,5 +1,5 @@
 # tool wow_achievements variant=all_args
-# args: {"category":"Exploration","character":"Piekasz","limit":1,"query":"Explore","view":"closest"}
+# args: {"category":"Exploration","character":"SampleHero","limit":1,"query":"Explore","view":"closest"}
 # isError: false
 --- content[0] ---
 {
@@ -31,7 +31,7 @@
   "shown": 1,
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "total": 9,
