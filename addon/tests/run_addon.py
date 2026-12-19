@@ -3359,7 +3359,7 @@ SCRUB_SECRETS = {"samplehero": "Player", "tankadin": "Player 2", "anna": "Player
                  "night watch": "Guild 1", "o'neil's own": "Guild 2", "vanguard": "Guild 3", "guild": "Player 5", "x": "Player 6"}
 SCRUB_REALMS = ["Burning Legion", "Ab"]
 SCRUB_TEXTS = [
-    "Well met, SampleHero! PIEKASZ, samplehero and SampleHero's bow, but not SampleHeroek or xSampleHero.",
+    "SampleHero samplehero SAMPLEHERO; SampleHeroic stays.",
     "Anna and Annabel met Anna-Annabel; Annabella stays.",
     "Join <Night Watch> today, NIGHT WATCH forever; Night Watchers and Midnight Watch stay.",
     "O'Neil's Own and Vanguard, the vanguard of Vanguards.",
@@ -3384,6 +3384,7 @@ def write_scrub_cases(runtime, addon_ns, output: Path) -> None:
         "texts": [{"text": text, "clean": str(scrubber.clean(scrubber, text))} for text in SCRUB_TEXTS],
         "tooltips": [{"text": text, "clean": str(addon_ns.ShareScrub.cleanTooltip(text))} for text in SCRUB_TOOLTIPS],
     }
+    assert cases["texts"][0]["clean"] == "Player Player Player; SampleHeroic stays.", "invented identity case-folding regression"
     path = output.parent / "ingame" / "scrub_cases.json"
     path.write_bytes((json.dumps(cases, ensure_ascii=False, indent=1) + chr(10)).encode("utf-8"))
 

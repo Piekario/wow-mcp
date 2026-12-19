@@ -39,7 +39,7 @@ func TestHistoricalAndSharedFixturesHaveSyntheticSources(t *testing.T) {
 	if err != nil {
 		t.Fatal("Python 3 is required to verify synthetic fixture provenance")
 	}
-	for _, script := range []string{"build_historical_fixtures.py", "build_shared_fixtures.py"} {
+	for _, script := range []string{"build_historical_fixtures.py", "build_shared_fixtures.py", "check_scrub_fixture.py"} {
 		cmd := exec.Command(py, filepath.Join("..", "addon", "tests", script), "--check")
 		if err := cmd.Run(); err != nil {
 			t.Errorf("synthetic fixture regeneration check failed for %s: %v", script, err)

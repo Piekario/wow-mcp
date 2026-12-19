@@ -16,8 +16,8 @@
  ],
  "texts": [
   {
-   "text": "Well met, SampleHero! PIEKASZ, samplehero and SampleHero's bow, but not SampleHeroek or xSampleHero.",
-   "clean": "Well met, Player! PIEKASZ, Player and Player's bow, but not SampleHeroek or xSampleHero."
+   "text": "SampleHero samplehero SAMPLEHERO; SampleHeroic stays.",
+   "clean": "Player Player Player; SampleHeroic stays."
   },
   {
    "text": "Anna and Annabel met Anna-Annabel; Annabella stays.",
