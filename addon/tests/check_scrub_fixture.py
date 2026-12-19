@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def check():
     wanted = {"SCRUB_SECRETS", "SCRUB_REALMS", "SCRUB_TEXTS", "SCRUB_TOOLTIPS"}
-    source = ast.parse((ROOT / "addon/tests/run_addon.py").read_text())
+    source = ast.parse((ROOT / "addon/tests/run_addon.py").read_text(encoding="utf-8"))
     inputs = {}
     for node in source.body:
         if isinstance(node, ast.Assign):
@@ -23,7 +23,7 @@ def check():
                 if isinstance(target, ast.Name) and target.id in wanted:
                     inputs[target.id] = ast.literal_eval(node.value)
     assert set(inputs) == wanted, "scrub inputs must remain explicit literals"
-    fixture = json.loads((ROOT / "server/testdata/ingame/scrub_cases.json").read_text())
+    fixture = json.loads((ROOT / "server/testdata/ingame/scrub_cases.json").read_text(encoding="utf-8"))
     assert fixture["secrets"] == inputs["SCRUB_SECRETS"], "scrub secrets provenance differs"
     assert fixture["realms"] == inputs["SCRUB_REALMS"], "scrub realms provenance differs"
     for key, name in [("texts", "SCRUB_TEXTS"), ("tooltips", "SCRUB_TOOLTIPS")]:
