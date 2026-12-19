@@ -11,21 +11,28 @@ import json,os,subprocess,sys
 from pathlib import Path
 args=sys.argv[1:]; s=' '.join(args)
 if 'users/' in s: print(os.environ['OWNER_TYPE'])
-elif 'projectV2' in s: print(json.dumps({'data':{'user' if os.environ['OWNER_TYPE']=='User' else 'organization':{'projectV2':{'id':'P','number':5,'owner':{'login':os.environ.get('PROJECT_LOGIN','owner')},'fields':{'nodes':[{'id':'F','name':'Status','options':[{'id':'D','name':'Deployed'}]}]}}}}}))
+elif 'projectV2(number:' in s: print(json.dumps({'data':{'user' if os.environ['OWNER_TYPE']=='User' else 'organization':{'projectV2':{'id':'P','number':5,'owner':{'login':os.environ.get('PROJECT_LOGIN','owner')},'fields':{'nodes':[{'id':'F','name':'Status','options':[{'id':'D','name':'Deployed'}]}]}}}}}))
 elif 'viewer' in s: print(os.environ['VIEWER'])
-elif 'item-list' in s:
-    subprocess.run(['jq','-r',args[args.index('--jq')+1]],input=Path(os.environ['ITEMS']).read_text(),text=True,check=True)
-elif args[:2]==['pr','view']:
-    value={'1':'included','2':'excluded','3':''}[args[2]]
+elif 'items(first:' in s:
+    rows=json.loads(Path(os.environ['ITEMS']).read_text())['items']
+    more=False
+    if os.environ.get('PAGINATE')=='true':
+        more='cursor=next' not in args
+        rows=rows[:1] if more else rows[1:]
+    nodes=[{'id':i['id'],'fieldValueByName':{'name':i['status']},'content':{'__typename':i['content']['type'],'number':i['content']['number'],'repository':{'nameWithOwner':i['content']['repository']}}} for i in rows]
+    print(json.dumps({'data':{'node':{'items':{'nodes':nodes,'pageInfo':{'hasNextPage':more,'endCursor':'next'}}}}}))
+elif any('/pulls/' in a for a in args):
+    number=next(a for a in args if '/pulls/' in a).rsplit('/',1)[1]
+    value={'1':'included','2':'excluded','3':''}[number]
     if value: print(value)
-elif args[:2]==['issue','view']:
-    refs={'10':[1],'11':[2],'12':[3],'13':[2,1],'14':[]}[args[2]]
-    for number in refs: print(number)
-elif 'item-edit' in s:
-    assert args[args.index('--project-id')+1]=='P'
-    assert args[args.index('--field-id')+1]=='F'
-    assert args[args.index('--single-select-option-id')+1]=='D'
-    with open(os.environ['EDITS'],'a') as f: f.write(args[args.index('--id')+1]+'\\n')
+elif 'closedByPullRequestsReferences' in s:
+    number=next(a for a in args if a.startswith('number=')).split('=')[1]
+    refs={'10':[1],'11':[2],'12':[3],'13':[2,1],'14':[]}[number]
+    nodes=[{'repository':{'nameWithOwner':'Piekario/wow-mcp'},'mergeCommit':{'oid':{1:'included',2:'excluded',3:None}[n]}} for n in refs]
+    print(json.dumps({'data':{'repository':{'issue':{'closedByPullRequestsReferences':{'nodes':nodes,'pageInfo':{'hasNextPage':False}}}}}}))
+elif 'updateProjectV2ItemFieldValue' in s:
+    assert 'project=P' in args and 'field=F' in args and 'option=D' in args
+    with open(os.environ['EDITS'],'a') as f: f.write(next(a for a in args if a.startswith('item=')).split('=',1)[1]+'\\n')
 else: sys.exit('unexpected gh invocation: '+s)
 '''
 FAKE_GIT = '''#!/usr/bin/env python3
@@ -42,7 +49,7 @@ def item(id, number=1, status='Done', repo='Piekario/wow-mcp', kind='PullRequest
 
 
 class ProjectTests(unittest.TestCase):
-    def run_case(self, kind='User', viewer='owner', tag='v1.0.0', items=None, login='owner'):
+    def run_case(self, kind='User', viewer='owner', tag='v1.0.0', items=None, login='owner', paginate=False):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d)
             (p/'gh').write_text(FAKE_GH)
@@ -53,7 +60,7 @@ class ProjectTests(unittest.TestCase):
             env = {k: v for k, v in os.environ.items() if not k.startswith('BASH_FUNC_') and k != 'BASH_ENV'}
             env.update(PATH=d+':'+os.environ['PATH'], PROJECT_OWNER='owner', PROJECT_NUMBER='5',
                        GITHUB_REPOSITORY='Piekario/wow-mcp', OWNER_TYPE=kind, VIEWER=viewer,
-                       ITEMS=str(p/'items.json'), EDITS=str(p/'edits'), PROJECT_LOGIN=login)
+                       ITEMS=str(p/'items.json'), EDITS=str(p/'edits'), PROJECT_LOGIN=login, PAGINATE='true' if paginate else 'false')
             result = subprocess.run(['bash', str(SCRIPT), tag], env=env, capture_output=True, text=True)
             edits = (p/'edits').read_text().splitlines() if (p/'edits').exists() else []
             return result, edits
@@ -93,6 +100,9 @@ class ProjectTests(unittest.TestCase):
             item('included-issue', 10, kind='Issue'), item('excluded-issue', 11, kind='Issue'),
             item('unmerged-issue', 12, kind='Issue'), item('mixed-issue', 13, kind='Issue'),
             item('no-closing-pr', 14, kind='Issue')])
+
+    def test_pagination(self):
+        self.assert_case(['first','second'], items=[item('first'),item('second')], paginate=True)
 
     def test_exclusions_do_not_edit(self):
         self.assert_case([], items=[item('foreign', repo='other/repo'), item('todo', status='Todo'),
