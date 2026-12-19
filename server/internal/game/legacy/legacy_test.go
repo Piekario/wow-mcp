@@ -266,7 +266,7 @@ func TestChallengesFromAddonWinOverRewardText(t *testing.T) {
 
 // The challenges are found by achievement ID, so a client in another language lists the same ones as English.
 func TestChallengesByIDInEveryLanguage(t *testing.T) {
-	for _, file := range []string{"wow-mcp-dump-paladin-36-enUS.json", "wow-mcp-dump-mage-36-esES.json", "wow-mcp-dump-rogue-10-frFR.json"} {
+	for _, file := range []string{"synthetic-paladin-enUS-addon0231.json", "synthetic-mage-esES-addon0231.json", "synthetic-rogue-frFR-addon0231.json"} {
 		s := fixtures.Shared(t, "shared/"+file)
 		s["legacy"] = map[string]any{"configs": []any{}, "challenges": map[string]any{"matchedBy": "none matched", "list": []any{}}}
 		c := Analyse(s, Query{}).Challenges

@@ -8,12 +8,12 @@ This is the player's first encounter with this server, or a new character. Brief
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
   "addon": {
-    "addonVersion": "0.23.1",
+    "addonVersion": "0.23.2",
     "disabledNote": "Sections disabled in the addon: macros (wow_section). Tools that use them have no fresh data; enable a section in game with the command \"/mcp on section_name\" and run /mcp reload.",
     "disabledSections": [
       "macros"
@@ -23,11 +23,11 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   "character": {
     "class": "Hunter",
     "level": 20,
-    "name": "Piekasz",
+    "name": "SampleHero",
     "race": "Night Elf",
     "zone": "Stormwind City"
   },
-  "expectedAddonVersion": "0.23.1",
+  "expectedAddonVersion": "0.23.2",
   "sectionsInSnapshot": [
     "achievements",
     "actionBars",
@@ -65,7 +65,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   ],
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."

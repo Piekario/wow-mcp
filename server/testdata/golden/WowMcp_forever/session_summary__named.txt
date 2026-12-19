@@ -1,12 +1,12 @@
 # prompt session_summary variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # description: A summary of the last game session: XP and gold gained, pace per hour, quests turned in, new items and spells, time to level. Combines wow_progress and wow_changes since the start of the session.
 --- message[0] role=user ---
 Summarize the last game session in a few sentences: what was achieved (XP, level-ups, gold, quests turned in, new items and spells), what the pace per hour was and how much is left to the next level. End with one piece of advice for the next session.
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
@@ -70,7 +70,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
     "to": "2026-11-15 16:26"
   },
   "character": {
-    "addonVersion": "0.23.1",
+    "addonVersion": "0.23.2",
     "bindLocation": "Auberdine",
     "class": "Hunter",
     "classToken": "HUNTER",
@@ -83,7 +83,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
     "mapID": 1453,
     "maxQuests": 20,
     "moneyCopper": 5212,
-    "name": "Piekasz",
+    "name": "SampleHero",
     "questGreenRange": 9,
     "race": "Night Elf",
     "raceToken": "NightElf",
@@ -155,7 +155,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

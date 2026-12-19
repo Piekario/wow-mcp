@@ -117,7 +117,7 @@ func TestDedeReagentCategoriesMatchEnglish(t *testing.T) {
 		map[string]any{"type": "Reagenz", "subType": "Reagenz", "classID": int64(5), "subclassID": int64(0)})
 	counts := func(s snapshot.Snapshot) map[string]int {
 		out := map[string]int{}
-		for _, raw := range snapshot.AsList(reagents.View("Piekasz", s, progress.Tracker{})["categories"]) {
+		for _, raw := range snapshot.AsList(reagents.View("SampleHero", s, progress.Tracker{})["categories"]) {
 			c := snapshot.AsMap(raw)
 			out[fmt.Sprint(c["category"])] = len(snapshot.AsList(c["items"]))
 		}

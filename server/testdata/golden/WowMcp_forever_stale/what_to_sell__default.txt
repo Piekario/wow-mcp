@@ -8,7 +8,7 @@ Propose what to sell to a vendor and what to keep. Keep items needed for quests 
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
@@ -359,7 +359,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   ],
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."

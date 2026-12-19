@@ -112,7 +112,7 @@ func TestFindOnAccount(t *testing.T) {
 	c := snapshot.AsMap(alt["character"])
 	c["level"], c["moneyCopper"], c["class"] = int64(12), int64(10000), "Mage"
 	alt["mail"] = nil
-	db := &snapshot.Database{Last: "Piekasz", Characters: map[string]snapshot.Snapshot{"Piekasz": main, "Altpiekasz": alt}}
+	db := &snapshot.Database{Last: "SampleHero", Characters: map[string]snapshot.Snapshot{"SampleHero": main, "Altsamplehero": alt}}
 
 	found, err := FindOnAccount(db, FindQuery{Item: "linen"}, fresh)
 	if err != nil {
@@ -122,8 +122,8 @@ func TestFindOnAccount(t *testing.T) {
 	if found["total"] != int64(88) {
 		t.Errorf("Linen Cloth total: %s", fixtures.JSON(t, found))
 	}
-	fixtures.WantAll(t, "search", fixtures.JSON(t, found), `"where":"mail"`, `"where":"bank"`, `"character":"Altpiekasz"`)
-	if f, _ := FindOnAccount(db, FindQuery{Item: "2515", Character: "Piekasz"}, fresh); !strings.Contains(fixtures.JSON(t, f), `"slot":"ammo"`) {
+	fixtures.WantAll(t, "search", fixtures.JSON(t, found), `"where":"mail"`, `"where":"bank"`, `"character":"Altsamplehero"`)
+	if f, _ := FindOnAccount(db, FindQuery{Item: "2515", Character: "SampleHero"}, fresh); !strings.Contains(fixtures.JSON(t, f), `"slot":"ammo"`) {
 		t.Errorf("ammo by ID: %s", fixtures.JSON(t, f))
 	}
 	if _, err := FindOnAccount(db, FindQuery{Item: "x", Character: "Nobody"}, fresh); err == nil {

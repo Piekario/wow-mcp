@@ -17,8 +17,8 @@ import (
 )
 
 func TestParseResourceURI(t *testing.T) {
-	c, s, ok := parseResourceURI(resourceURI("Piekasz-Realm", "bags"))
-	if !ok || c != "Piekasz-Realm" || s != "bags" {
+	c, s, ok := parseResourceURI(resourceURI("SampleHero-Realm", "bags"))
+	if !ok || c != "SampleHero-Realm" || s != "bags" {
 		t.Errorf("round trip: %q %q %v", c, s, ok)
 	}
 	if c, _, ok := parseResourceURI("wow://Zoë%20Ångström/bags"); !ok || c != "Zoë Ångström" {

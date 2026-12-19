@@ -1,0 +1,91 @@
+{
+  "format": "wow-mcp-shared-dump",
+  "formatVersion": 1,
+  "character": {
+    "class": "Hunter",
+    "race": "Night Elf",
+    "faction": "Alliance",
+    "level": 23,
+    "clientVersion": "1.60.1",
+    "clientBuild": "70938",
+    "addonVersion": "0.11.0",
+    "locale": "enUS"
+  },
+  "report": {
+    "sections": [
+      "character",
+      "equipment",
+      "professions",
+      "talents"
+    ]
+  },
+  "snapshot": {
+    "addonVersion": "0.11.0",
+    "character": {
+      "class": "Hunter",
+      "classToken": "HUNTER",
+      "race": "Night Elf",
+      "raceToken": "NightElf",
+      "faction": "Alliance",
+      "level": 23,
+      "clientVersion": "1.60.1",
+      "clientBuild": "70938",
+      "addonVersion": "0.11.0",
+      "locale": "enUS"
+    },
+    "dumpedAt": 1700000000,
+    "equipment": [
+      {
+        "slot": "shoulder",
+        "name": "Patched Leather Shoulderpads",
+        "quality": 0,
+        "itemLevel": 20
+      }
+    ],
+    "professions": [
+      {
+        "name": "Mining",
+        "rank": 60,
+        "maxRank": 150
+      },
+      {
+        "name": "Skinning",
+        "rank": 75,
+        "maxRank": 75
+      },
+      {
+        "name": "Fishing",
+        "rank": 1,
+        "maxRank": 75
+      },
+      {
+        "name": "Cooking",
+        "rank": 10,
+        "maxRank": 75
+      },
+      {
+        "name": "First Aid",
+        "rank": 50,
+        "maxRank": 75
+      }
+    ],
+    "talents": {
+      "trees": [
+        {
+          "name": "Beast Mastery",
+          "points": 14
+        },
+        {
+          "name": "Marksmanship",
+          "points": 0
+        },
+        {
+          "name": "Survival",
+          "points": 0
+        }
+      ]
+    }
+  },
+  "source": "addon 0.11.0",
+  "serverVersion": "0.20.0"
+}

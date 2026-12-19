@@ -6,7 +6,7 @@
   "added": {
     "id": "g7",
     "type": "item",
-    "character": "Piekasz",
+    "character": "SampleHero",
     "target": 1500,
     "item": "Sharp Arrow"
   },

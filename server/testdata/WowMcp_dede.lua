@@ -46,7 +46,7 @@ WowMcpDB = {
 },
 },
 ["characters"] = {
-["Piekasz"] = {
+["SampleHero"] = {
 ["achievements"] = {
 ["categories"] = {
 {
@@ -350,7 +350,7 @@ WowMcpDB = {
 ["slot"] = 13,
 }, -- [3]
 },
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["auctions"] = {
 ["capturedAt"] = 1794760000,
 ["lastVisitAt"] = 1794760000,
@@ -886,7 +886,7 @@ WowMcpDB = {
 ["npc"] = "Einris Brightspear",
 },
 ["character"] = {
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["bindLocation"] = "Auberdine",
 ["class"] = "Jäger",
 ["classToken"] = "HUNTER",
@@ -899,7 +899,7 @@ WowMcpDB = {
 ["mapID"] = 1453,
 ["maxQuests"] = 20,
 ["moneyCopper"] = 5212,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["questGreenRange"] = 9,
 ["race"] = "Nachtelf",
 ["raceToken"] = "NightElf",
@@ -1313,7 +1313,7 @@ WowMcpDB = {
 ["healthMax"] = 780,
 ["inRange"] = false,
 ["level"] = 20,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["online"] = true,
 ["powerMax"] = 1050,
 ["race"] = "Nachtelf",
@@ -1989,7 +1989,7 @@ true, -- [1]
 ["quality"] = 1,
 }, -- [1]
 },
-["sender"] = "Altpiekasz",
+["sender"] = "Altsamplehero",
 ["subject"] = "mats",
 }, -- [2]
 },
@@ -3193,7 +3193,7 @@ true, -- [1]
 ["money"] = 1500,
 ["xp"] = 1150,
 },
-["text"] = "Well done, Piekasz.",
+["text"] = "Well done, SampleHero.",
 ["title"] = "Red Leather Bandanas",
 },
 ["quests"] = {
@@ -4167,7 +4167,7 @@ true, -- [1]
 },
 },
 },
-["last"] = "Piekasz",
+["last"] = "SampleHero",
 ["schema"] = 2,
 ["settings"] = {
 ["minimapAngle"] = 90,

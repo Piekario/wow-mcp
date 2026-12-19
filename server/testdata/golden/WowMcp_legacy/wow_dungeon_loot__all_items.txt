@@ -8,7 +8,7 @@
   "note": "The dump has no dungeon loot yet. If /mcp loot says the client does not give addons the Encounter Journal, type /mcp probe so the probe section shows which journal functions the client has. The server has no drop tables of its own and does not guess them: dungeon loot comes only from the game's Encounter Journal.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

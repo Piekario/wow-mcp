@@ -21,14 +21,14 @@
       "items": [
         "Linen Cloth x20"
       ],
-      "sender": "Altpiekasz",
+      "sender": "Altsamplehero",
       "subject": "mats",
       "unread": true
     }
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "totalMoney": "54s 0c"

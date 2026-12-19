@@ -8,7 +8,7 @@
   "removed": {
     "id": "g2",
     "type": "gold",
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
+    "character": "SampleHero",
     "target": 100000
   }
 }

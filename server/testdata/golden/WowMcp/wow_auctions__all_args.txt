@@ -1,5 +1,5 @@
 # tool wow_auctions variant=all_args
-# args: {"character":"Piekasz","mine":true,"query":"a"}
+# args: {"character":"SampleHero","mine":true,"query":"a"}
 # isError: false
 --- content[0] ---
 {
@@ -49,7 +49,7 @@
   "sellOnAHSummary": "Listing the items with advice=auction: about 98c after the cut instead of 0c from a vendor.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

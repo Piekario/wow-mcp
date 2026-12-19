@@ -69,7 +69,7 @@ func history(t *testing.T, steps ...step) (progress.Tracker, snapshot.Snapshot) 
 	for i, st := range steps {
 		cur = build(t, st)
 		if i < len(steps)-1 {
-			if err := h.Save("Piekasz", cur); err != nil {
+			if err := h.Save("SampleHero", cur); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -92,7 +92,7 @@ func threeSessions(t *testing.T) (progress.Tracker, snapshot.Snapshot) {
 
 func TestSessionsDescribed(t *testing.T) {
 	tr, cur := threeSessions(t)
-	out, err := journal.View("Piekasz", cur, tr, journal.Query{})
+	out, err := journal.View("SampleHero", cur, tr, journal.Query{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -118,7 +118,7 @@ func TestSessionsDescribed(t *testing.T) {
 
 func TestSessionLimit(t *testing.T) {
 	tr, cur := threeSessions(t)
-	out, err := journal.View("Piekasz", cur, tr, journal.Query{Sessions: 1})
+	out, err := journal.View("SampleHero", cur, tr, journal.Query{Sessions: 1})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -126,18 +126,18 @@ func TestSessionLimit(t *testing.T) {
 		t.Errorf("sessions=1: %v", out)
 	}
 	for _, bad := range []int{-1, 51} {
-		if _, err := journal.View("Piekasz", cur, tr, journal.Query{Sessions: bad}); err == nil {
+		if _, err := journal.View("SampleHero", cur, tr, journal.Query{Sessions: bad}); err == nil {
 			t.Errorf("sessions=%d should be an error", bad)
 		}
 	}
-	if _, err := journal.View("Piekasz", cur, progress.Tracker{}, journal.Query{}); err == nil {
+	if _, err := journal.View("SampleHero", cur, progress.Tracker{}, journal.Query{}); err == nil {
 		t.Error("without history there should be an error")
 	}
 }
 
 func TestRecords(t *testing.T) {
 	tr, cur := threeSessions(t)
-	out, _ := journal.View("Piekasz", cur, tr, journal.Query{})
+	out, _ := journal.View("SampleHero", cur, tr, journal.Query{})
 	rec := out["records"].(map[string]any)
 	if longest := rec["longestSession"].(map[string]any); longest["duration"] != "2 h" {
 		t.Errorf("longestSession: %v", longest)
@@ -155,17 +155,17 @@ func TestRecords(t *testing.T) {
 
 func TestMarkdown(t *testing.T) {
 	tr, cur := threeSessions(t)
-	out, _ := journal.View("Piekasz", cur, tr, journal.Query{Markdown: true, Sessions: 2})
+	out, _ := journal.View("SampleHero", cur, tr, journal.Query{Markdown: true, Sessions: 2})
 	text, _ := out["text"].(string)
-	fixtures.WantAll(t, "markdown", text, "# Journal: Piekasz", "## ", "- Level: 19 -> 20", "- Deaths: 2 (Wetlands)", "Blue Sword x1 (Rare)", "## Records")
-	if plain, _ := journal.View("Piekasz", cur, tr, journal.Query{}); plain["text"] != nil {
+	fixtures.WantAll(t, "markdown", text, "# Journal: SampleHero", "## ", "- Level: 19 -> 20", "- Deaths: 2 (Wetlands)", "Blue Sword x1 (Rare)", "## Records")
+	if plain, _ := journal.View("SampleHero", cur, tr, journal.Query{}); plain["text"] != nil {
 		t.Error("without markdown=true there is no text field")
 	}
 }
 
 func TestSingleSnapshotSession(t *testing.T) {
 	tr, cur := history(t, step{at: t0, played: 100, levelSecs: 10, level: 20, xp: 1, money: 5, zone: "Darkshore"})
-	out, err := journal.View("Piekasz", cur, tr, journal.Query{})
+	out, err := journal.View("SampleHero", cur, tr, journal.Query{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -186,7 +186,7 @@ func TestLootInSession(t *testing.T) {
 		step{at: t0 - day + 7200, played: 107200, level: 19, xp: 3000, money: 3000, zone: "Darkshore",
 			loot: []any{map[string]any{"name": "Linen Cloth", "count": int64(3), "quality": int64(1)}, map[string]any{"name": "Mystery", "count": int64(1)}}},
 	)
-	out, err := journal.View("Piekasz", cur, tr, journal.Query{Markdown: true})
+	out, err := journal.View("SampleHero", cur, tr, journal.Query{Markdown: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -209,7 +209,7 @@ func TestXPSourcesInSession(t *testing.T) {
 		step{at: t0 - day + 3600, played: 103600, level: 19, xp: 2000, money: 2000, zone: "Darkshore", xpKills: 100, xpQuests: 400},
 		step{at: t0 - day + 7200, played: 107200, level: 19, xp: 3000, money: 3000, zone: "Darkshore", xpKills: 50, xpQuests: 250},
 	)
-	out, err := journal.View("Piekasz", cur, tr, journal.Query{})
+	out, err := journal.View("SampleHero", cur, tr, journal.Query{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -220,7 +220,7 @@ func TestXPSourcesInSession(t *testing.T) {
 		step{at: t0 - day, played: 100000, level: 19, xp: 1000, money: 1000, zone: "Darkshore"},
 		step{at: t0 - day + 3600, played: 103600, level: 19, xp: 2000, money: 2000, zone: "Darkshore"},
 	)
-	out, _ = journal.View("Piekasz", cur, tr, journal.Query{})
+	out, _ = journal.View("SampleHero", cur, tr, journal.Query{})
 	if out["sessions"].([]any)[0].(map[string]any)["xpSources"] != nil {
 		t.Error("without the xpGains section the field is omitted")
 	}

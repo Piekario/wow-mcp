@@ -1,5 +1,5 @@
 # tool wow_account_crafting variant=all_args
-# args: {"character":"Piekasz","craftable":true,"limit":3,"profession":"Leatherworking","query":"Leather"}
+# args: {"character":"SampleHero","craftable":true,"limit":3,"profession":"Leatherworking","query":"Leather"}
 # isError: false
 --- content[0] ---
 {
@@ -8,6 +8,6 @@
   "hint": "These characters have no saved recipes: log in on them, open the profession window (e.g. Leatherworking) and type /mcp reload.",
   "note": "No saved recipes on the account. Open the profession window in game, then type /mcp reload. Each profession is saved separately.",
   "withoutRecipes": [
-    "Piekasz"
+    "SampleHero"
   ]
 }

@@ -31,7 +31,7 @@ func Testdata(name string) string {
 	return filepath.Join(filepath.Dir(file), "..", "..", "testdata", name)
 }
 
-// load returns a freshly parsed snapshot of the character Piekasz from a testdata file.
+// load returns a freshly parsed snapshot of the character SampleHero from a testdata file.
 func load(t *testing.T, name string) snapshot.Snapshot {
 	t.Helper()
 	src, err := os.ReadFile(Testdata(name))
@@ -42,7 +42,7 @@ func load(t *testing.T, name string) snapshot.Snapshot {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return vars["WowMcpDB"].(map[string]any)["characters"].(map[string]any)["Piekasz"].(map[string]any)
+	return vars["WowMcpDB"].(map[string]any)["characters"].(map[string]any)["SampleHero"].(map[string]any)
 }
 
 // Forever returns the snapshot from the Forever test data (C_Traits trees, the new auction house).

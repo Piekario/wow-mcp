@@ -3,15 +3,20 @@
 The format is modeled on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The WowMcp addon and the wow-mcp server have
 separate version numbers. In a real Forever 1.60.1 client the following were run: addon 0.5.0 with server 0.6.0 (2026-11-15, no section
 errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section errors, dump 29 ms) and addon 0.11.0 with server 0.12.2
-(2026-11-16, no section errors, dump 26.1 ms; `testdata/real/snapshot_2026-11-16_addon0110.json`). The changes of the versions in
+(2026-11-16, no section errors, dump 26.1 ms; the original recording is no longer retained in current testdata). The changes of the versions in
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
-based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
+originally based on recorded dumps, API mocks matching `/mcp probe`, and golden tests. Current historical-format and
+shared-format test fixtures are synthetic replacements; see `docs/TEST_FIXTURES.md`.
 
 ## Unreleased
 
-Changes below are planned for 0.23.2. Runtime versions remain at 0.23.1 after reverting
-the accidental version bump on main. No broad in-game validation of the planned release
-has been performed; existing shared dumps and API mocks cover individual fixes.
+## 0.23.2
+
+Addon 0.23.2 and server 0.23.2. No broad in-game validation of this release has been
+performed; synthetic regression fixtures and API mocks cover individual fixes.
+
+- Player-derived historical and shared test recordings have been replaced with minimal synthetic scenarios.
+  This removes those sources from the current tree; it does not erase older Git history or published artifacts.
 
 - **Recipe lists on Forever.** Opening several professions before one `/mcp reload` keeps their recipes separate,
   even when the client returns a blank child profession name or the previous window's recipes during a switch.
@@ -72,7 +77,7 @@ taming, and the Profiteer and OpenMap files (known only from the fork they come 
 - A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
   `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
   strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture
-  (`testdata/shared/wow-mcp-dump-rogue-11-esES-...json`), so every tool is run on Spanish data. Still English-only on
+  (now represented by a synthetic shared-format fixture), so every tool is run on Spanish data. Still English-only on
   such a client: the dungeon table of `wow_dungeons` when the client gives no dungeon list (`localeNote` says so).
 - **RestedXP guide progress** (#38): new dump section `rxp` and tool `wow_rxp`. The addon reads RXPGuides in game: the
   guide and group, the current step, up to 15 steps from the current one as text with their elements, the quest
@@ -1149,7 +1154,7 @@ Addon 0.7.0 and server 0.9.0 were run in a real Forever 1.60.1 client on 2026-11
 all talents, trainer, vendor and flight master windows, quests, currencies, play time. Broken or missing: the dump of an
 "empty" client at game exit overwrote a good dump; no `vendors` / `trainers` maps and no buyback list; no `loot`
 and `xpGains` sections; no `zone` in flight points; recipes, the auction house, the stable and the loot method went through functions and events
-that Forever does not have (the `/mcp probe` result in `testdata/real/probe_2026-11-15_addon070.json`). The missing `guild` section was
+that Forever does not have (the `/mcp probe` result in `testdata/historical/synthetic-probe-addon070.json`). The missing `guild` section was
 correct: the character is not in a guild. The principle is unchanged: the addon only reads, does nothing on its own and asks the game server for nothing.
 
 ### Addon 0.7.1
@@ -1208,8 +1213,7 @@ correct: the character is not in a guild. The principle is unchanged: the addon 
   - `wow_social`: "the character is not in a guild" instead of a hint about the guild window; it distinguishes "the friends window has not been
     read yet" from "the friends list is empty"; for a guild without a member list it suggests opening the guild window.
   - The `real` golden scenario and `fixtures.Real` use the dump from addon 0.7.0
-    (`testdata/real/snapshot_2026-11-15_addon070.json`); the old 0.5.0 dump was removed. `fixtures.RealUnloaded` is the real
-    "empty" dump from exiting the game, and `fixtures.RealAt` is a clock relative to the real dump.
+    (now modeled by `testdata/historical/synthetic-addon070.json`); the original recordings are no longer retained. `fixtures.RealUnloaded` now models that "empty" dump synthetically, and `fixtures.RealAt` uses an invented clock.
 - **Added**
   - `snapshot.UnloadedSignals`, `storage.History.SkippedUnloaded`, `progress.Tracker.NoteSkipped`.
 

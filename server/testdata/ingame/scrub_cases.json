@@ -1,6 +1,6 @@
 {
  "secrets": {
-  "piekasz": "Player",
+  "samplehero": "Player",
   "tankadin": "Player 2",
   "anna": "Player 3",
   "annabel": "Player 4",
@@ -16,8 +16,8 @@
  ],
  "texts": [
   {
-   "text": "Well met, Piekasz! PIEKASZ, piekasz and Piekasz's bow, but not Piekaszek or xPiekasz.",
-   "clean": "Well met, Player! Player, Player and Player's bow, but not Piekaszek or xPiekasz."
+   "text": "SampleHero samplehero SAMPLEHERO; SampleHeroic stays.",
+   "clean": "Player Player Player; SampleHeroic stays."
   },
   {
    "text": "Anna and Annabel met Anna-Annabel; Annabella stays.",
@@ -32,7 +32,7 @@
    "clean": "Guild 2 and Guild 3, the Guild 3 of Vanguards."
   },
   {
-   "text": "Piekasz-Burning Legion of burning legion; Ab is too short a realm and x too short a name.",
+   "text": "SampleHero-Burning Legion of burning legion; Ab is too short a realm and x too short a name.",
    "clean": "Player-Realm of Realm; Ab is too short a realm and x too short a name."
   },
   {

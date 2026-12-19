@@ -94,10 +94,10 @@ func TestParseAddonOutput(t *testing.T) {
 		if !ok {
 			t.Fatalf("%s: no WowMcpDB", name)
 		}
-		if db["last"] != "Piekasz" {
+		if db["last"] != "SampleHero" {
 			t.Errorf("%s: last = %#v", name, db["last"])
 		}
-		snapshot := db["characters"].(map[string]any)["Piekasz"].(map[string]any)
+		snapshot := db["characters"].(map[string]any)["SampleHero"].(map[string]any)
 		character := snapshot["character"].(map[string]any)
 		if character["level"] != int64(20) || character["class"] != "Hunter" {
 			t.Errorf("%s: character = %#v", name, character)

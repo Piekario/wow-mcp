@@ -1,12 +1,12 @@
 # tool wow_find_item variant=named
-# args: {"character":"Piekasz","item":"Leather"}
+# args: {"character":"SampleHero","item":"Leather"}
 # isError: false
 --- content[0] ---
 {
   "count": 1,
   "matches": [
     {
-      "character": "Piekasz",
+      "character": "SampleHero",
       "container": "Backpack",
       "count": 7,
       "id": 2318,
@@ -17,7 +17,7 @@
   "query": "Leather",
   "searched": {
     "characters": [
-      "Piekasz"
+      "SampleHero"
     ],
     "where": "bags, equipment, bank (state from the last visit) and mail (state from the last time the mailbox was opened)"
   },

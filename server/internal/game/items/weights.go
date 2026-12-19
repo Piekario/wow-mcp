@@ -31,7 +31,7 @@ type WeightsStore interface {
 
 // weightsFile is the shape of the weights.json file:
 //
-//	{"characters": {"Piekasz": {"agility": 1, "attackPower": 0.5}}, "classes": {"HUNTER": {"agility": 1}}}
+//	{"characters": {"SampleHero": {"agility": 1, "attackPower": 0.5}}, "classes": {"HUNTER": {"agility": 1}}}
 type weightsFile struct {
 	Characters map[string]Weights `json:"characters"`
 	Classes    map[string]Weights `json:"classes"`

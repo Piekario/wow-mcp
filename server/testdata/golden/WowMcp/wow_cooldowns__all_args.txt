@@ -1,5 +1,5 @@
 # tool wow_cooldowns variant=all_args
-# args: {"all":true,"character":"Piekasz"}
+# args: {"all":true,"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {

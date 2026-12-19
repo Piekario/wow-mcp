@@ -6,19 +6,21 @@
   "added": {
     "id": "g4",
     "type": "reputation",
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
+    "character": "SampleHero",
     "target": 9000,
     "faction": "Stormwind"
   },
   "file": "<GOALS>",
   "goal": "9000 reputation with Stormwind",
   "progress": {
-    "current": "Friendly (5445)",
     "done": false,
     "goal": "9000 reputation with Stormwind",
     "id": "g4",
-    "missing": 3555,
-    "percent": 60.5,
+    "missing": "the whole goal",
+    "notes": [
+      "faction \"Stormwind\" is not in the dump (reputation section); the character does not know it yet or the name does not match"
+    ],
+    "percent": 0,
     "type": "reputation"
   }
 }

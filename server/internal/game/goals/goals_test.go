@@ -159,15 +159,15 @@ func evalOne(t *testing.T, g Goal, env Env) map[string]any {
 }
 
 func TestLevelGoalWithETA(t *testing.T) {
-	s := fixtures.Real(t) // level 22, 18676/27300 XP
+	s := fixtures.Real(t) // level 22, 10000/20000 XP
 	hist := fakeHistory{rates: progress.Rates{Known: true, XPPerHour: 10000, SessionHours: 2, Window: "current session", Basis: "play time from /played"}}
 	r := evalOne(t, Goal{Type: Level, Target: 24}, Env{Character: "P", Snap: s, History: hist})
 	if r["done"] != false || r["missing"] != "2 levels" {
 		t.Errorf("level: %v", r)
 	}
-	// 8624 to level 23 + 27300 (assumption: same as the current one) = 35924 XP at 10000/h.
+	// 10000 to level 23 + 20000 (assumption: same as the current one) = 30000 XP at 10000/h.
 	eta := r["eta"].(map[string]any)
-	if eta["playHours"] != 3.6 || eta["sessions"] != 1.8 {
+	if eta["playHours"] != 3.0 || eta["sessions"] != 1.5 {
 		t.Errorf("eta: %v", eta)
 	}
 	if !strings.Contains(eta["assumption"].(string), "lower bound") {
@@ -180,13 +180,13 @@ func TestLevelGoalWithETA(t *testing.T) {
 }
 
 func TestGoldGoal(t *testing.T) {
-	s := fixtures.Real(t) // 3g 68s 97c
+	s := fixtures.Real(t) // 4g 0s 0c
 	hist := fakeHistory{rates: progress.Rates{Known: true, MoneyPerHour: 5000, Window: "whole history", Basis: "play time from /played"}}
 	r := evalOne(t, Goal{Type: Gold, Target: 100000}, Env{Character: "P", Snap: s, History: hist}) // 10g
-	if r["current"] != "3g 68s 97c" || r["missing"] != "6g 31s 3c" || r["percent"] != 36.9 {
+	if r["current"] != "4g 0s 0c" || r["missing"] != "6g 0s 0c" || r["percent"] != 40.0 {
 		t.Errorf("gold: %v", r)
 	}
-	if h := r["eta"].(map[string]any)["playHours"]; h != 12.6 {
+	if h := r["eta"].(map[string]any)["playHours"]; h != 12.0 {
 		t.Errorf("gold eta: %v", h)
 	}
 	if r := evalOne(t, Goal{Type: Gold, Target: 100000}, Env{Character: "P", Snap: s}); r["eta"] != nil {
@@ -195,9 +195,9 @@ func TestGoldGoal(t *testing.T) {
 }
 
 func TestReputationGoalUsesGameFloor(t *testing.T) {
-	s := fixtures.Real(t) // Stormwind Friendly 5445 (ceiling 9000 from the game); Darnassus Honored
+	s := fixtures.Real(t) // Stormwind Friendly 5000 (ceiling 9000 from the game); Darnassus Honored
 	r := evalOne(t, Goal{Type: Reputation, Faction: "stormwind", Standing: "Honored"}, Env{Character: "P", Snap: s})
-	if r["missing"] != int64(3555) || r["standingThreshold"] != int64(9000) || !strings.Contains(r["thresholdSource"].(string), "from the game") {
+	if r["missing"] != int64(4000) || r["standingThreshold"] != int64(9000) || !strings.Contains(r["thresholdSource"].(string), "from the game") {
 		t.Errorf("rep Honored: %v", r)
 	}
 	r = evalOne(t, Goal{Type: Reputation, Faction: "Stormwind", Standing: "Revered"}, Env{Character: "P", Snap: s})
@@ -215,9 +215,9 @@ func TestReputationGoalUsesGameFloor(t *testing.T) {
 }
 
 func TestProfessionGoal(t *testing.T) {
-	s := fixtures.Real(t) // Mining 62/150, Skinning 75/75
+	s := fixtures.Real(t) // Mining 60/150, Skinning 75/75
 	r := evalOne(t, Goal{Type: Profession, Name: "mining", Target: 100}, Env{Character: "P", Snap: s})
-	if r["current"] != "62/150" || r["missing"] != int64(38) {
+	if r["current"] != "60/150" || r["missing"] != int64(40) {
 		t.Errorf("Mining: %v", r)
 	}
 	r = evalOne(t, Goal{Type: Profession, Name: "Skinning", Target: 150}, Env{Character: "P", Snap: s})
@@ -247,29 +247,29 @@ func TestSpellGoalBlockersAndKnown(t *testing.T) {
 	svc := snapshot.AsMap(snapshot.AsList(s.Map("trainer")["services"])[0])
 	name := svc["name"].(string)
 	svc["costCopper"], svc["levelRequired"] = int64(999999), int64(40)
-	r := evalOne(t, Goal{Type: Spell, Name: name}, Env{Character: "Piekasz", Snap: s})
+	r := evalOne(t, Goal{Type: Spell, Name: name}, Env{Character: "SampleHero", Snap: s})
 	missing, _ := r["missing"].([]string)
 	if len(missing) != 2 || !strings.Contains(missing[0], "level 40") || !strings.Contains(missing[1], "costs") {
 		t.Errorf("blockers: %v", r["missing"])
 	}
-	known := evalOne(t, Goal{Type: Spell, Name: "aimed shot"}, Env{Character: "Piekasz", Snap: s})
+	known := evalOne(t, Goal{Type: Spell, Name: "aimed shot"}, Env{Character: "SampleHero", Snap: s})
 	if known["done"] != true {
 		t.Errorf("Aimed Shot is in the spellbook: %v", known)
 	}
-	none := evalOne(t, Goal{Type: Spell, Name: "Nonexistent Spell"}, Env{Character: "Piekasz", Snap: s})
+	none := evalOne(t, Goal{Type: Spell, Name: "Nonexistent Spell"}, Env{Character: "SampleHero", Snap: s})
 	if none["done"] != false || none["notes"] == nil {
 		t.Errorf("unknown spell: %v", none)
 	}
 }
 
 func TestItemGoalAndTrend(t *testing.T) {
-	s := fixtures.Real(t) // 10 stacks of Sharp Arrow of 200 in the quiver + 124 in the backpack = 2124
+	s := fixtures.Real(t) // 10 stacks of Sharp Arrow of 200 in the quiver + 100 in the backpack = 2100
 	first := fixtures.Real(t)
 	bag := snapshot.AsMap(snapshot.AsList(first["bags"])[1])
-	bag["items"] = snapshot.AsList(bag["items"])[:3] // earlier 600 + 124 = 724 pieces
+	bag["items"] = snapshot.AsList(bag["items"])[:3] // earlier 600 + 100 = 700 pieces
 	hist := fakeHistory{whole: progress.Stretch{ElapsedSeconds: 7200, Snapshots: []snapshot.Snapshot{first, s}}}
-	r := evalOne(t, Goal{Type: Item, Item: "sharp arrow", Target: 2524}, Env{Character: "P", Snap: s, History: hist})
-	if !strings.HasPrefix(r["current"].(string), "2124 ") || r["missing"] != int64(400) {
+	r := evalOne(t, Goal{Type: Item, Item: "sharp arrow", Target: 2500}, Env{Character: "P", Snap: s, History: hist})
+	if !strings.HasPrefix(r["current"].(string), "2100 ") || r["missing"] != int64(400) {
 		t.Errorf("item: %v", r)
 	}
 	// +1400 in 2 h = 700/h -> 400 missing is about 0.6 h.
@@ -291,13 +291,13 @@ func TestViewFiltersByCharacter(t *testing.T) {
 }
 
 func TestEvaluateTypedProgress(t *testing.T) {
-	s := fixtures.Real(t) // level 22, 18676/27300 XP
+	s := fixtures.Real(t) // level 22, 10000/20000 XP
 	ev := Evaluate([]Goal{{ID: "g1", Type: Level, Character: "P", Target: 24}, {ID: "g2", Type: Level, Character: "Q", Target: 5}}, Env{Character: "P", Snap: s})
 	if len(ev.Goals) != 1 || ev.Others["Q"] != 1 || ev.RatesErr == nil {
 		t.Fatalf("evaluation: %+v", ev)
 	}
 	p := ev.Goals[0]
-	if p.Done || p.Level.Level != 22 || !p.Level.HasXPNeeded || p.Level.XPNeeded != 8624+27300 || p.ETA != nil {
+	if p.Done || p.Level.Level != 22 || !p.Level.HasXPNeeded || p.Level.XPNeeded != 10000+20000 || p.ETA != nil {
 		t.Errorf("progress: %+v level=%+v", p, p.Level)
 	}
 }

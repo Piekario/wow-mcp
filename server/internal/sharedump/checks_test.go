@@ -23,7 +23,7 @@ func TestEndpointFilesMatchTheRules(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, _, sample, err := Export("Piekasz-6842", fixtures.Real0110(t), "test")
+	_, _, sample, err := Export("SampleHero-6842", fixtures.Real0110(t), "test")
 	if err != nil {
 		t.Fatal(err)
 	}

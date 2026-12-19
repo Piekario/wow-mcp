@@ -21,7 +21,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
     }
   ],
   "character": {
-    "addonVersion": "0.23.1",
+    "addonVersion": "0.23.2",
     "bindLocation": "Auberdine",
     "class": "Hunter",
     "classToken": "HUNTER",
@@ -34,7 +34,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
     "mapID": 1453,
     "maxQuests": 20,
     "moneyCopper": 5212,
-    "name": "Piekasz",
+    "name": "SampleHero",
     "questGreenRange": 9,
     "race": "Night Elf",
     "raceToken": "NightElf",
@@ -133,7 +133,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
   },
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."

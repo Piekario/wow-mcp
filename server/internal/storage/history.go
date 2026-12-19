@@ -118,7 +118,7 @@ var windowsDevices = map[string]bool{"CON": true, "PRN": true, "AUX": true, "NUL
 // characterDirName turns a character key from the dump (text the server does not control) into one safe path
 // element: no separators or characters Windows forbids, no "." or "..", no trailing dot or space (Windows drops them),
 // no device name, and at most maxDirName bytes (a longer name is cut and gets a hash of the whole key, so two long
-// keys do not share a directory). Ordinary keys such as "Piekasz-Realm" are returned unchanged.
+// keys do not share a directory). Ordinary keys such as "SampleHero-Realm" are returned unchanged.
 func characterDirName(character string) string {
 	clean := strings.Map(func(r rune) rune {
 		if strings.ContainsRune(`<>:"/\|?*`, r) || r < 32 || r == 0x7f {

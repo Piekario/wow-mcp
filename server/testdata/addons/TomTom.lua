@@ -1,10 +1,10 @@
 TomTomWaypointsM = {
 ["profileKeys"] = {
-["Piekasz"] = "Piekasz",
+["SampleHero"] = "SampleHero",
 ["Bankalt"] = "Bankalt",
 },
 ["profiles"] = {
-["Piekasz"] = {
+["SampleHero"] = {
 [1429] = {
 ["1429:482000000:612000000:Mine"] = {
 1429,

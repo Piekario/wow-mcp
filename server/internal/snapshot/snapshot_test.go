@@ -88,13 +88,13 @@ func TestSectionNames(t *testing.T) {
 func TestStaleMeta(t *testing.T) {
 	s := fixtures.Forever(t)
 
-	meta := fixtures.At(30*time.Minute).SnapshotMeta("Piekasz", s)
+	meta := fixtures.At(30*time.Minute).SnapshotMeta("SampleHero", s)
 	if meta["stale"] != nil || meta["warning"] != nil {
 		t.Errorf("a fresh snapshot marked as stale: %v", meta)
 	}
 
 	stale := fixtures.At(3*time.Hour + 20*time.Minute)
-	meta = stale.SnapshotMeta("Piekasz", s)
+	meta = stale.SnapshotMeta("SampleHero", s)
 	w, _ := meta["warning"].(string)
 	if meta["stale"] != true || !strings.Contains(w, "3 h 20 min") || !strings.Contains(w, "/mcp reload") {
 		t.Errorf("no warning: %v", meta)

@@ -6,7 +6,7 @@
   "added": {
     "id": "g6",
     "type": "spell",
-    "character": "Piekasz",
+    "character": "SampleHero",
     "name": "Aimed Shot"
   },
   "file": "<GOALS>",

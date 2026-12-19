@@ -1,0 +1,1814 @@
+{
+  "addonVersion": "0.7.0",
+  "dumpedAt": 1700000000,
+  "dumpedAtText": "synthetic clock",
+  "character": {
+    "name": "HistoricalHero",
+    "realm": "Synthetic Realm",
+    "addonVersion": "0.7.0",
+    "class": "Hunter",
+    "classToken": "HUNTER",
+    "race": "Night Elf",
+    "raceToken": "NightElf",
+    "faction": "Alliance",
+    "level": 22,
+    "xp": 10000,
+    "xpMax": 20000,
+    "moneyCopper": 40000,
+    "zone": "Westfall",
+    "maxQuests": 25
+  },
+  "bags": [
+    {
+      "index": 0,
+      "size": 28,
+      "free": 14,
+      "name": "Synthetic Backpack",
+      "items": [
+        {
+          "name": "Sharp Arrow",
+          "count": 100,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Refreshing Spring Water",
+          "count": 10,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 159,
+          "type": "Consumable",
+          "subType": "Drink"
+        },
+        {
+          "name": "Blood Sausage",
+          "count": 3,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 3220,
+          "type": "Consumable",
+          "subType": "Food & Drink"
+        },
+        {
+          "name": "Scroll of Agility",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 3012,
+          "type": "Consumable"
+        },
+        {
+          "name": "Hearthstone",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 6948
+        },
+        {
+          "name": "Light Feather",
+          "count": 2,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 17056,
+          "type": "Reagent"
+        },
+        {
+          "name": "Blump Family Fishing Pole",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 0,
+          "equipLoc": "INVTYPE_2HWEAPON",
+          "subType": "Fishing Poles"
+        },
+        {
+          "name": "Mining Pick",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2901
+        },
+        {
+          "name": "Skinning Knife",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 7005
+        },
+        {
+          "name": "Parker's Lunch",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 725,
+          "type": "Quest"
+        },
+        {
+          "name": "An Unsent Letter",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2874,
+          "type": "Quest"
+        },
+        {
+          "name": "Coarse Stone",
+          "count": 1,
+          "quality": 1,
+          "sellPrice": 10,
+          "id": 2836,
+          "type": "Trade Goods"
+        },
+        {
+          "name": "Pattern: Rugged Leather Pants",
+          "count": 1,
+          "quality": 2,
+          "sellPrice": 10,
+          "type": "Recipe"
+        },
+        {
+          "name": "Pattern: Totemic Leather Armor",
+          "count": 1,
+          "quality": 3,
+          "sellPrice": 10,
+          "type": "Recipe"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "size": 10,
+      "free": 0,
+      "name": "Synthetic Quiver",
+      "items": [
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        },
+        {
+          "name": "Sharp Arrow",
+          "count": 200,
+          "quality": 1,
+          "sellPrice": 0,
+          "id": 2515,
+          "type": "Projectile",
+          "subType": "Arrow"
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "slot": "ranged",
+      "name": "Synthetic Bow",
+      "type": "Weapon",
+      "subType": "Bows",
+      "equipLoc": "INVTYPE_RANGED"
+    }
+  ],
+  "stats": {
+    "healthMax": 500,
+    "manaMax": 250
+  },
+  "spells": [
+    {
+      "id": 200000,
+      "name": "Synthetic Spell 0"
+    },
+    {
+      "id": 200001,
+      "name": "Synthetic Spell 1"
+    },
+    {
+      "id": 200002,
+      "name": "Synthetic Spell 2"
+    },
+    {
+      "id": 200003,
+      "name": "Synthetic Spell 3"
+    },
+    {
+      "id": 200004,
+      "name": "Synthetic Spell 4"
+    },
+    {
+      "id": 200005,
+      "name": "Synthetic Spell 5"
+    },
+    {
+      "id": 200006,
+      "name": "Synthetic Spell 6"
+    },
+    {
+      "id": 200007,
+      "name": "Synthetic Spell 7"
+    },
+    {
+      "id": 200008,
+      "name": "Synthetic Spell 8"
+    },
+    {
+      "id": 200009,
+      "name": "Synthetic Spell 9"
+    },
+    {
+      "id": 200010,
+      "name": "Synthetic Spell 10"
+    },
+    {
+      "id": 200011,
+      "name": "Synthetic Spell 11"
+    },
+    {
+      "id": 200012,
+      "name": "Synthetic Spell 12"
+    },
+    {
+      "id": 200013,
+      "name": "Synthetic Spell 13"
+    },
+    {
+      "id": 200014,
+      "name": "Synthetic Spell 14"
+    },
+    {
+      "id": 200015,
+      "name": "Synthetic Spell 15"
+    },
+    {
+      "id": 200016,
+      "name": "Synthetic Spell 16"
+    },
+    {
+      "id": 200017,
+      "name": "Synthetic Spell 17"
+    },
+    {
+      "id": 200018,
+      "name": "Synthetic Spell 18"
+    },
+    {
+      "id": 200019,
+      "name": "Synthetic Spell 19"
+    },
+    {
+      "id": 200020,
+      "name": "Synthetic Spell 20"
+    },
+    {
+      "id": 200021,
+      "name": "Synthetic Spell 21"
+    },
+    {
+      "id": 200022,
+      "name": "Synthetic Spell 22"
+    },
+    {
+      "id": 200023,
+      "name": "Synthetic Spell 23"
+    },
+    {
+      "id": 200024,
+      "name": "Synthetic Spell 24"
+    },
+    {
+      "id": 200025,
+      "name": "Synthetic Spell 25"
+    },
+    {
+      "id": 200026,
+      "name": "Synthetic Spell 26"
+    },
+    {
+      "id": 200027,
+      "name": "Synthetic Spell 27"
+    },
+    {
+      "id": 200028,
+      "name": "Synthetic Spell 28"
+    },
+    {
+      "id": 200029,
+      "name": "Synthetic Spell 29"
+    },
+    {
+      "id": 200030,
+      "name": "Synthetic Spell 30"
+    },
+    {
+      "id": 200031,
+      "name": "Synthetic Spell 31"
+    },
+    {
+      "id": 200032,
+      "name": "Synthetic Spell 32"
+    },
+    {
+      "id": 200033,
+      "name": "Synthetic Spell 33"
+    },
+    {
+      "id": 200034,
+      "name": "Synthetic Spell 34"
+    },
+    {
+      "id": 200035,
+      "name": "Synthetic Spell 35"
+    },
+    {
+      "id": 200036,
+      "name": "Synthetic Spell 36"
+    },
+    {
+      "id": 200037,
+      "name": "Synthetic Spell 37"
+    },
+    {
+      "id": 200038,
+      "name": "Synthetic Spell 38"
+    },
+    {
+      "id": 200039,
+      "name": "Synthetic Spell 39"
+    },
+    {
+      "id": 200040,
+      "name": "Synthetic Spell 40"
+    },
+    {
+      "id": 200041,
+      "name": "Synthetic Spell 41"
+    },
+    {
+      "id": 200042,
+      "name": "Synthetic Spell 42"
+    },
+    {
+      "id": 200043,
+      "name": "Synthetic Spell 43"
+    },
+    {
+      "id": 200044,
+      "name": "Synthetic Spell 44"
+    },
+    {
+      "id": 200045,
+      "name": "Synthetic Spell 45"
+    },
+    {
+      "id": 200046,
+      "name": "Synthetic Spell 46"
+    },
+    {
+      "id": 200047,
+      "name": "Synthetic Spell 47"
+    },
+    {
+      "id": 200048,
+      "name": "Synthetic Spell 48"
+    },
+    {
+      "id": 200049,
+      "name": "Synthetic Spell 49"
+    },
+    {
+      "id": 200050,
+      "name": "Synthetic Spell 50"
+    },
+    {
+      "id": 200051,
+      "name": "Synthetic Spell 51"
+    }
+  ],
+  "talents": {
+    "source": "classic",
+    "spent": 0,
+    "unspent": 13,
+    "points": [],
+    "nodes": [
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-1-1",
+        "spellID": 100005,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 1,
+        "posX": 100,
+        "posY": 100
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-1-2",
+        "spellID": 100006,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 2,
+        "posX": 200,
+        "posY": 100
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-1-3",
+        "spellID": 100007,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 3,
+        "posX": 300,
+        "posY": 100
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-1-4",
+        "spellID": 100008,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 4,
+        "posX": 400,
+        "posY": 100
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-2-1",
+        "spellID": 100009,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 1,
+        "posX": 100,
+        "posY": 200
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-2-2",
+        "spellID": 100010,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 2,
+        "posX": 200,
+        "posY": 200
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-2-3",
+        "spellID": 100011,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 3,
+        "posX": 300,
+        "posY": 200
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-2-4",
+        "spellID": 100012,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 4,
+        "posX": 400,
+        "posY": 200
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-3-1",
+        "spellID": 100013,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 1,
+        "posX": 100,
+        "posY": 300
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-3-2",
+        "spellID": 100014,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 2,
+        "posX": 200,
+        "posY": 300
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-3-3",
+        "spellID": 100015,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 3,
+        "posX": 300,
+        "posY": 300
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-3-4",
+        "spellID": 100016,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 4,
+        "posX": 400,
+        "posY": 300
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-4-1",
+        "spellID": 100017,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 1,
+        "posX": 100,
+        "posY": 400
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-4-2",
+        "spellID": 100018,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 2,
+        "posX": 200,
+        "posY": 400
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-4-3",
+        "spellID": 100019,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 3,
+        "posX": 300,
+        "posY": 400
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-4-4",
+        "spellID": 100020,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 4,
+        "posX": 400,
+        "posY": 400
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-5-1",
+        "spellID": 100021,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 1,
+        "posX": 100,
+        "posY": 500
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-5-2",
+        "spellID": 100022,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 2,
+        "posX": 200,
+        "posY": 500
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-5-3",
+        "spellID": 100023,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 3,
+        "posX": 300,
+        "posY": 500
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-5-4",
+        "spellID": 100024,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 4,
+        "posX": 400,
+        "posY": 500
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-6-1",
+        "spellID": 100025,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 1,
+        "posX": 100,
+        "posY": 600
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-6-2",
+        "spellID": 100026,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 2,
+        "posX": 200,
+        "posY": 600
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-6-3",
+        "spellID": 100027,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 3,
+        "posX": 300,
+        "posY": 600
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-6-4",
+        "spellID": 100028,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 4,
+        "posX": 400,
+        "posY": 600
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-7-1",
+        "spellID": 100029,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 1,
+        "posX": 100,
+        "posY": 700
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-7-2",
+        "spellID": 100030,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 2,
+        "posX": 200,
+        "posY": 700
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-7-3",
+        "spellID": 100031,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 3,
+        "posX": 300,
+        "posY": 700
+      },
+      {
+        "tree": "Beast Mastery",
+        "name": "Synthetic Talent Beast Mastery-7-4",
+        "spellID": 100032,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 4,
+        "posX": 400,
+        "posY": 700
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-1-1",
+        "spellID": 100105,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 1,
+        "posX": 100,
+        "posY": 100
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-1-2",
+        "spellID": 100106,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 2,
+        "posX": 200,
+        "posY": 100
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-1-3",
+        "spellID": 100107,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 3,
+        "posX": 300,
+        "posY": 100
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-1-4",
+        "spellID": 100108,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 4,
+        "posX": 400,
+        "posY": 100
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-2-1",
+        "spellID": 100109,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 1,
+        "posX": 100,
+        "posY": 200
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-2-2",
+        "spellID": 100110,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 2,
+        "posX": 200,
+        "posY": 200
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-2-3",
+        "spellID": 100111,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 3,
+        "posX": 300,
+        "posY": 200
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-2-4",
+        "spellID": 100112,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 4,
+        "posX": 400,
+        "posY": 200
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-3-1",
+        "spellID": 100113,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 1,
+        "posX": 100,
+        "posY": 300
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-3-2",
+        "spellID": 100114,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 2,
+        "posX": 200,
+        "posY": 300
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-3-3",
+        "spellID": 100115,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 3,
+        "posX": 300,
+        "posY": 300
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-3-4",
+        "spellID": 100116,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 4,
+        "posX": 400,
+        "posY": 300
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-4-1",
+        "spellID": 100117,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 1,
+        "posX": 100,
+        "posY": 400
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-4-2",
+        "spellID": 100118,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 2,
+        "posX": 200,
+        "posY": 400
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-4-3",
+        "spellID": 100119,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 3,
+        "posX": 300,
+        "posY": 400
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-4-4",
+        "spellID": 100120,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 4,
+        "posX": 400,
+        "posY": 400
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-5-1",
+        "spellID": 100121,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 1,
+        "posX": 100,
+        "posY": 500
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-5-2",
+        "spellID": 100122,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 2,
+        "posX": 200,
+        "posY": 500
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-5-3",
+        "spellID": 100123,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 3,
+        "posX": 300,
+        "posY": 500
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-5-4",
+        "spellID": 100124,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 4,
+        "posX": 400,
+        "posY": 500
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-6-1",
+        "spellID": 100125,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 1,
+        "posX": 100,
+        "posY": 600
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-6-2",
+        "spellID": 100126,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 2,
+        "posX": 200,
+        "posY": 600
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-6-3",
+        "spellID": 100127,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 3,
+        "posX": 300,
+        "posY": 600
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-6-4",
+        "spellID": 100128,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 4,
+        "posX": 400,
+        "posY": 600
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-7-1",
+        "spellID": 100129,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 1,
+        "posX": 100,
+        "posY": 700
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-7-2",
+        "spellID": 100130,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 2,
+        "posX": 200,
+        "posY": 700
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-7-3",
+        "spellID": 100131,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 3,
+        "posX": 300,
+        "posY": 700
+      },
+      {
+        "tree": "Marksmanship",
+        "name": "Synthetic Talent Marksmanship-7-4",
+        "spellID": 100132,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 4,
+        "posX": 400,
+        "posY": 700
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-1-1",
+        "spellID": 100205,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 1,
+        "posX": 100,
+        "posY": 100
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-1-2",
+        "spellID": 100206,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 2,
+        "posX": 200,
+        "posY": 100
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-1-3",
+        "spellID": 100207,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 3,
+        "posX": 300,
+        "posY": 100
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-1-4",
+        "spellID": 100208,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 1,
+        "column": 4,
+        "posX": 400,
+        "posY": 100
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-2-1",
+        "spellID": 100209,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 1,
+        "posX": 100,
+        "posY": 200
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-2-2",
+        "spellID": 100210,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 2,
+        "posX": 200,
+        "posY": 200
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-2-3",
+        "spellID": 100211,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 3,
+        "posX": 300,
+        "posY": 200
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-2-4",
+        "spellID": 100212,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 2,
+        "column": 4,
+        "posX": 400,
+        "posY": 200
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-3-1",
+        "spellID": 100213,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 1,
+        "posX": 100,
+        "posY": 300
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-3-2",
+        "spellID": 100214,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 2,
+        "posX": 200,
+        "posY": 300
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-3-3",
+        "spellID": 100215,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 3,
+        "posX": 300,
+        "posY": 300
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-3-4",
+        "spellID": 100216,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 3,
+        "column": 4,
+        "posX": 400,
+        "posY": 300
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-4-1",
+        "spellID": 100217,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 1,
+        "posX": 100,
+        "posY": 400
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-4-2",
+        "spellID": 100218,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 2,
+        "posX": 200,
+        "posY": 400
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-4-3",
+        "spellID": 100219,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 3,
+        "posX": 300,
+        "posY": 400
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-4-4",
+        "spellID": 100220,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 4,
+        "column": 4,
+        "posX": 400,
+        "posY": 400
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-5-1",
+        "spellID": 100221,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 1,
+        "posX": 100,
+        "posY": 500
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-5-2",
+        "spellID": 100222,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 2,
+        "posX": 200,
+        "posY": 500
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-5-3",
+        "spellID": 100223,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 3,
+        "posX": 300,
+        "posY": 500
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-5-4",
+        "spellID": 100224,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 5,
+        "column": 4,
+        "posX": 400,
+        "posY": 500
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-6-1",
+        "spellID": 100225,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 1,
+        "posX": 100,
+        "posY": 600
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-6-2",
+        "spellID": 100226,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 2,
+        "posX": 200,
+        "posY": 600
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-6-3",
+        "spellID": 100227,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 3,
+        "posX": 300,
+        "posY": 600
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-6-4",
+        "spellID": 100228,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 6,
+        "column": 4,
+        "posX": 400,
+        "posY": 600
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-7-1",
+        "spellID": 100229,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 1,
+        "posX": 100,
+        "posY": 700
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-7-2",
+        "spellID": 100230,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 2,
+        "posX": 200,
+        "posY": 700
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-7-3",
+        "spellID": 100231,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 3,
+        "posX": 300,
+        "posY": 700
+      },
+      {
+        "tree": "Survival",
+        "name": "Synthetic Talent Survival-7-4",
+        "spellID": 100232,
+        "description": "Invented regression talent.",
+        "rank": 0,
+        "maxRank": 5,
+        "row": 7,
+        "column": 4,
+        "posX": 400,
+        "posY": 700
+      }
+    ],
+    "trees": [
+      {
+        "name": "Beast Mastery",
+        "points": 0
+      },
+      {
+        "name": "Marksmanship",
+        "points": 0
+      },
+      {
+        "name": "Survival",
+        "points": 0
+      }
+    ]
+  },
+  "professions": [
+    {
+      "name": "Mining",
+      "rank": 60,
+      "maxRank": 150
+    },
+    {
+      "name": "Skinning",
+      "rank": 75,
+      "maxRank": 75
+    },
+    {
+      "name": "Fishing",
+      "rank": 1,
+      "maxRank": 75
+    }
+  ],
+  "reputation": [
+    {
+      "name": "Stormwind",
+      "standing": "Friendly",
+      "standingID": 5,
+      "value": 5000,
+      "floor": 3000,
+      "topValue": 9000
+    },
+    {
+      "name": "Darnassus",
+      "standing": "Honored",
+      "standingID": 6,
+      "value": 10000,
+      "floor": 9000,
+      "topValue": 21000
+    }
+  ],
+  "quests": [
+    {
+      "id": 300000,
+      "title": "A Free Lunch",
+      "zone": "Westfall",
+      "level": 22,
+      "complete": false,
+      "objectives": [
+        {
+          "text": "Deliver Parker's Lunch"
+        }
+      ],
+      "rewards": {}
+    },
+    {
+      "id": 300001,
+      "title": "Synthetic Quest 1",
+      "zone": "Redridge Mountains",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    },
+    {
+      "id": 300002,
+      "title": "Synthetic Quest 2",
+      "zone": "Duskwood",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    },
+    {
+      "id": 300003,
+      "title": "Synthetic Quest 3",
+      "zone": "Loch Modan",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    },
+    {
+      "id": 300004,
+      "title": "Synthetic Quest 4",
+      "zone": "Wetlands",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    },
+    {
+      "id": 300005,
+      "title": "Synthetic Quest 5",
+      "zone": "Dun Morogh",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    },
+    {
+      "id": 300006,
+      "title": "Synthetic Quest 6",
+      "zone": "Stormwind City",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    },
+    {
+      "id": 300007,
+      "title": "Synthetic Quest 7",
+      "zone": "Darkshore",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    },
+    {
+      "id": 300008,
+      "title": "Synthetic Quest 8",
+      "zone": "The Deadmines",
+      "level": 22,
+      "complete": false,
+      "objectives": [],
+      "rewards": {}
+    }
+  ],
+  "flightPaths": {
+    "capturedAt": 1700000000,
+    "nodes": [
+      {
+        "name": "Sentinel Hill, Westfall",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Lakeshire, Redridge",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Darkshire, Duskwood",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Thelsamar, Loch Modan",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Menethil Harbor, Wetlands",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Ironforge, Dun Morogh",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Stormwind, Elwynn",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 0",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 1",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 2",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 3",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 4",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 5",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 6",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 7",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 8",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "Synthetic Flight Point 9",
+        "zone": "Eastern Kingdoms",
+        "state": "REACHABLE"
+      },
+      {
+        "name": "zzOLDSynthetic Retired Point",
+        "zone": "Eastern Kingdoms"
+      }
+    ]
+  },
+  "pet": {
+    "exists": true,
+    "name": "SyntheticPet",
+    "family": "Cat",
+    "level": 22,
+    "xp": 100,
+    "xpMax": 1000,
+    "foodTypes": [
+      "Meat",
+      "Fish"
+    ],
+    "abilities": [
+      {
+        "name": "Arcane Resistance",
+        "rank": "Rank 1"
+      },
+      {
+        "name": "Cower",
+        "rank": "Rank 1"
+      },
+      {
+        "name": "Faster Attack",
+        "rank": "V"
+      },
+      {
+        "name": "Fire Resistance",
+        "rank": "Rank 1"
+      },
+      {
+        "name": "Frost Resistance",
+        "rank": "Rank 1"
+      },
+      {
+        "name": "Great Stamina",
+        "rank": "Rank 3"
+      },
+      {
+        "name": "Growl",
+        "rank": "Rank 3"
+      },
+      {
+        "name": "Natural Armor",
+        "rank": "Rank 3"
+      },
+      {
+        "name": "Nature Resistance",
+        "rank": "Rank 1"
+      },
+      {
+        "name": "Shadow Resistance",
+        "rank": "Rank 1"
+      },
+      {
+        "name": "Follow",
+        "rank": "Pet Command"
+      }
+    ],
+    "actionBar": []
+  },
+  "trainer": {
+    "capturedAt": 1700000000,
+    "services": [
+      {
+        "name": "Growl",
+        "rank": "Rank 3",
+        "category": "used",
+        "costCopper": 1
+      }
+    ]
+  },
+  "auras": [
+    {
+      "name": "Aspect of the Cheetah",
+      "id": 5118
+    },
+    {
+      "name": "Might of Stormwind",
+      "duration": 3600,
+      "expiresAt": 1700003540
+    },
+    {
+      "name": "Power Word: Fortitude",
+      "duration": 120,
+      "expiresAt": 1700000120
+    },
+    {
+      "name": "Mark of the Wild",
+      "duration": 60,
+      "expiresAt": 1700000060
+    }
+  ],
+  "played": {
+    "totalSeconds": 20000,
+    "levelSeconds": 1000
+  },
+  "loot": {
+    "since": 1699999900,
+    "items": []
+  },
+  "xpGains": {
+    "since": 1699999900,
+    "total": 0
+  },
+  "errors": [],
+  "completedQuests": [],
+  "recipes": {}
+}

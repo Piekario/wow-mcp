@@ -611,7 +611,7 @@
             "mail",
             "mats"
           ],
-          "summary": "Altpiekasz"
+          "summary": "Altsamplehero"
         }
       ],
       "section": "mail",
@@ -1182,7 +1182,7 @@
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "totalHits": 108,

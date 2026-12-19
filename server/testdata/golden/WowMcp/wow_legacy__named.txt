@@ -1,5 +1,5 @@
 # tool wow_legacy variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {
@@ -43,7 +43,7 @@
   "note": "The client gave the addon no Legacy perk tree. Open the Legacy window (default key Y) so the game loads it, type /mcp reload and ask again. If it is still missing, the discovery field lists the Legacy API names this client has: pass it on to the wow-mcp developer.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

@@ -214,7 +214,7 @@ func TestRepositoryDumps(t *testing.T) {
 		if len(shared.Report.LeftOut) > 0 {
 			t.Errorf("%s: sections without privacy rules: %v (add them to rules.go)", name, shared.Report.LeftOut)
 		}
-		for _, personal := range []string{"Piekasz", "CAMWOW", "Realm 7", "Tankadin", "Healbot", "Oldfriend", "Night Watch", "dungeon buddy", "I want Deadmines today", "/petattack"} {
+		for _, personal := range []string{"SampleHero", fixtures.RealCharacter, "HistoricalHero", "Synthetic Realm", "Tankadin", "Healbot", "Oldfriend", "Night Watch", "dungeon buddy", "I want Deadmines today", "/petattack"} {
 			if strings.Contains(text, personal) {
 				t.Errorf("%s: %q survived", name, personal)
 			}

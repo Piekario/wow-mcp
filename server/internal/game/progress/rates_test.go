@@ -28,7 +28,7 @@ func ratesHistory(t *testing.T, gaps ...int64) (progress.Tracker, snapshot.Snaps
 		s["played"] = map[string]any{"totalSeconds": played, "levelSeconds": int64(10)}
 		cur = s
 		if i < len(gaps)-1 {
-			if err := h.Save("Piekasz", s); err != nil {
+			if err := h.Save("SampleHero", s); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -38,7 +38,7 @@ func ratesHistory(t *testing.T, gaps ...int64) (progress.Tracker, snapshot.Snaps
 
 func TestRatesFromSession(t *testing.T) {
 	tr, cur := ratesHistory(t, 0, 3600, 3600) // 2 h of play, +10000 XP, +6000 copper
-	r, err := tr.Rates("Piekasz", cur)
+	r, err := tr.Rates("SampleHero", cur)
 	if err != nil || !r.Known {
 		t.Fatalf("Rates: %+v %v", r, err)
 	}
@@ -49,11 +49,11 @@ func TestRatesFromSession(t *testing.T) {
 
 func TestRatesUnknownWhenTooShort(t *testing.T) {
 	tr, cur := ratesHistory(t, 0, 60) // one minute of play
-	r, err := tr.Rates("Piekasz", cur)
+	r, err := tr.Rates("SampleHero", cur)
 	if err != nil || r.Known {
 		t.Errorf("too short for a rate: %+v %v", r, err)
 	}
-	if _, err := (progress.Tracker{}).Rates("Piekasz", cur); err == nil {
+	if _, err := (progress.Tracker{}).Rates("SampleHero", cur); err == nil {
 		t.Error("without history Rates should return an error")
 	}
 }

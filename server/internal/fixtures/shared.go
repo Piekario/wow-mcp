@@ -12,7 +12,7 @@ import (
 	"wowmcp/internal/snapshot"
 )
 
-// Anonymized dumps shared by players (wow_share_dump), accepted into testdata/shared/. Every file there is
+// Synthetic shared-format regression fixtures manufactured from the API harness. Every file there is
 // checked by TestSharedDumps: dropping a new file in is all it takes to cover another class, client or language.
 
 // SharedCharacter is the key a shared dump is loaded under: the alias the anonymizer gives the character.

@@ -27,8 +27,8 @@ No code needed: a dump from a class, faction, client or language nobody has test
 contributions. `wow_share_dump` (or `wow-mcp --share-dump`) writes an anonymized file on your disk; you read it and attach
 it to a [Share a dump from your class](https://github.com/Piekario/wow-mcp/issues/new?template=share_dump.yml) issue, or
 let the server send it for you (`wow_send_shared_dump`, `wow-mcp --share-dump --send`) without a GitHub account.
-[docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) lists what is removed and kept and how an accepted dump becomes test data
-in `server/testdata/shared/`.
+[docs/SHARING_DUMPS.md](docs/SHARING_DUMPS.md) lists what is removed and kept. Maintainers reproduce reports with minimal synthetic test data; submitted
+player snapshots must not be copied into `server/testdata/shared/`.
 
 ## Sending a change
 

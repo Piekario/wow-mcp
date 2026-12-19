@@ -6,115 +6,152 @@ Based on auctionHouse, advise what to list on the auction house and at what pric
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
   "auctionHouse": {
-    "note": "No auction house prices. In game, open the auction house and search for the items you want to check (the addon saves what the results window shows), then type /mcp reload. Prices accumulate between visits."
+    "assumptions": "Profit is computed from the lowest buyout price per unit minus the 5% auction house cut. The listing deposit is lost if the item does not sell and is not counted here. Bound (Soulbound) and quest items cannot be listed.",
+    "count": 5,
+    "lastSearchPartial": "The last search had 120 results, and a page of 6 was saved. The lowest price may be on another page; sort the results by price.",
+    "lastVisit": "30 min ago",
+    "myAuctions": {
+      "auctions": [
+        {
+          "bid": "2s 0c",
+          "buyout": "4s 0c",
+          "count": 10,
+          "name": "Copper Ore",
+          "sold": true
+        }
+      ],
+      "checkedAgo": "30 min",
+      "count": 1,
+      "sold": 1
+    },
+    "prices": [
+      {
+        "bindType": 2,
+        "canAfford": true,
+        "classID": 2,
+        "dps": 9.7,
+        "equipLoc": "INVTYPE_RANGEDRIGHT",
+        "id": 2506,
+        "itemLevel": 19,
+        "levelOk": true,
+        "listings": 1,
+        "minBidPerUnit": "30s 0c",
+        "minBuyoutPerUnit": "42s 0c",
+        "name": "Hornwood Recurve Bow",
+        "quality": 2,
+        "qualityName": "Uncommon",
+        "quantity": 1,
+        "requiredLevel": 14,
+        "seenAgo": "30 min",
+        "sellPrice": 1500,
+        "source": "list",
+        "statTokens": {
+          "ITEM_MOD_AGILITY_SHORT": 3,
+          "ITEM_MOD_DAMAGE_PER_SECOND_SHORT": 9.7
+        },
+        "statsNote": "Saved without the row's tooltip (addon before 0.19.2): if this is a random-suffix item (of the Eagle, of the Monkey...), the stats here are the base item's, without the suffix. Browse the auction house for it again and type /mcp reload.",
+        "subType": "Bows",
+        "subclassID": 2,
+        "type": "Weapon",
+        "vsEquipped": {
+          "delta": {
+            "Agility": 3,
+            "DPS": 9.7,
+            "Item Level": 19
+          },
+          "equipped": "Light Hunting Bow",
+          "equippedNumbers": {},
+          "slot": "ranged"
+        }
+      },
+      {
+        "have": 7,
+        "id": 2318,
+        "listings": 2,
+        "minBidPerUnit": "8c",
+        "minBuyoutPerUnit": "15c",
+        "name": "Light Leather",
+        "quantity": 15,
+        "seenAgo": "30 min",
+        "source": "list",
+        "where": "bags"
+      },
+      {
+        "have": 14,
+        "id": 2589,
+        "listings": 1,
+        "minBidPerUnit": "5c",
+        "name": "Linen Cloth",
+        "quantity": 20,
+        "seenAgo": "30 min",
+        "source": "list",
+        "where": "bags"
+      },
+      {
+        "canAfford": true,
+        "classID": 2,
+        "equipLoc": "INVTYPE_RANGEDRIGHT",
+        "id": 2507,
+        "listings": 1,
+        "minBidPerUnit": "20s 0c",
+        "minBuyoutPerUnit": "31s 0c",
+        "name": "Ranger's Shortbow",
+        "quantity": 1,
+        "seenAgo": "30 min",
+        "source": "list",
+        "subType": "Bows",
+        "subclassID": 2,
+        "type": "Weapon"
+      },
+      {
+        "id": 2508,
+        "listings": 1,
+        "minBidPerUnit": "30c",
+        "minBuyoutPerUnit": "40c",
+        "name": "Silk Thread",
+        "quantity": 20,
+        "seenAgo": "30 min",
+        "source": "list"
+      }
+    ],
+    "sellOnAH": [
+      {
+        "advice": "auction",
+        "afterCutTotal": "98c",
+        "auctionPerUnit": "15c",
+        "have": 7,
+        "name": "Light Leather",
+        "vendorTotal": "0c",
+        "where": "bags"
+      }
+    ],
+    "sellOnAHSummary": "Listing the items with advice=auction: about 98c after the cut instead of 0c from a vendor."
   },
-  "money": "3g 68s 97c",
+  "money": "52s 12c",
   "professions": [
-    "Mining 62/150",
-    "Skinning 75/75",
-    "First Aid 37/75",
-    "Fishing 21/75",
-    "Cooking 13/75"
+    "Skinning 96/150",
+    "Mining 71/75",
+    "Cooking 52/75"
   ],
   "quests": [
     {
-      "objectives": "Bring Parker's lunch to Guard Parker.  He patrols the road leading to Darkshire.",
-      "title": "A Free Lunch"
+      "objectives": "Scaber Stalk: 5/5; Death Cap: 0/1",
+      "title": "Cave Mushrooms"
     },
     {
-      "objectives": "0/1 Keg of Thunderbrew; 0/1 Cask of Merlot; 0/1 Bottle of Moonshine; 0/1 Skin of Sweet Rum",
-      "title": "Dry Times"
-    },
-    {
-      "objectives": "0/10 Redridge Mongrel slain; 0/6 Redridge Poacher slain",
-      "title": "Assessing the Threat"
-    },
-    {
-      "objectives": "0/5 Spiked Collar",
-      "title": "Show of Force"
-    },
-    {
-      "objectives": "0/8 Murloc Fin",
-      "title": "Murloc Poachers"
-    },
-    {
-      "objectives": "Take the Glyph of Azora to the Lion Statue near the Tower of Ilgalar in Redridge.",
-      "title": "A Watchful Eye"
-    },
-    {
-      "objectives": "0/10 Spotted Sunfish",
-      "title": "Selling Fish"
-    },
-    {
-      "objectives": "0/10 Shadowhide Pendant",
-      "title": "Solomon's Law"
-    },
-    {
-      "objectives": "0/1 Fangore's Paw",
-      "title": "WANTED: Lieutenant Fangore"
-    },
-    {
-      "objectives": "0/1 A Simple Compass",
-      "title": "Humble Beginnings"
-    },
-    {
-      "objectives": "Deliver the Letter to the City Architect to Baros Alexston in Stormwind.",
-      "title": "The Unsent Letter"
-    },
-    {
-      "objectives": "0/4 Miners' Union Card",
-      "title": "Collecting Memories"
-    },
-    {
-      "objectives": "1/1 Gnoam Sprecklesprocket",
-      "title": "Underground Assault"
-    },
-    {
-      "objectives": "0/15 Defias Trapper slain; 2/15 Defias Smuggler slain",
-      "title": "The People's Militia"
-    },
-    {
-      "objectives": "0/6 Fine Crab Chunks",
-      "title": "Fruit of the Sea"
-    },
-    {
-      "objectives": "Bring the Book: The Powers Below to Gerrig Bonegrip in the Forlorn Cavern, Ironforge.",
-      "title": "The Powers Below"
-    },
-    {
-      "objectives": "0/4 Worn Parchment",
-      "title": "The Tower of Althalaxx"
-    },
-    {
-      "objectives": "0/5 Fine Moonstalker Pelt",
-      "title": "A Lost Master"
-    },
-    {
-      "objectives": "0/6 Pristine Leopard Pelt",
-      "title": "Never Saddle on Quality"
-    },
-    {
-      "objectives": "Deliver the Blood-Stained Letter to Avette Fellwood in Duskwood.",
-      "title": "Remember That I Love You"
-    },
-    {
-      "objectives": "0/1 Bingles' Wrench; 0/1 Bingles' Screwdriver; 0/1 Bingles' Hammer; 0/1 Bingles' Blastencapper",
-      "title": "Bingles' Missing Supplies"
-    },
-    {
-      "objectives": "Deliver Hollee's Note to Tarrel Rockweaver near Menethil Harbor in the Wetlands.",
-      "title": "Unrequited Love"
+      "objectives": "Murkdeep slain: 0/1",
+      "title": "WANTED: Murkdeep!"
     }
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   }
 }
 ```

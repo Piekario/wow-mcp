@@ -3,7 +3,7 @@ WowMcpDB = {
 ["beasts"] = {
 },
 ["characters"] = {
-["Piekasz"] = {
+["SampleHero"] = {
 ["achievements"] = {
 ["categories"] = {
 {
@@ -237,7 +237,7 @@ WowMcpDB = {
 },
 ["actionBars"] = {
 },
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["auctions"] = {
 ["capturedAt"] = 1794760000,
 ["lastSearchPartial"] = {
@@ -424,7 +424,7 @@ WowMcpDB = {
 ["beasts"] = {
 },
 ["character"] = {
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["bindLocation"] = "Auberdine",
 ["class"] = "Hunter",
 ["classToken"] = "HUNTER",
@@ -436,7 +436,7 @@ WowMcpDB = {
 ["locale"] = "enUS",
 ["mapID"] = 1453,
 ["moneyCopper"] = 5212,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["race"] = "Night Elf",
 ["raceToken"] = "NightElf",
 ["restedXp"] = 4000,
@@ -654,7 +654,7 @@ WowMcpDB = {
 ["class"] = "Hunter",
 ["classToken"] = "HUNTER",
 ["level"] = 20,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["online"] = true,
 ["race"] = "Night Elf",
 ["role"] = "DAMAGER",
@@ -1203,7 +1203,7 @@ WowMcpDB = {
 },
 },
 },
-["last"] = "Piekasz",
+["last"] = "SampleHero",
 ["schema"] = 2,
 ["settings"] = {
 ["disabledSections"] = {

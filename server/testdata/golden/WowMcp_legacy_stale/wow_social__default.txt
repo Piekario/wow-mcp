@@ -164,7 +164,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
   "privacy": "The addon reads only what the client has in memory after the social or guild window is opened; it never asks the game server for these lists itself. The list is the state at the time of saving (capturedAge), so who is online may have changed.",
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."

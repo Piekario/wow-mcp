@@ -6,18 +6,19 @@
   "added": {
     "id": "g7",
     "type": "item",
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
+    "character": "SampleHero",
     "target": 1500,
     "item": "Sharp Arrow"
   },
   "file": "<GOALS>",
   "goal": "1500 x Sharp Arrow",
   "progress": {
-    "current": "2124 (bags 2124, bank 0, equipped 0)",
-    "done": true,
+    "current": "200 (bags 200, bank 0, equipped 0)",
+    "done": false,
     "goal": "1500 x Sharp Arrow",
     "id": "g7",
-    "percent": 100,
+    "missing": 1300,
+    "percent": 13.3,
     "type": "item"
   }
 }

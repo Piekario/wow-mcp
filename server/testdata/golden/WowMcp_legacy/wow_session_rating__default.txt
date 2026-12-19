@@ -15,7 +15,7 @@
   "note": "Too few sessions to compare: 1 reliable, at least 3 needed (the current one and two earlier ones).",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "totalSessions": 1

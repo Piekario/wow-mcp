@@ -8,15 +8,15 @@
   "current": {
     "goldPerHour": "+12s 50c",
     "hours": 2,
-    "questsPerHour": 0.5,
-    "start": "2026-11-15 20:43",
-    "xpPerHour": 13800
+    "questsPerHour": 0,
+    "start": "2026-11-15 14:26",
+    "xpPerHour": 10800
   },
   "note": "Too few sessions to compare: 1 reliable, at least 3 needed (the current one and two earlier ones).",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   },
   "totalSessions": 1
 }

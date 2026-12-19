@@ -1,10 +1,10 @@
 # tool wow_share_dump variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {
   "character": {
-    "addonVersion": "0.23.1",
+    "addonVersion": "0.23.2",
     "class": "HUNTER",
     "clientBuild": "70938",
     "clientVersion": "1.60.1",
