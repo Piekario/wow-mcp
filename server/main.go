@@ -42,7 +42,7 @@ import (
 
 const (
 	serverName    = "wow-mcp"
-	serverVersion = "0.23.1"
+	serverVersion = "0.23.2"
 	watchInterval = 5 * time.Second
 )
 

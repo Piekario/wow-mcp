@@ -9,9 +9,10 @@ based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` 
 
 ## Unreleased
 
-Changes below are planned for 0.23.2. Runtime versions remain at 0.23.1 after reverting
-the accidental version bump on main. No broad in-game validation of the planned release
-has been performed; existing shared dumps and API mocks cover individual fixes.
+## 0.23.2
+
+Addon 0.23.2 and server 0.23.2. No broad in-game validation of this release has been
+performed; existing shared dumps and API mocks cover individual fixes.
 
 - **Recipe lists on Forever.** Opening several professions before one `/mcp reload` keeps their recipes separate,
   even when the client returns a blank child profession name or the previous window's recipes during a switch.

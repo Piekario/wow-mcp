@@ -237,7 +237,7 @@ WowMcpDB = {
 },
 ["actionBars"] = {
 },
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["auctions"] = {
 ["capturedAt"] = 1794760000,
 ["lastSearchPartial"] = {
@@ -424,7 +424,7 @@ WowMcpDB = {
 ["beasts"] = {
 },
 ["character"] = {
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["bindLocation"] = "Auberdine",
 ["class"] = "Hunter",
 ["classToken"] = "HUNTER",
