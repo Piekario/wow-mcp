@@ -22,7 +22,7 @@ import (
 )
 
 func TestStaleWarningLine(t *testing.T) {
-	meta := fixtures.At(3*time.Hour+20*time.Minute).SnapshotMeta("Piekasz", fixtures.Forever(t))
+	meta := fixtures.At(3*time.Hour+20*time.Minute).SnapshotMeta("SampleHero", fixtures.Forever(t))
 	res, _, err := textResult(map[string]any{"snapshot": meta})
 	if err != nil {
 		t.Fatal(err)
@@ -37,7 +37,7 @@ func writeDump(t *testing.T, path string, s snapshot.Snapshot) {
 	t.Helper()
 	var b strings.Builder
 	b.WriteString("WowMcpDB = ")
-	encodeLua(&b, map[string]any{"last": "Piekasz", "characters": map[string]any{"Piekasz": map[string]any(s)}})
+	encodeLua(&b, map[string]any{"last": "SampleHero", "characters": map[string]any{"SampleHero": map[string]any(s)}})
 	if err := os.WriteFile(path, []byte(b.String()), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -142,8 +142,8 @@ func TestServerEndToEnd(t *testing.T) {
 		"wow_progress":      {nil, []string{`"xpGained": 20600`, "nextLevel", "play time from /played"}},
 		"wow_recipes":       {map[string]any{"profession": "Leatherworking"}, []string{"Embossed Leather Gloves", "Coarse Thread 2"}},
 		"wow_mail":          {nil, []string{"Auction House", "Linen Cloth x20"}},
-		"wow_cooldowns":     {map[string]any{"all": true}, []string{"Hearthstone", `"character": "Piekasz"`}},
-		"wow_account":       {nil, []string{"totalMoney", "Piekasz"}},
+		"wow_cooldowns":     {map[string]any{"all": true}, []string{"Hearthstone", `"character": "SampleHero"`}},
+		"wow_account":       {nil, []string{"totalMoney", "SampleHero"}},
 		"wow_find_item":     {map[string]any{"item": "Linen Cloth"}, []string{`"where": "mail"`, `"total": 54`}},
 		"wow_character":     {nil, []string{"Honor Points", "playedTime"}},
 		"wow_bags":          {nil, []string{"ammo"}},

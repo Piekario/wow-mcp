@@ -14,7 +14,7 @@ import (
 )
 
 // ExpectedVersion is the addon version that collects every section this server uses.
-const ExpectedVersion = "0.23.1"
+const ExpectedVersion = "0.23.2"
 
 // SectionTiming is how long the addon took over one section. Name is kept as the dump has it.
 type SectionTiming struct {
@@ -40,6 +40,9 @@ type WindowStatus struct {
 	Present  bool
 	Captured snapshot.Captured
 }
+
+// Older says whether the addon version is older than the given one; an empty (unknown) version counts as older.
+func Older(version, than string) bool { return version == "" || versionLess(version, than) }
 
 // versionLess compares versions such as 0.2.0 < 0.3.0 numerically.
 func versionLess(a, b string) bool {

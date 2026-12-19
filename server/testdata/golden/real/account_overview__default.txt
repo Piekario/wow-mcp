@@ -6,7 +6,7 @@ Review all characters: total gold, each one's level and professions, which profe
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
@@ -15,31 +15,29 @@ Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever
       {
         "ageMinutes": 30,
         "class": "Hunter",
-        "dumpedAt": "2026-11-15 23:43:01",
-        "freeBagSlots": 14,
-        "level": 22,
-        "money": "3g 68s 97c",
-        "moneyCopper": 36897,
-        "name": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-        "played": "29 h 54 min",
+        "dumpedAt": "2026-11-15 16:50:00",
+        "freeBagSlots": 27,
+        "level": 20,
+        "money": "52s 12c",
+        "moneyCopper": 5212,
+        "name": "SampleHero",
+        "played": "4 d 4 h",
         "professions": [
-          "Mining 62/150",
-          "Skinning 75/75",
-          "First Aid 37/75",
-          "Fishing 21/75",
-          "Cooking 13/75"
+          "Skinning 96/150",
+          "Mining 71/75",
+          "Cooking 52/75"
         ],
         "race": "Night Elf",
-        "restedXp": 2,
-        "xpPercent": 68.4,
-        "zone": "Westfall"
+        "restedXp": 4000,
+        "xpPercent": 5.6,
+        "zone": "Stormwind City"
       }
     ],
     "count": 1,
-    "lastCharacter": "Piekasz-CAMWOW EU4 Realm 7 PvE",
+    "lastCharacter": "SampleHero",
     "note": "Each character's data comes from its latest dump (ageMinutes). A character appears here after logging in with it with the addon enabled and running /mcp reload (or after logging out, because the addon dumps then by itself).",
-    "totalMoney": "3g 68s 97c",
-    "totalMoneyCopper": 36897
+    "totalMoney": "52s 12c",
+    "totalMoneyCopper": 5212
   },
   "cooldowns": {
     "cooldowns": [],
@@ -48,8 +46,8 @@ Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   }
 }
 ```

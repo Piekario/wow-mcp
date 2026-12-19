@@ -6,7 +6,7 @@
   "count": 1,
   "crafters": [
     {
-      "character": "Piekasz",
+      "character": "SampleHero",
       "professions": [
         {
           "capturedAgeMinutes": 200,
@@ -28,7 +28,7 @@
                   "crafterHas": 7,
                   "holders": [
                     {
-                      "character": "Piekasz",
+                      "character": "SampleHero",
                       "count": 7
                     }
                   ],
@@ -52,7 +52,7 @@
                   "crafterHas": 7,
                   "holders": [
                     {
-                      "character": "Piekasz",
+                      "character": "SampleHero",
                       "count": 7
                     }
                   ],

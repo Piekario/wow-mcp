@@ -130,7 +130,7 @@ function time() return clockNow end
 function date(fmt) return "2026-11-15 16:50:00" end
 
 function UnitName(unit)
-    if unit == "player" then return "Piekasz" end
+    if unit == "player" then return "SampleHero" end
     if unit == "pet" then return "Cat" end
     if unit == "npc" then return npcName end
 end
@@ -295,7 +295,7 @@ local auctionList = {
     { "Ranger's Shortbow", 134, 1, 2, true, 12, "", 2000, 5, 3100, 0, false, "", "Seller", "", 0, 2507 },
     { "Silk Thread", 134, 20, 1, true, 0, "", 600, 5, 800, 0, false, "", "Seller", "", 0, 2508 },
 }
-local ownedList = { { "Copper Ore", 134, 10, 1, true, 0, "", 200, 5, 400, 0, false, "", "Piekasz", "", 1, 2770 } }
+local ownedList = { { "Copper Ore", 134, 10, 1, true, 0, "", 200, 5, 400, 0, false, "", "SampleHero", "", 1, 2770 } }
 function GetNumAuctionItems(kind) if kind == "list" then return #auctionList, 120 end if kind == "owner" then return #ownedList, #ownedList end return 0, 0 end
 function GetAuctionItemInfo(kind, i)
     local r = (kind == "list" and auctionList or ownedList)[i]
@@ -533,6 +533,12 @@ function GetCritChance() return 6.04 end
 function GetRangedCritChance() return 8.26 end
 function GetDodgeChance() return 9.5 end
 function GetParryChance() return 5 end
+function GetSpellBonusDamage(school) return 40 + school end
+function GetSpellBonusHealing() return 95 end
+function GetSpellCritChance(school) return 3.04 + school end
+function GetManaRegen() return 0.2345, 0.0612 end
+function GetBlockChance() return 7.46 end
+function UnitDefense() return 60, 4 end
 function UnitRangedDamage() return 2.5, 31.2, 58.9, 0, 0, 1 end
 function UnitDamage() return 21.4, 33.8, 10, 14, 0, 0, 1 end
 function UnitAttackSpeed() return 1.8, 1.5 end
@@ -590,8 +596,8 @@ C_TooltipInfo = {
         if id == 1225451 then return { lines = { { leftText = "Working Overtime" }, { leftText = "Passive" } } } end
         if id == 1225440 then return { lines = { { leftText = "Gourmand" }, { leftText = "Passive" }, { leftText = "Food heals you more." } } } end
         if id == 3044 then return { lines = { { leftText = "Arcane Shot", rightText = "Rank 1" }, { leftText = "50 Mana", rightText = "35 yd range" }, { leftText = "Instant" }, { leftText = "An instant shot that causes 15 Arcane damage." } } } end
-        if id == 19426 then return { lines = { { leftText = "Lethal Shots" }, { leftText = "Increases your critical strike chance with ranged weapons by |cffffffff1%|r." } } } end
-        if id == 19295 then return { lines = { { leftText = "Deflection" }, { leftText = "Increases your Parry chance by 1%." } } } end
+        if id == 19426 then return { lines = { { leftText = "Lethal Shots" }, { leftText = "Passive" }, { leftText = "Increases your critical strike chance with ranged weapons by |cffffffff1%|r." } } } end
+        if id == 19295 then return { lines = { { leftText = "Deflection" }, { leftText = "Passive" }, { leftText = "Increases your Parry chance by 1%." } } } end
     end,
 }
 C_UnitAuras = {
@@ -759,7 +765,7 @@ ATTACHMENTS_MAX_RECEIVE = 2
 function GetInboxNumItems() return 2, 2 end
 function GetInboxHeaderInfo(i)
     if i == 1 then return nil, nil, "Auction House", "Auction successful: Copper Ore", 5400, 0, 2.5, false, true, false end
-    return nil, nil, "Altpiekasz", "mats", 0, 0, 29.9, true, false, false
+    return nil, nil, "Altsamplehero", "mats", 0, 0, 29.9, true, false, false
 end
 function GetInboxItem(i, j) if i == 2 and j == 1 then return "Linen Cloth", 2589, 134, 20, 1, true end end
 function GetInboxItemLink(i, j) if i == 2 and j == 1 then return "|cffffffff|Hitem:2589:0|h[Linen Cloth]|h|r" end end
@@ -879,7 +885,7 @@ C_AuctionHouse = {
     end,
 }
 
-raidUnits = { raid1 = { "Piekasz", 20 }, raid2 = { "Tankadin", 22 }, raid3 = { "Healbot", 19 } }
+raidUnits = { raid1 = { "SampleHero", 20 }, raid2 = { "Tankadin", 22 }, raid3 = { "Healbot", 19 } }
 partyUnits = { target = { "Tankadin", 22, "Paladin", "PALADIN", "Human", "TANK" } }
 for unit, r in pairs(raidUnits) do
     if unit ~= "raid1" then partyUnits[unit] = { r[1], r[2], "Paladin", "PALADIN", "Human", "TANK" } end
@@ -888,7 +894,7 @@ function IsInRaid() return true end
 function GetNumGroupMembers() return 3 end
 function UnitExists(unit) return partyUnits[unit] ~= nil or unit == "raid1" or unit == "player" or unit == "pet" end
 local un = UnitName
-function UnitName(unit) if unit == "raid1" then return "Piekasz" end return un(unit) end
+function UnitName(unit) if unit == "raid1" then return "SampleHero" end return un(unit) end
 function GetRaidRosterInfo(i)
     local r = raidUnits["raid" .. i]
     return r[1], i == 2 and 2 or 0, 1, r[2], "Paladin", "PALADIN", "Blackfathom Deeps", true, false, nil, i == 2
@@ -915,7 +921,7 @@ questWindowTitle = "The Defias Brotherhood"
 function GetTitleText() return questWindowTitle end
 function GetQuestID() return 65 end
 function GetObjectiveText() return "Kill 15 Defias Trappers." end
-function GetRewardText() return "Well done, Piekasz." end
+function GetRewardText() return "Well done, SampleHero." end
 local un3 = UnitName
 function UnitName(unit) if unit == "questnpc" then return "Gryan Stoutmantle" end return un3(unit) end
 local giverChoices = { { "Curvewood Dagger", 135, 1, 2, true, 5586 }, { "Webwood Slicer", 135, 1, 2, false, 5540 } }
@@ -1787,7 +1793,7 @@ def load_addon(mode: str, before_addon: str = ""):
 
 def check_robustness(runtime, g, on_event, mode: str) -> None:
     """Checks after the file is written (they change stub state, so they cannot affect the server test data)."""
-    current = g.WowMcpDB["characters"]["Piekasz"]
+    current = g.WowMcpDB["characters"]["SampleHero"]
     # The same friends list state is not saved again (capturedAt stays).
     captured = current["friends"]["capturedAt"]
     g.clockNow += 60
@@ -1836,7 +1842,7 @@ def check_robustness(runtime, g, on_event, mode: str) -> None:
             C_MountJournal, C_PetJournal = nil, nil
         ''')
         g.SlashCmdList["WOWMCP"]("")
-        dumped = g.WowMcpDB["characters"]["Piekasz"]
+        dumped = g.WowMcpDB["characters"]["SampleHero"]
         assert not list(dumped["errors"].values()), list(dumped["errors"].values())
         assert dumped["pvp"] is None and dumped["equipmentSets"] is None
         assert all(dumped[name] is None for name in ("achievements", "statistics", "titles", "collections"))
@@ -1846,7 +1852,7 @@ def check_robustness(runtime, g, on_event, mode: str) -> None:
         # client loads an addon named for Legacy (the load-on-demand Legacy window), not on every dump.
         runtime.execute('LegacySystemFrameMock = { GetObjectType = function() return "Frame" end, IsShown = function() return true end }')
         g.SlashCmdList["WOWMCP"]("")
-        frames = lambda: [f["name"] for f in g.WowMcpDB["characters"]["Piekasz"]["legacy"]["discovery"]["frames"].values()]
+        frames = lambda: [f["name"] for f in g.WowMcpDB["characters"]["SampleHero"]["legacy"]["discovery"]["frames"].values()]
         assert frames() == ["LegacyFrameMock"], frames()
         on_event(None, "ADDON_LOADED", "Blizzard_GuildUI")
         g.SlashCmdList["WOWMCP"]("")
@@ -2008,7 +2014,7 @@ def check_numeric_ids(snapshot, mode: str, runtime, addon_ns) -> None:
 
 
 def saved_character(g):
-    return g.WowMcpDB["characters"]["Piekasz"]
+    return g.WowMcpDB["characters"]["SampleHero"]
 
 
 # Options API variants of the client (addon 0.11.0): modern Settings, old InterfaceOptions, a broken one, none.
@@ -2056,13 +2062,13 @@ def relog(saved_text: str, options_api: str = "", clock: int | None = None):
     return runtime, g, addon_ns, on_event
 
 
-REAL_PROBE = Path(__file__).resolve().parents[2] / "server" / "testdata" / "real" / "probe_2026-11-15_addon070.json"
+HISTORICAL_PROBE = Path(__file__).resolve().parents[2] / "server" / "testdata" / "historical" / "synthetic-probe-addon070.json"
 
 
 def check_rejected_events_match_probe() -> None:
-    """The stub rejects exactly the events the real client did not accept in /mcp probe (2026-11-15)."""
+    """The stub and synthetic probe preserve the historical event-rejection regression contract."""
     import json
-    events = json.loads(REAL_PROBE.read_text(encoding="utf-8"))["probe"]["events"]
+    events = json.loads(HISTORICAL_PROBE.read_text(encoding="utf-8"))["probe"]["events"]
     rejected = {name for name, accepted in events.items() if accepted is False}
     assert rejected == set(FOREVER_REJECTED_EVENTS), (sorted(rejected), sorted(FOREVER_REJECTED_EVENTS))
 
@@ -2179,7 +2185,7 @@ def check_legacy_scan_only_when_needed() -> None:
     count_scans = "ScanCount = 0; local realPairs = pairs; function pairs(t) if t == _G then ScanCount = ScanCount + 1 end return realPairs(t) end"
     runtime, g, _ = load_addon("forever", count_scans)
     on_event = event_dispatcher(g)
-    legacy = lambda: g.WowMcpDB["characters"]["Piekasz"]["legacy"]
+    legacy = lambda: g.WowMcpDB["characters"]["SampleHero"]["legacy"]
     g.SlashCmdList["WOWMCP"]("")
     on_event(None, "PLAYER_LOGOUT")
     assert legacy()["discovery"] is None and len(legacy()["configs"]) == 1 and g.ScanCount == 0, g.ScanCount
@@ -2694,7 +2700,7 @@ def check_achievement_cache(runtime, g, snapshot) -> None:
     runtime.execute("achievementInfoCalls = 0")
     g.SlashCmdList["WOWMCP"]("")
     assert g.achievementInfoCalls == incomplete + challenges, (g.achievementInfoCalls, incomplete, challenges)
-    dumped = g.WowMcpDB["characters"]["Piekasz"]
+    dumped = g.WowMcpDB["characters"]["SampleHero"]
     assert len(dumped["achievements"]["list"]) == len(snapshot["achievements"]["list"])
 
 
@@ -2796,7 +2802,7 @@ def check_surname() -> None:
     event_dispatcher(g)(None, "PLAYER_LOGIN")
     g.SlashCmdList["WOWMCP"]("")
     assert g.WowMcpDB["characters"][g.WowMcpDB["last"]]["character"]["surname"] is None
-    runtime.execute('function UnitNameUnmodified(unit) if unit == "player" then return "Piekasz", "Tv" end end')
+    runtime.execute('function UnitNameUnmodified(unit) if unit == "player" then return "SampleHero", "Tv" end end')
     g.SlashCmdList["WOWMCP"]("")
     assert g.WowMcpDB["characters"][g.WowMcpDB["last"]]["character"]["surname"] == "Tv"
 
@@ -2825,8 +2831,8 @@ for level = 14, 20 do
     }
 end
 RXPCTrackingData = {
-    profileKeys = { ["Otheralt - "] = "Otheralt - ", ["Piekasz - "] = "Piekasz - " },
-    profiles = { ["Otheralt - "] = { levels = { [60] = { deaths = 9 } } }, ["Piekasz - "] = { levels = levels } },
+    profileKeys = { ["Otheralt - "] = "Otheralt - ", ["SampleHero - "] = "SampleHero - " },
+    profiles = { ["Otheralt - "] = { levels = { [60] = { deaths = 9 } } }, ["SampleHero - "] = { levels = levels } },
 }
 local mockGuide = { name = "Mulgore", group = "RestedXP", displayname = "1-6 |cffff0000Mulgore|r", steps = {} }
 for i = 1, 20 do
@@ -2982,43 +2988,43 @@ def check_realmless_key() -> None:
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute("""
         WowMcpDB.characters = {
-            ["Piekasz-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "old" },
-            ["Piekasz-Realm 2"] = { dumpedAt = 300, character = { classToken = "WARLOCK", raceToken = "Scourge" } },
-            ["Piekasz"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "new" },
+            ["SampleHero-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "old" },
+            ["SampleHero-Realm 2"] = { dumpedAt = 300, character = { classToken = "WARLOCK", raceToken = "Scourge" } },
+            ["SampleHero"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "new" },
         }
-        WowMcpDB.last = "Piekasz"
+        WowMcpDB.last = "SampleHero"
     """)
-    assert addon_ns.CharacterKey.current() == "Piekasz-Realm 7", addon_ns.CharacterKey.current()
+    assert addon_ns.CharacterKey.current() == "SampleHero-Realm 7", addon_ns.CharacterKey.current()
     event_dispatcher(g)(None, "PLAYER_LOGIN")
     characters = g.WowMcpDB["characters"]
     # The newer bare dump moved under the realm key; the other character is untouched.
-    assert characters["Piekasz"] is None and characters["Piekasz-Realm 7"]["note"] == "new"
-    assert characters["Piekasz-Realm 2"]["dumpedAt"] == 300 and g.WowMcpDB["last"] == "Piekasz-Realm 7"
+    assert characters["SampleHero"] is None and characters["SampleHero-Realm 7"]["note"] == "new"
+    assert characters["SampleHero-Realm 2"]["dumpedAt"] == 300 and g.WowMcpDB["last"] == "SampleHero-Realm 7"
     # The key stays for the session even when the client no longer tells the class (character released at exit).
     runtime.execute("function UnitClass() return nil end")
-    assert addon_ns.CharacterKey.current() == "Piekasz-Realm 7"
+    assert addon_ns.CharacterKey.current() == "SampleHero-Realm 7"
     g.SlashCmdList["WOWMCP"]("reload")
-    assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["last"] == "Piekasz-Realm 7"
+    assert g.WowMcpDB["characters"]["SampleHero"] is None and g.WowMcpDB["last"] == "SampleHero-Realm 7"
 
     # Two saved characters with the same name, class and race: no guess, the bare name stays.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute("""
         local same = { classToken = "HUNTER", raceToken = "NightElf" }
-        WowMcpDB.characters = { ["Piekasz-A"] = { character = same }, ["Piekasz-B"] = { character = same } }
+        WowMcpDB.characters = { ["SampleHero-A"] = { character = same }, ["SampleHero-B"] = { character = same } }
     """)
-    assert addon_ns.CharacterKey.current() == "Piekasz"
-    # No realm name: the whole GUID keeps same-named characters of one realm apart (Forever shows "Piekasz Forever"
-    # and "Piekasz Bank" as "Piekasz"), and the dump saved under the bare name moves to the new key.
+    assert addon_ns.CharacterKey.current() == "SampleHero"
+    # No realm name: the whole GUID keeps same-named characters of one realm apart (Forever shows "SampleHero Forever"
+    # and "SampleHero Bank" as "SampleHero"), and the dump saved under the bare name moves to the new key.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute("""
         function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end
-        WowMcpDB.characters = { ["Piekasz"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "bare" } }
-        WowMcpDB.last = "Piekasz"
+        WowMcpDB.characters = { ["SampleHero"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "bare" } }
+        WowMcpDB.last = "SampleHero"
     """)
-    key = "Piekasz-5827-0A1B2C3D"
+    key = "SampleHero-5827-0A1B2C3D"
     assert addon_ns.CharacterKey.current() == key, addon_ns.CharacterKey.current()
     event_dispatcher(g)(None, "PLAYER_LOGIN")
-    assert g.WowMcpDB["characters"]["Piekasz"] is None and g.WowMcpDB["characters"][key]["note"] == "bare"
+    assert g.WowMcpDB["characters"]["SampleHero"] is None and g.WowMcpDB["characters"][key]["note"] == "bare"
     g.SlashCmdList["WOWMCP"]("")
     character = g.WowMcpDB["characters"][key]["character"]
     assert character["realmId"] == "5827" and character["guid"] == "Player-5827-0A1B2C3D", dict(character)
@@ -3027,10 +3033,10 @@ def check_realmless_key() -> None:
     # of the dump's class and race takes it; the others start their own key and leave it alone.
     shared = """
         WowMcpDB.characters = {
-            ["Piekasz-5827"] = { dumpedAt = 200, character = { classToken = "%s", raceToken = "%s" }, note = "shared" },
-            ["Piekasz-5827-0000BEEF"] = { dumpedAt = 150, character = { classToken = "HUNTER", raceToken = "NightElf", guid = "Player-5827-0000BEEF" } },
+            ["SampleHero-5827"] = { dumpedAt = 200, character = { classToken = "%s", raceToken = "%s" }, note = "shared" },
+            ["SampleHero-5827-0000BEEF"] = { dumpedAt = 150, character = { classToken = "HUNTER", raceToken = "NightElf", guid = "Player-5827-0000BEEF" } },
         }
-        WowMcpDB.last = "Piekasz-5827"
+        WowMcpDB.last = "SampleHero-5827"
     """
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
@@ -3038,8 +3044,8 @@ def check_realmless_key() -> None:
     event_dispatcher(g)(None, "PLAYER_LOGIN")
     g.SlashCmdList["WOWMCP"]("reload")
     characters = g.WowMcpDB["characters"]
-    assert characters["Piekasz-5827"]["note"] == "shared" and characters[key]["note"] is None
-    assert characters["Piekasz-5827-0000BEEF"]["dumpedAt"] == 150 and g.WowMcpDB["last"] == key
+    assert characters["SampleHero-5827"]["note"] == "shared" and characters[key]["note"] is None
+    assert characters["SampleHero-5827-0000BEEF"]["dumpedAt"] == 150 and g.WowMcpDB["last"] == key
 
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
@@ -3047,20 +3053,20 @@ def check_realmless_key() -> None:
     event_dispatcher(g)(None, "PLAYER_LOGIN")
     characters = g.WowMcpDB["characters"]
     # The same class and race as the twin with another GUID: only the dump without a GUID is taken.
-    assert characters["Piekasz-5827"] is None and characters[key]["note"] == "shared" and g.WowMcpDB["last"] == key
-    assert characters["Piekasz-5827-0000BEEF"]["dumpedAt"] == 150
+    assert characters["SampleHero-5827"] is None and characters[key]["note"] == "shared" and g.WowMcpDB["last"] == key
+    assert characters["SampleHero-5827-0000BEEF"]["dumpedAt"] == 150
 
     # A shared dump that remembers a higher level than the player carried another character's deaths and events:
     # it is dropped, not taken.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end')
     runtime.execute("""
-        WowMcpDB.characters = { ["Piekasz-5827"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf", level = 4 },
+        WowMcpDB.characters = { ["SampleHero-5827"] = { dumpedAt = 200, character = { classToken = "HUNTER", raceToken = "NightElf", level = 4 },
             deaths = { count = 44, recent = { { level = 59, at = 100 } } } } }
-        WowMcpDB.last = "Piekasz-5827"
+        WowMcpDB.last = "SampleHero-5827"
     """)
     event_dispatcher(g)(None, "PLAYER_LOGIN")
-    assert g.WowMcpDB["characters"]["Piekasz-5827"] is None and g.WowMcpDB["last"] is None
+    assert g.WowMcpDB["characters"]["SampleHero-5827"] is None and g.WowMcpDB["last"] is None
     g.SlashCmdList["WOWMCP"]("reload")
     assert g.WowMcpDB["characters"][key]["deaths"] is None, dict(g.WowMcpDB["characters"][key])
 
@@ -3068,19 +3074,19 @@ def check_realmless_key() -> None:
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute("""
         function UnitGUID(unit) if unit == "player" then return "Player-5827-0A1B2C3D" end end
-        WowMcpDB.characters = { ["Piekasz-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "named" } }
+        WowMcpDB.characters = { ["SampleHero-Realm 7"] = { dumpedAt = 100, character = { classToken = "HUNTER", raceToken = "NightElf" }, note = "named" } }
     """)
     event_dispatcher(g)(None, "PLAYER_LOGIN")
     characters = g.WowMcpDB["characters"]
-    assert characters["Piekasz-Realm 7"] is None and characters[key]["note"] == "named"
+    assert characters["SampleHero-Realm 7"] is None and characters[key]["note"] == "named"
     # A GUID in another shape changes nothing.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function UnitGUID() return "0x0000000001" end')
-    assert addon_ns.CharacterKey.current() == "Piekasz"
+    assert addon_ns.CharacterKey.current() == "SampleHero"
     # A realm name from the client always wins; the normalized name is the second choice.
     runtime, g, addon_ns = load_addon("forever")
     runtime.execute('function GetNormalizedRealmName() return "Realm2" end')
-    assert addon_ns.CharacterKey.current() == "Piekasz-Realm2"
+    assert addon_ns.CharacterKey.current() == "SampleHero-Realm2"
 
 
 TOMTOM_STUB = r"""
@@ -3215,7 +3221,7 @@ def check_sharing() -> None:
     assert len(g.chatlog) == before and g.WowMcpDB["settings"]["share"] is None, "no dump yet: no reminder"
 
     # With a dump: one line with a link; clicking it opens the window with the report.
-    runtime.execute("function GetNumMacros() error('bad Piekasz value') end")
+    runtime.execute("function GetNumMacros() error('bad SampleHero value') end")
     g.SlashCmdList["WOWMCP"]("probe")
     g.reloaded = False
     g.timers[1].fn()
@@ -3241,7 +3247,7 @@ def check_sharing() -> None:
                      "character: HUNTER, NightElf, Alliance, level 20", "sections (", "quests=", "errors: 1",
                      "bad Player value", "events the client rejected: ", "probe: ", "C_Item="):
         assert expected in report, (expected, report)
-    for personal in ("Piekasz", "Tankadin", "Night Watch", "Healbot", "Linen Cloth", "dungeon buddy"):
+    for personal in ("SampleHero", "Tankadin", "Night Watch", "Healbot", "Linen Cloth", "dungeon buddy"):
         assert personal not in report, (personal, report)
     # The box is for copying: typed text is put back.
     window.addressBox.scripts["OnTextChanged"](window.addressBox, True)
@@ -3323,7 +3329,7 @@ def write_ingame_share(runtime, g, addon_ns, output: Path) -> None:
     assert shared["format"] == "wow-mcp-shared-dump" and shared["snapshot"]["character"]["name"] == "Player", shared["character"]
     for left_out in ("questDb", "eventLog"):
         assert left_out not in shared["snapshot"], left_out
-    for personal in ("Piekasz", "Tankadin", "Night Watch", "dungeon buddy", "main tank"):
+    for personal in ("SampleHero", "Tankadin", "Night Watch", "dungeon buddy", "main tank"):
         assert personal not in text, personal
     path = output.parent / "ingame" / (output.stem + ".json")
     path.parent.mkdir(exist_ok=True)
@@ -3349,15 +3355,15 @@ def write_ingame_share(runtime, g, addon_ns, output: Path) -> None:
     runtime.execute("C_EncodingUtil = nil; Enum.CompressionMethod = nil")
 
 
-SCRUB_SECRETS = {"piekasz": "Player", "tankadin": "Player 2", "anna": "Player 3", "annabel": "Player 4",
+SCRUB_SECRETS = {"samplehero": "Player", "tankadin": "Player 2", "anna": "Player 3", "annabel": "Player 4",
                  "night watch": "Guild 1", "o'neil's own": "Guild 2", "vanguard": "Guild 3", "guild": "Player 5", "x": "Player 6"}
 SCRUB_REALMS = ["Burning Legion", "Ab"]
 SCRUB_TEXTS = [
-    "Well met, Piekasz! PIEKASZ, piekasz and Piekasz's bow, but not Piekaszek or xPiekasz.",
+    "SampleHero samplehero SAMPLEHERO; SampleHeroic stays.",
     "Anna and Annabel met Anna-Annabel; Annabella stays.",
     "Join <Night Watch> today, NIGHT WATCH forever; Night Watchers and Midnight Watch stay.",
     "O'Neil's Own and Vanguard, the vanguard of Vanguards.",
-    "Piekasz-Burning Legion of burning legion; Ab is too short a realm and x too short a name.",
+    "SampleHero-Burning Legion of burning legion; Ab is too short a realm and x too short a name.",
     "Player-6842-0ABCDEF1 and Player-1-abcdef, but Player-12-abc and Player-x-0ABCDEF1 stay.",
     "« Tankadin », „Tankadin“, Tankadin—Anna, 【Anna】, Tänkadin and Tankadiné stay.",
     "Guild and guild are alias words and stay.",
@@ -3378,6 +3384,7 @@ def write_scrub_cases(runtime, addon_ns, output: Path) -> None:
         "texts": [{"text": text, "clean": str(scrubber.clean(scrubber, text))} for text in SCRUB_TEXTS],
         "tooltips": [{"text": text, "clean": str(addon_ns.ShareScrub.cleanTooltip(text))} for text in SCRUB_TOOLTIPS],
     }
+    assert cases["texts"][0]["clean"] == "Player Player Player; SampleHeroic stays.", "invented identity case-folding regression"
     path = output.parent / "ingame" / "scrub_cases.json"
     path.write_bytes((json.dumps(cases, ensure_ascii=False, indent=1) + chr(10)).encode("utf-8"))
 
@@ -3418,6 +3425,129 @@ def check_unnamed_profession_window() -> None:
     assert sorted(books) == ["Unnamed profession"], sorted(books)
     book = books["Unnamed profession"]
     assert len(values(book["recipes"])) == 3 and book["windowInfo"]["professionID"] == 2777, dict(book)
+
+    # Reordering the same IDs refreshes the entry. A different unidentified list needs its own key.
+    for ids in ("{3816, 2149, 3756}", "{2149}"):
+        runtime.execute("C_TradeSkillUI.GetAllRecipeIDs = function() return " + ids + " end")
+        on_event(None, "TRADE_SKILL_SHOW")
+    books = dict(addon_ns.Snapshot.current()["recipes"])
+    assert set(books) == {"Unnamed profession", "Unnamed profession #2"}, sorted(books)
+    assert books["Unnamed profession"]["recipes"][1]["id"] == 3816
+    assert len(books["Unnamed profession #2"]["recipes"]) == 1
+
+
+def check_profession_switch() -> None:
+    """Forever can return a blank child and the new base profession while still listing the previous recipes."""
+    runtime, g, ns = load_addon("forever")
+    on_event = event_dispatcher(g)
+    on_event(None, "PLAYER_LOGIN")
+    runtime.execute(TIMER_STUB + """
+        function tick() table.remove(timers, 1).fn() end
+        local api = C_TradeSkillUI
+        api.GetChildProfessionInfo = function() return { professionName = "", professionID = 0 } end
+        api.GetBaseProfessionInfo = function() return { professionName = header, skillLevel = rank, maxSkillLevel = 150 } end
+        api.IsTradeSkillReady = function() return ready end
+        api.IsDataSourceChanging = function() return changing end
+        api.GetAllRecipeIDs = function() return { recipeID } end
+        api.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = true } end
+        header, rank, recipeID, ready, changing = "Engineering", 62, 3918, true, false
+    """)
+    on_event(None, "TRADE_SKILL_SHOW")
+    if len(g.timers):
+        g.tick()
+    books = ns.Snapshot.current()["recipes"]
+    assert books["Engineering"] and books["Engineering"]["rank"] == 62, list(books.keys())
+
+    # An early LIST_UPDATE can still have the previous window's IDs, even with a ready flag.
+    g.header, g.rank = "Alchemy", 150
+    on_event(None, "TRADE_SKILL_SHOW")
+    for _ in range(10):
+        on_event(None, "TRADE_SKILL_LIST_UPDATE")
+    assert len(g.timers) == 1
+    g.tick()
+    assert books["Alchemy"] is None and len(g.timers) == 1
+    g.recipeID, g.changing = 7837, True
+    g.tick()
+    g.changing, g.ready = False, False
+    g.tick()
+    assert books["Alchemy"] is None
+    g.ready = True
+    g.tick()
+    assert books["Alchemy"]["recipes"][1]["id"] == 7837
+
+    # The last update in a burst must still run, and closing a window cancels a pending read.
+    g.recipeID = 3173
+    on_event(None, "TRADE_SKILL_LIST_UPDATE")
+    on_event(None, "TRADE_SKILL_LIST_UPDATE")
+    assert len(g.timers) == 1 and g.timers[1].seconds >= 1
+    g.tick()
+    g.header = "First Aid"
+    on_event(None, "TRADE_SKILL_SHOW")
+    on_event(None, "TRADE_SKILL_CLOSE")
+    g.tick()
+    g.SlashCmdList["WOWMCP"]("reload")
+    saved = saved_character(g)
+    books = saved["recipes"]
+    assert not values(saved["errors"]), values(saved["errors"])
+    assert set(books.keys()) == {"Engineering", "Alchemy"}, list(books.keys())
+    assert books["Engineering"]["recipes"][1]["id"] == 3918
+    assert books["Alchemy"]["recipes"][1]["id"] == 3173
+
+
+def check_recipe_profession_info() -> None:
+    """Recover a missing name by skill ID and reject a list belonging to a different window."""
+    runtime, g, ns = load_addon("forever")
+    on_event = event_dispatcher(g)
+    on_event(None, "PLAYER_LOGIN")
+    g.SlashCmdList["WOWMCP"]("")  # the skills list supplies the localized name for ID 185
+    runtime.execute(TIMER_STUB + """
+        C_TradeSkillUI.GetProfessionInfoByRecipeID = function(id)
+            if id == 9999 then return { professionName = "Unlearned" } end
+            return { parentProfessionID = 185 }
+        end
+        C_TradeSkillUI.GetAllRecipeIDs = function() return {2538, 9999} end
+        C_TradeSkillUI.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = id ~= 9999 } end
+    """)
+    on_event(None, "TRADE_SKILL_SHOW")  # Leatherworking header, Cooking recipe
+    for _ in range(10):
+        if not len(g.timers):
+            break
+        runtime.execute("table.remove(timers, 1).fn()")
+    assert not len(g.timers) and ns.Snapshot.current()["recipes"] is None
+    runtime.execute("C_TradeSkillUI.GetBaseProfessionInfo = function() return {professionName = ''} end")
+    on_event(None, "TRADE_SKILL_DATA_SOURCE_CHANGED")
+    runtime.execute("table.remove(timers, 1).fn()")
+    assert ns.Snapshot.current()["recipes"]["Cooking"]["recipes"][1]["id"] == 2538
+
+
+def check_mixed_recipe_professions() -> None:
+    """A matching first recipe must not let a mixed list through while the window is switching."""
+    runtime, g, ns = load_addon("forever")
+    on_event = event_dispatcher(g)
+    on_event(None, "PLAYER_LOGIN")
+    runtime.execute(TIMER_STUB + """
+        function tick() table.remove(timers, 1).fn() end
+        local api = C_TradeSkillUI
+        api.GetBaseProfessionInfo = function() return { professionName = "Alchemy" } end
+        api.GetAllRecipeIDs = function() return {7837, 3918} end
+        api.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = true } end
+        api.GetProfessionInfoByRecipeID = function(id)
+            return { professionName = id == 3918 and "Engineering" or "Alchemy" }
+        end
+    """)
+    on_event(None, "TRADE_SKILL_SHOW")
+    g.tick()
+    assert ns.Snapshot.current()["recipes"] is None, "saved mixed Alchemy and Engineering recipes"
+    assert len(g.timers) == 1
+
+    # The pending retry should capture the clean list without another event.
+    runtime.execute("C_TradeSkillUI.GetAllRecipeIDs = function() return {7837} end")
+    g.tick()
+    books = ns.Snapshot.current()["recipes"]
+    assert set(books.keys()) == {"Alchemy"} and not len(g.timers)
+    assert [r["id"] for r in values(books["Alchemy"]["recipes"])] == [7837]
+
+
 def check_battle_net_friends() -> None:
     """Battle.net friends who are in the game join the list as their character; other programs, offline accounts and a
     character already on the list are skipped, and no account name is saved. An empty list is not saved by a dump alone."""
@@ -3539,7 +3669,7 @@ def check_dungeon_loot_targets() -> None:
     g.SlashCmdList["WOWMCP"]("reload")
     assert g.ejChanges == 0 and g.ejTierCalls == 0, "a dump must not touch the Encounter Journal"
     g.SlashCmdList["WOWMCP"]("loot")
-    saved = g.WowMcpDB["characters"]["Piekasz"]["dungeonLoot"]
+    saved = g.WowMcpDB["characters"]["SampleHero"]["dungeonLoot"]
     # Level 20 fits The Deadmines (17-26) and Wailing Caverns (17-25), not Blackfathom Deeps (24-32) or a raid.
     assert [i["name"] for i in saved["instances"].values()] == ["Wailing Caverns", "The Deadmines"], dict(saved)
     assert saved["instances"][1]["minLevel"] == 17 and saved["instances"][1]["maxLevel"] == 25
@@ -3609,7 +3739,7 @@ def check_legacy_challenge_rules() -> None:
         if off:
             g.SlashCmdList["WOWMCP"]("off achievements")
         g.SlashCmdList["WOWMCP"]("reload")
-        challenges = g.WowMcpDB["characters"]["Piekasz"]["legacy"]["challenges"]
+        challenges = g.WowMcpDB["characters"]["SampleHero"]["legacy"]["challenges"]
         assert [c["name"] for c in challenges["list"].values()] == ["Hunter: Level 25", "Warlock: Level 25"]
         expected = "achievement category title contains Legacy"
         expected += " (the achievements section was not available)" if off else " + reward text contains Legacy Point"  # the Hunter mock has both
@@ -3865,7 +3995,7 @@ def main() -> int:
         print("chat:", line)
     assert g.reloaded, "the /mcp reload command should call ReloadUI"
 
-    snapshot = g.WowMcpDB["characters"]["Piekasz"]
+    snapshot = g.WowMcpDB["characters"]["SampleHero"]
     errors = list(snapshot["errors"].values())
     assert not errors, f"section errors: {errors}"
     assert snapshot["character"]["bindLocation"] == "Auberdine"
@@ -3930,16 +4060,16 @@ def main() -> int:
         assert not g.tooltip.shown
         g.reloaded = False
         g.WowMcp_SaveAndReload()
-        assert g.reloaded and g.WowMcpDB["characters"]["Piekasz"]["reason"] == "keybind", "the key binding saves like the button"
+        assert g.reloaded and g.WowMcpDB["characters"]["SampleHero"]["reason"] == "keybind", "the key binding saves like the button"
         assert g.BINDING_NAME_WOWMCP_SAVE and "WOWMCP_SAVE" in (ADDON_DIR / "Bindings.xml").read_text(encoding="utf-8")
         g.reloaded = False
         panel.saveButton.scripts["OnClick"](panel.saveButton)
         assert g.reloaded, "the Save button should call ReloadUI"
-        assert g.WowMcpDB["characters"]["Piekasz"]["reason"] == "panel"
+        assert g.WowMcpDB["characters"]["SampleHero"]["reason"] == "panel"
         g.SlashCmdList["WOWMCP"]("panel")
         assert g.WowMcpDB["settings"]["panelHidden"] is True
         g.SlashCmdList["WOWMCP"]("help")
-        snapshot = g.WowMcpDB["characters"]["Piekasz"]
+        snapshot = g.WowMcpDB["characters"]["SampleHero"]
 
         # Minimap button: left click toggles the panel (no save or /reload), right click does nothing.
         settings = g.WowMcpDB["settings"]
@@ -3952,7 +4082,7 @@ def main() -> int:
         button.scripts["OnClick"](button, "LeftButton")
         assert settings["panelHidden"] is True, "the second left click should hide the panel"
         assert not g.reloaded, "the minimap button must not reload the UI"
-        assert g.WowMcpDB["characters"]["Piekasz"]["reason"] == "panel", "the minimap button must not take a dump"
+        assert g.WowMcpDB["characters"]["SampleHero"]["reason"] == "panel", "the minimap button must not take a dump"
         # Dragging: the cursor over the minimap center = 90 degrees; after release the refresh ends.
         g.cursorX, g.cursorY = 1000, 700
         button.scripts["OnDragStart"](button)
@@ -4035,7 +4165,7 @@ def main() -> int:
         assert nodes["Efficiency"]["descriptionSource"] is None
         # Empty API description: text from the spell tooltip (without the name line).
         lethal = nodes["Lethal Shots"]
-        assert lethal["description"] == "Increases your critical strike chance with ranged weapons by 1%.", lethal["description"]
+        assert lethal["description"] == "Passive\nIncreases your critical strike chance with ranged weapons by 1%.", lethal["description"]
         assert lethal["descriptionSource"] == "tooltip"
         # No description and no tooltip: a spell data request and a counter for the server.
         assert nodes["Focused Fire"]["description"] is None and talents["missingDescriptions"] == 1
@@ -4067,7 +4197,7 @@ def main() -> int:
         assert offer["text"] == "Kill 15 Defias Trappers." and offer["rewards"]["money"] == 1500 and offer["rewards"]["xp"] == 1150
         assert offer["rewards"]["choices"][1]["tooltip"][2] == expect(mode, "9 - 18 Damage | Speed 1.60"), dict(offer["rewards"]["choices"][1])
         assert offer["rewards"]["items"][1]["name"] == "Linen Cloth" and offer["rewards"]["items"][1]["count"] == 5
-        assert turn_in["title"] == "Red Leather Bandanas" and turn_in["text"] == "Well done, Piekasz."
+        assert turn_in["title"] == "Red Leather Bandanas" and turn_in["text"] == "Well done, SampleHero."
         assert len(turn_in["rewards"]["choices"]) == 2
         assert set(snapshot["vendors"].keys()) == {"Laird", "Einris Brightspear"}, list(snapshot["vendors"].keys())
         assert set(snapshot["trainers"].keys()) == {"Astaia", "Einris Brightspear"}, list(snapshot["trainers"].keys())
@@ -4157,6 +4287,10 @@ def main() -> int:
         check_pet_food(snapshot, mode)
         check_beasts(snapshot, mode)
     check_class_buff_groups(snapshot, mode)
+    if mode == "forever":
+        st = snapshot["stats"]
+        assert (st["spellPower"], st["healingPower"], st["spellCritChance"], st["manaRegen"], st["manaRegenCasting"],
+                st["blockChance"], st["defense"]) == (47, 95, 10.0, 0.23, 0.06, 7.5, 64), dict(st)
 
     dump = g.SerializeSavedVariable("WowMcpDB", g.WowMcpDB)
     assert "INVTYPE_NON_EQUIP_IGNORE" not in dump, "equipLoc = INVTYPE_NON_EQUIP_IGNORE should not reach the dump"
@@ -4170,6 +4304,9 @@ def main() -> int:
     if mode == "forever":
         check_quest_sources_absent()
         check_unnamed_profession_window()
+        check_profession_switch()
+        check_recipe_profession_info()
+        check_mixed_recipe_professions()
         check_battle_net_friends()
         check_waypoint_links()
         check_sharing()

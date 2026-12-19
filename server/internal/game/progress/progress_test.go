@@ -70,9 +70,9 @@ func TestProgress(t *testing.T) {
 		mk(t0+7200, 310800, 21, 3500, 25212),
 	}
 	for _, s := range snaps[:3] {
-		history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+		history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 	}
-	out, err := tracker.Pace("Piekasz", snaps[3], progress.PaceQuery{})
+	out, err := tracker.Pace("SampleHero", snaps[3], progress.PaceQuery{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +91,7 @@ func TestProgress(t *testing.T) {
 	if next["etaAtSessionRate"] == nil {
 		t.Errorf("no time to level-up: %v", next)
 	}
-	if w, _ := tracker.Pace("Piekasz", snaps[3], progress.PaceQuery{SinceHours: 3}); snapshot.AsMap(w["overall"])["snapshots"] != 3 {
+	if w, _ := tracker.Pace("SampleHero", snaps[3], progress.PaceQuery{SinceHours: 3}); snapshot.AsMap(w["overall"])["snapshots"] != 3 {
 		t.Errorf("sinceHours: %v", w["overall"])
 	}
 }
@@ -136,10 +136,10 @@ func TestPaceNeverLeaksHelperFields(t *testing.T) {
 		snapshot.AsMap(s["played"])["totalSeconds"] = int64(360000) + i*3600
 		last = s
 		if i < 2 {
-			history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+			history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 		}
 	}
-	out, err := tracker.Pace("Piekasz", last, progress.PaceQuery{})
+	out, err := tracker.Pace("SampleHero", last, progress.PaceQuery{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -210,7 +210,7 @@ func TestHistoryIgnoresUnloadedDump(t *testing.T) {
 		t.Fatal(err)
 	}
 	js := fixtures.JSON(t, gold)
-	fixtures.WantAll(t, "gold", js, `"snapshots":2`, `"totalChangeCopper":6897`, `"skippedUnloadedSnapshots":1`)
+	fixtures.WantAll(t, "gold", js, `"snapshots":2`, `"totalChangeCopper":10000`, `"skippedUnloadedSnapshots":1`)
 	if strings.Contains(js, `"last":"0c"`) || strings.Contains(js, `"first":"0c"`) {
 		t.Errorf("empty dump in the gold history: %s", js)
 	}
@@ -218,7 +218,7 @@ func TestHistoryIgnoresUnloadedDump(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	fixtures.WantAll(t, "changes", fixtures.JSON(t, changes), `"change":"+68s 97c"`, `"skippedUnloadedSnapshots":1`)
+	fixtures.WantAll(t, "changes", fixtures.JSON(t, changes), `"change":"+1g 0s 0c"`, `"skippedUnloadedSnapshots":1`)
 
 	// The current dump from an empty client: a note instead of a comparison, and the rate is computed without it.
 	changes, err = tracker.Changes(fixtures.RealCharacter, garbage, progress.ChangesQuery{})

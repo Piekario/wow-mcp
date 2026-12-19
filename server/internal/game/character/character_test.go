@@ -17,13 +17,13 @@ func TestAccount(t *testing.T) {
 	c := snapshot.AsMap(alt["character"])
 	c["level"], c["moneyCopper"], c["class"] = int64(12), int64(10000), "Mage"
 	alt["mail"] = nil
-	db := &snapshot.Database{Last: "Piekasz", Characters: map[string]snapshot.Snapshot{"Piekasz": main, "Altpiekasz": alt}}
+	db := &snapshot.Database{Last: "SampleHero", Characters: map[string]snapshot.Snapshot{"SampleHero": main, "Altsamplehero": alt}}
 
 	acc := Account(db, fixtures.At(10*time.Minute))
 	text := fixtures.JSON(t, acc)
 	fixtures.WantAll(t, "account", text, `"totalMoney":"1g 52s 12c"`, `"count":2`, `"Skinning 96/150"`, `"cooldownsReady":["Aspect of the Hawk"]`,
 		`"played":"4 d 4 h"`)
-	if snapshot.AsMap(snapshot.AsList(acc["characters"])[0])["name"] != "Piekasz" {
+	if snapshot.AsMap(snapshot.AsList(acc["characters"])[0])["name"] != "SampleHero" {
 		t.Error("the highest level should be first")
 	}
 }

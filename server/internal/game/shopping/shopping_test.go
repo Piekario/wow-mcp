@@ -18,7 +18,7 @@ import (
 
 func view(t *testing.T, s snapshot.Snapshot, tr progress.Tracker, q Query, age time.Duration) map[string]any {
 	t.Helper()
-	out, err := View("Piekasz", s, tr, q, fixtures.At(age))
+	out, err := View("SampleHero", s, tr, q, fixtures.At(age))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +41,7 @@ func history(t *testing.T) (progress.Tracker, snapshot.Snapshot) {
 		snapshot.AsMap(s.Bags()[0])["free"] = int64(10) - int64(i)*4
 		cur = s
 		if i < len(arrows)-1 {
-			h.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+			h.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 		}
 	}
 	for _, b := range cur.Bags() {
@@ -152,7 +152,7 @@ func TestNextTrainerSkills(t *testing.T) {
 }
 
 func TestNegativeHoursRejected(t *testing.T) {
-	if _, err := View("Piekasz", fixtures.Forever(t), progress.Tracker{}, Query{Hours: -1}, fixtures.At(0)); err == nil {
+	if _, err := View("SampleHero", fixtures.Forever(t), progress.Tracker{}, Query{Hours: -1}, fixtures.At(0)); err == nil {
 		t.Error("hours < 0 must be an error")
 	}
 }
@@ -160,7 +160,7 @@ func TestNegativeHoursRejected(t *testing.T) {
 func TestBudgetRuleOnTypedList(t *testing.T) {
 	s := fixtures.Forever(t)
 	snapshot.AsMap(s["character"])["moneyCopper"] = int64(3000)
-	l, err := Inspect("Piekasz", s, progress.Tracker{}, Query{}, fixtures.At(10*time.Minute))
+	l, err := Inspect("SampleHero", s, progress.Tracker{}, Query{}, fixtures.At(10*time.Minute))
 	if err != nil {
 		t.Fatal(err)
 	}

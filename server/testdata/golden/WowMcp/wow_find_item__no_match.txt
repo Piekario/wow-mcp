@@ -9,7 +9,7 @@
   "query": "Zzzz",
   "searched": {
     "characters": [
-      "Piekasz"
+      "SampleHero"
     ],
     "where": "bags, equipment, bank (state from the last visit) and mail (state from the last time the mailbox was opened)"
   },

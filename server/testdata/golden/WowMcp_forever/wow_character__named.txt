@@ -1,5 +1,5 @@
 # tool wow_character variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {
@@ -19,7 +19,7 @@
     }
   ],
   "character": {
-    "addonVersion": "0.23.1",
+    "addonVersion": "0.23.2",
     "bindLocation": "Auberdine",
     "class": "Hunter",
     "classToken": "HUNTER",
@@ -32,7 +32,7 @@
     "mapID": 1453,
     "maxQuests": 20,
     "moneyCopper": 5212,
-    "name": "Piekasz",
+    "name": "SampleHero",
     "questGreenRange": 9,
     "race": "Night Elf",
     "raceToken": "NightElf",
@@ -131,18 +131,23 @@
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "stats": {
     "agility": 32,
     "armor": 412,
     "attackPower": 134,
+    "blockChance": 7.5,
     "critChance": 6,
+    "defense": 64,
     "dodgeChance": 9.5,
+    "healingPower": 95,
     "healthMax": 780,
     "intellect": 34,
     "manaMax": 1050,
+    "manaRegen": 0.23,
+    "manaRegenCasting": 0.06,
     "meleeDamageMax": 33.8,
     "meleeDamageMin": 21.4,
     "meleeSpeed": 1.8,
@@ -152,6 +157,8 @@
     "rangedDamageMax": 58.9,
     "rangedDamageMin": 31.2,
     "rangedSpeed": 2.5,
+    "spellCritChance": 10,
+    "spellPower": 47,
     "spirit": 35,
     "stamina": 33,
     "strength": 31
@@ -202,7 +209,7 @@
         "available": true,
         "canPurchase": true,
         "column": 2,
-        "description": "Increases your critical strike chance with ranged weapons by 1%.",
+        "description": "Passive\nIncreases your critical strike chance with ranged weapons by 1%.",
         "descriptionSource": "tooltip",
         "maxRank": 5,
         "name": "Lethal Shots",
@@ -232,7 +239,7 @@
         "available": true,
         "canPurchase": false,
         "column": 2,
-        "description": "Increases your Parry chance by 1%.",
+        "description": "Passive\nIncreases your Parry chance by 1%.",
         "descriptionSource": "tooltip",
         "maxRank": 5,
         "name": "Deflection",

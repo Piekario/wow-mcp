@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 
+	"wowmcp/internal/game/addon"
 	"wowmcp/internal/game/search"
 	"wowmcp/internal/snapshot"
 )
@@ -99,6 +100,7 @@ type Result struct {
 	Elsewhere  []search.Group
 	ElsewhereN int
 	HasLookups bool // the dump has a lookups section at all (addon 0.21.0 or newer)
+	OldAddon   bool // the dump's addon is older than 0.21.0, so the missing section is no surprise
 }
 
 var linkID = regexp.MustCompile(`(?:item|spell):(\d+)`)
@@ -126,6 +128,7 @@ func Find(s snapshot.Snapshot, q Query) (Result, error) {
 	r := Result{Query: text, Kind: kind}
 	r.ID, r.ByID = parseQuery(text)
 	_, r.HasLookups = s["lookups"]
+	r.OldAddon = addon.Older(addon.Version(s), lookupsAddon)
 	for _, e := range readEntries(s) {
 		if kind.wants(e.Kind) && e.matches(text, r.ID, r.ByID) {
 			r.Saved = append(r.Saved, e)

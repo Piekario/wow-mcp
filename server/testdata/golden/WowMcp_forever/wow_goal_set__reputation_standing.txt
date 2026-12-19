@@ -6,7 +6,7 @@
   "added": {
     "id": "g3",
     "type": "reputation",
-    "character": "Piekasz",
+    "character": "SampleHero",
     "faction": "Darnassus",
     "standing": "Revered"
   },

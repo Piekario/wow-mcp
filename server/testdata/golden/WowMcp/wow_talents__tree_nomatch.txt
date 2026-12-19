@@ -18,7 +18,7 @@
   "note": "There are free points, but the dump does not say which talents are available. Check the tree in game. 3 of 3 talents have no description. Assumption: the game provides descriptions only after the talent window is opened, so open it in game, type /mcp reload and ask again. Do not judge a talent by its name alone without a description.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "source": "classic",

@@ -12,7 +12,7 @@
   "money": "52s 12c",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "trainer": {

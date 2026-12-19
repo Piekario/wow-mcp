@@ -1,5 +1,5 @@
 # tool wow_dungeon_loot variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # isError: false
 --- content[0] ---
 {
@@ -34,36 +34,13 @@
               "verdict": "upgrade"
             }
           ]
-        },
-        {
-          "boss": "Lord Pythas",
-          "items": [
-            {
-              "delta": {
-                "Agility": -3,
-                "DPS": -5.3,
-                "Item Level": 23,
-                "Stamina": -2
-              },
-              "id": 6631,
-              "itemLevel": 23,
-              "levelOk": true,
-              "name": "Living Root",
-              "quality": "Rare",
-              "replaces": [
-                "Curvewood Dagger",
-                "Webwood Slicer"
-              ],
-              "requiredLevel": 18,
-              "score": 17.7,
-              "slot": "mainHand",
-              "verdict": "upgrade"
-            }
-          ]
         }
       ],
       "name": "Wailing Caverns",
-      "readAt": "2026-11-15 16:26"
+      "readAt": "2026-11-15 16:26",
+      "skipped": {
+        "noGain": 1
+      }
     },
     {
       "bosses": [
@@ -137,32 +114,6 @@
           ]
         },
         {
-          "boss": "Edwin VanCleef",
-          "items": [
-            {
-              "delta": {
-                "Agility": -3,
-                "DPS": -1.5,
-                "Item Level": 24,
-                "Stamina": 5
-              },
-              "id": 5201,
-              "itemLevel": 24,
-              "levelOk": true,
-              "name": "Emberstone Staff",
-              "quality": "Rare",
-              "replaces": [
-                "Curvewood Dagger",
-                "Webwood Slicer"
-              ],
-              "requiredLevel": 19,
-              "score": 22.5,
-              "slot": "mainHand",
-              "verdict": "upgrade"
-            }
-          ]
-        },
-        {
           "boss": "(boss not given by the journal)",
           "items": [
             {
@@ -191,6 +142,7 @@
       "readAt": "2026-11-15 16:26",
       "skipped": {
         "laterLevel": 1,
+        "noGain": 1,
         "notForClass": 1,
         "stillLoading": 1
       },
@@ -222,7 +174,7 @@
   "proficiencyNote": "Which armor and weapon types a class can use follows the classic game's rules (mail for hunters and shamans and plate for warriors and paladins from level 40); Forever may differ. A weapon type the class can use may still need training.",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   },
   "upgradesOnly": true

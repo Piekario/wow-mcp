@@ -16,7 +16,7 @@ import (
 // assignments:
 //
 //	WowMcpDB = {
-//	["last"] = "Piekasz",
+//	["last"] = "SampleHero",
 //	["characters"] = {
 //	{
 //	["name"] = "Linen Cloth",

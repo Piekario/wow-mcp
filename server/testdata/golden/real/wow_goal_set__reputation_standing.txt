@@ -6,21 +6,21 @@
   "added": {
     "id": "g3",
     "type": "reputation",
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
+    "character": "SampleHero",
     "faction": "Darnassus",
     "standing": "Revered"
   },
   "file": "<GOALS>",
   "goal": "Revered with Darnassus",
   "progress": {
-    "current": "Honored (11972)",
     "done": false,
     "goal": "Revered with Darnassus",
     "id": "g3",
-    "missing": 9028,
-    "percent": 57,
-    "standingThreshold": 21000,
-    "thresholdSource": "classic table (approximation; Forever may have different thresholds)",
+    "missing": "the whole goal",
+    "notes": [
+      "faction \"Darnassus\" is not in the dump (reputation section); the character does not know it yet or the name does not match"
+    ],
+    "percent": 0,
     "type": "reputation"
   }
 }

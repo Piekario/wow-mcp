@@ -33,7 +33,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
       "healthMax": 780,
       "inRange": false,
       "level": 20,
-      "name": "Piekasz",
+      "name": "SampleHero",
       "online": true,
       "powerMax": 1050,
       "race": "Night Elf",
@@ -87,14 +87,14 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
   "size": 3,
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."
   },
   "type": "raid",
   "warnings": [
-    "Piekasz is out of range",
+    "SampleHero is out of range",
     "Tankadin is out of range",
     "Healbot is out of range"
   ]

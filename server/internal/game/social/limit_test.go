@@ -23,7 +23,7 @@ func bigGuild(n int) snapshot.Snapshot {
 		}
 	}
 	return snapshot.Snapshot{
-		"character": map[string]any{"name": "Piekasz", "level": int64(25), "class": "Warlock"},
+		"character": map[string]any{"name": "SampleHero", "level": int64(25), "class": "Warlock"},
 		"guild": map[string]any{"name": "Big Guild", "rank": "Member", "rankIndex": int64(3), "inGuild": true,
 			"total": int64(n), "online": int64(n * 4 / 5), "members": members},
 	}

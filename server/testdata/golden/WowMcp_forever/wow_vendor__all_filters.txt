@@ -1,5 +1,5 @@
 # tool wow_vendor variant=all_filters
-# args: {"affordable":true,"character":"Piekasz","equippable":true,"minQuality":0,"query":"Bow","type":"Weapon","usable":true}
+# args: {"affordable":true,"character":"SampleHero","equippable":true,"minQuality":0,"query":"Bow","type":"Weapon","usable":true}
 # isError: false
 --- content[0] ---
 {
@@ -25,7 +25,7 @@
   "npc": "Einris Brightspear",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

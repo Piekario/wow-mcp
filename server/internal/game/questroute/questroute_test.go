@@ -210,3 +210,18 @@ func TestAnalyseOrdersCurrentZoneThenWorkThenTooHard(t *testing.T) {
 		t.Errorf("route: %+v", r)
 	}
 }
+
+// A quest log header equal to the class name is not a zone (#70): the quests are class quests with an unknown location.
+func TestClassHeaderIsNotAZone(t *testing.T) {
+	s := snap("B", 20, nil, q("Journey", "Mago", 20, false), q("b", "B", 20, false))
+	s.Character()["class"] = "Mago"
+	got := zonesOf(t, View(s, fixtures.RealTime()))
+	for _, z := range got {
+		if z == "Mago" {
+			t.Fatalf("the class name is shown as a zone: %v", got)
+		}
+	}
+	if len(got) != 2 {
+		t.Fatalf("zones = %v, want the zone B and the class quests", got)
+	}
+}

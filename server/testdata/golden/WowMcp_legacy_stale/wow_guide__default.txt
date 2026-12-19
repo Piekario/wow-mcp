@@ -9,7 +9,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
   "hint": "The dump has no guide section. It needs addon 0.14.0 or newer and the Guidelime addon with a guide (for example TUGs) selected in game; then run /mcp reload. Without it, do not invent the guide's steps.",
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."

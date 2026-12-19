@@ -6,7 +6,7 @@
   "count": 1,
   "matches": [
     {
-      "character": "Piekasz",
+      "character": "SampleHero",
       "container": "Backpack",
       "count": 14,
       "id": 2589,
@@ -17,7 +17,7 @@
   "query": "2589",
   "searched": {
     "characters": [
-      "Piekasz"
+      "SampleHero"
     ],
     "where": "bags, equipment, bank (state from the last visit) and mail (state from the last time the mailbox was opened)"
   },

@@ -6,61 +6,14 @@ Assess the pet's state and say what to improve. Check happiness (happiness) and 
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
   "class": "Hunter",
-  "foodInBags": [
-    {
-      "count": 4,
-      "id": 3220,
-      "name": "Blood Sausage"
-    },
-    {
-      "count": 8,
-      "id": 414,
-      "name": "Dalaran Sharp"
-    },
-    {
-      "count": 1,
-      "id": 2287,
-      "name": "Haunch of Meat"
-    },
-    {
-      "count": 2,
-      "id": 1179,
-      "name": "Ice Cold Milk"
-    },
-    {
-      "count": 10,
-      "id": 159,
-      "name": "Refreshing Spring Water"
-    },
-    {
-      "count": 5,
-      "id": 117,
-      "name": "Tough Jerky"
-    }
-  ],
+  "foodInBags": [],
   "foodNote": "foodInBags is food from bags by item subtype; the server has no table of which food is meat, fish, cheese etc. Match it to the pet's foodTypes by name, and when unsure, say so plainly.",
   "pet": {
-    "abilities": [
-      "Arcane Resistance Rank 1",
-      "Cower Rank 1",
-      "Faster Attack V",
-      "Fire Resistance Rank 1",
-      "Frost Resistance Rank 1",
-      "Great Stamina Rank 3",
-      "Growl Rank 3",
-      "Natural Armor Rank 3",
-      "Nature Resistance Rank 1",
-      "Shadow Resistance Rank 1"
-    ],
-    "autoCast": {
-      "Cower": true,
-      "Growl": true
-    },
     "damagePercent": 125,
     "dead": false,
     "exists": true,
@@ -73,40 +26,55 @@ Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever
       "name": "Happy",
       "value": 3
     },
-    "level": 21,
-    "loyalty": "Best Friend",
-    "loyaltyRate": 20,
+    "level": 19,
+    "loyalty": "Loyalty Level 3",
     "name": "Cat",
     "trainingPoints": {
-      "free": 47,
-      "spent": 58,
-      "total": 105
-    },
-    "xpPercent": 39.4
+      "free": 17,
+      "spent": 21,
+      "total": 38
+    }
   },
   "rankReview": {
-    "learnable": [],
-    "learnableNote": "the Beast Training window has no ranks higher than those the pet already has",
-    "source": "only data from the dump (the Beast Training window, pet abilities, trainer offers); the server has no rank table of its own",
-    "windowNote": "The Beast Training window was saved as a trainer window without an NPC (this is how Forever 1.60.1 shows it). Assumption, not confirmed in game: its cost is the pet's training points, and the list contains what the window showed under the in-game filters."
+    "learnableNote": "no data: open the Beast Training window (Hunter) in game and run /mcp reload, then I will see which ranks you know and can teach the pet",
+    "source": "only data from the dump (the Beast Training window, pet abilities, trainer offers); the server has no rank table of its own"
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   },
   "stable": {
-    "note": "no data: open the stable window (Stable Master) in game and run /mcp reload"
+    "active": {
+      "family": "Cat",
+      "level": 19,
+      "name": "Cat"
+    },
+    "capturedAgeMinutes": 30,
+    "capturedAt": "2026-11-15 16:26",
+    "count": 1,
+    "limits": "the addon saves for stabled pets only the slot, name, level, family and specialization; there is no data on their abilities, loyalty and diet",
+    "pets": [
+      {
+        "family": "Bear",
+        "level": 15,
+        "loyalty": "Loyalty Level 2",
+        "name": "Bear",
+        "slot": 1,
+        "vsActive": {
+          "levelDiff": -4,
+          "sameFamily": false
+        }
+      }
+    ],
+    "slots": 2
   },
   "trainingPlan": {
-    "freePoints": 47,
-    "learnableNote": "there are no lessons the Hunter knows that the pet does not have",
-    "order": "server heuristic: higher ranks of abilities the pet already has first, then new ones, cheapest first; the player decides how valuable an ability is",
-    "pointsLeftAfter": 47,
-    "suggested": []
+    "freePoints": 17,
+    "learnableNote": "no data: open the Beast Training window in game and run /mcp reload, then I will compute the lesson costs"
   },
   "whereToTame": {
-    "note": "the dump has no beasts section: it needs addon 0.22.0 or newer on a Hunter. To collect beasts: in game, as a Hunter, cast Beast Lore on beasts (the addon saves their tooltip when you target them or hover over them while they carry it) or tame one (the addon saves the new pet's abilities at that moment), then /mcp reload",
+    "note": "no beasts observed yet. To collect them: in game, as a Hunter, cast Beast Lore on beasts (the addon saves their tooltip when you target them or hover over them while they carry it) or tame one (the addon saves the new pet's abilities at that moment), then /mcp reload",
     "source": "only beasts the Hunters of this account tamed (the new pet's abilities at the moment of taming) or examined with Beast Lore in Forever (tooltip lines read while the beast carried Beast Lore; the Forever format is not confirmed, so they are read tolerantly). The server has no table of its own: a rank not listed here may exist on beasts nobody observed."
   }
 }

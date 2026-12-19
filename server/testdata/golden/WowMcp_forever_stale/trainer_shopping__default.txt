@@ -8,7 +8,7 @@ Advise what to buy from this trainer. Rank the available entries (category = ava
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
@@ -19,7 +19,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   "money": "52s 12c",
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."
@@ -104,7 +104,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
         "available": true,
         "canPurchase": true,
         "column": 2,
-        "description": "Increases your critical strike chance with ranged weapons by 1%.",
+        "description": "Passive\nIncreases your critical strike chance with ranged weapons by 1%.",
         "descriptionSource": "tooltip",
         "maxRank": 5,
         "name": "Lethal Shots",
@@ -134,7 +134,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
         "available": true,
         "canPurchase": false,
         "column": 2,
-        "description": "Increases your Parry chance by 1%.",
+        "description": "Passive\nIncreases your Parry chance by 1%.",
         "descriptionSource": "tooltip",
         "maxRank": 5,
         "name": "Deflection",

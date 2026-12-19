@@ -4,42 +4,38 @@
 --- content[0] ---
 {
   "dungeons": {
-    "activities": [
+    "lfg": [
       {
-        "category": "Dungeons",
-        "id": 1986,
-        "maxLevelSuggestion": 47,
+        "groupID": 12,
+        "id": 18,
+        "mapID": 36,
+        "maxLevel": 26,
         "maxPlayers": 5,
-        "minLevel": 0,
-        "minLevelSuggestion": 40,
-        "name": "Krol'dok Stronghold"
+        "maxRecLevel": 26,
+        "minLevel": 15,
+        "minRecLevel": 17,
+        "name": "The Deadmines",
+        "recLevel": 21,
+        "typeID": 1
       },
       {
-        "category": "Dungeons",
-        "id": 1984,
-        "maxLevelSuggestion": 20,
+        "groupID": 0,
+        "id": 1,
+        "mapID": 389,
+        "maxLevel": 20,
         "maxPlayers": 5,
-        "minLevel": 0,
-        "minLevelSuggestion": 13,
-        "name": "Hall of Thanes"
+        "maxRecLevel": 18,
+        "minLevel": 10,
+        "minRecLevel": 13,
+        "name": "Ragefire Chasm",
+        "recLevel": 15,
+        "typeID": 1
       }
     ]
   },
-  "limited": {
-    "kind": "map",
-    "lists": {
-      "activities": {
-        "shown": 2,
-        "total": 77
-      }
-    },
-    "listsNote": "lists one level down were cut to the limit too; read one whole with path (e.g. path=activities)",
-    "shown": 1,
-    "total": 1
-  },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   }
 }

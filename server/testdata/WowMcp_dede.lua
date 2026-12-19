@@ -46,7 +46,7 @@ WowMcpDB = {
 },
 },
 ["characters"] = {
-["Piekasz"] = {
+["SampleHero"] = {
 ["achievements"] = {
 ["categories"] = {
 {
@@ -350,7 +350,7 @@ WowMcpDB = {
 ["slot"] = 13,
 }, -- [3]
 },
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["auctions"] = {
 ["capturedAt"] = 1794760000,
 ["lastVisitAt"] = 1794760000,
@@ -886,7 +886,7 @@ WowMcpDB = {
 ["npc"] = "Einris Brightspear",
 },
 ["character"] = {
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["bindLocation"] = "Auberdine",
 ["class"] = "Jäger",
 ["classToken"] = "HUNTER",
@@ -899,7 +899,7 @@ WowMcpDB = {
 ["mapID"] = 1453,
 ["maxQuests"] = 20,
 ["moneyCopper"] = 5212,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["questGreenRange"] = 9,
 ["race"] = "Nachtelf",
 ["raceToken"] = "NightElf",
@@ -1313,7 +1313,7 @@ WowMcpDB = {
 ["healthMax"] = 780,
 ["inRange"] = false,
 ["level"] = 20,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["online"] = true,
 ["powerMax"] = 1050,
 ["race"] = "Nachtelf",
@@ -1989,7 +1989,7 @@ true, -- [1]
 ["quality"] = 1,
 }, -- [1]
 },
-["sender"] = "Altpiekasz",
+["sender"] = "Altsamplehero",
 ["subject"] = "mats",
 }, -- [2]
 },
@@ -2145,6 +2145,9 @@ true, -- [1]
 ["SPELL_DATA_LOAD_RESULT"] = true,
 ["TAXIMAP_OPENED"] = true,
 ["TIME_PLAYED_MSG"] = true,
+["TRADE_SKILL_CLOSE"] = true,
+["TRADE_SKILL_DATA_SOURCE_CHANGED"] = true,
+["TRADE_SKILL_DATA_SOURCE_CHANGING"] = true,
 ["TRADE_SKILL_LIST_UPDATE"] = true,
 ["TRADE_SKILL_SHOW"] = true,
 ["TRADE_SKILL_UPDATE"] = false,
@@ -2216,27 +2219,28 @@ true, -- [1]
 "GetRewardText", -- [56]
 "GetRewardXP", -- [57]
 "GetSavedInstanceInfo", -- [58]
-"GetStatistic", -- [59]
-"GetStatisticsCategoryList", -- [60]
-"GetTaxiMapID", -- [61]
-"GetTitleName", -- [62]
-"GetTitleText", -- [63]
-"GetTotalAchievementPoints", -- [64]
-"GetTrainerServiceCost", -- [65]
-"GetTrainerServiceInfo", -- [66]
-"GetTrainerServiceLevelReq", -- [67]
-"GetXPExhaustion", -- [68]
-"IsInGuild", -- [69]
-"IsTitleKnown", -- [70]
-"RequestTimePlayed", -- [71]
-"UnitHonor", -- [72]
-"UnitHonorLevel", -- [73]
-"UnitHonorMax", -- [74]
-"UnitRangedAttackPower", -- [75]
-"UnitRangedDamage", -- [76]
-"UnitStat", -- [77]
-"UnitXP", -- [78]
-"UnitXPMax", -- [79]
+"GetSpellCritChance", -- [59]
+"GetStatistic", -- [60]
+"GetStatisticsCategoryList", -- [61]
+"GetTaxiMapID", -- [62]
+"GetTitleName", -- [63]
+"GetTitleText", -- [64]
+"GetTotalAchievementPoints", -- [65]
+"GetTrainerServiceCost", -- [66]
+"GetTrainerServiceInfo", -- [67]
+"GetTrainerServiceLevelReq", -- [68]
+"GetXPExhaustion", -- [69]
+"IsInGuild", -- [70]
+"IsTitleKnown", -- [71]
+"RequestTimePlayed", -- [72]
+"UnitHonor", -- [73]
+"UnitHonorLevel", -- [74]
+"UnitHonorMax", -- [75]
+"UnitRangedAttackPower", -- [76]
+"UnitRangedDamage", -- [77]
+"UnitStat", -- [78]
+"UnitXP", -- [79]
+"UnitXPMax", -- [80]
 },
 ["namespaces"] = {
 ["C_AddOns"] = {
@@ -3189,7 +3193,7 @@ true, -- [1]
 ["money"] = 1500,
 ["xp"] = 1150,
 },
-["text"] = "Well done, Piekasz.",
+["text"] = "Well done, SampleHero.",
 ["title"] = "Red Leather Bandanas",
 },
 ["quests"] = {
@@ -3479,11 +3483,16 @@ true, -- [1]
 ["agility"] = 32,
 ["armor"] = 412,
 ["attackPower"] = 134,
+["blockChance"] = 7.5,
 ["critChance"] = 6,
+["defense"] = 64,
 ["dodgeChance"] = 9.5,
+["healingPower"] = 95,
 ["healthMax"] = 780,
 ["intellect"] = 34,
 ["manaMax"] = 1050,
+["manaRegen"] = 0.23,
+["manaRegenCasting"] = 0.06,
 ["meleeDamageMax"] = 33.8,
 ["meleeDamageMin"] = 21.4,
 ["meleeSpeed"] = 1.8,
@@ -3493,6 +3502,8 @@ true, -- [1]
 ["rangedDamageMax"] = 58.9,
 ["rangedDamageMin"] = 31.2,
 ["rangedSpeed"] = 2.5,
+["spellCritChance"] = 10,
+["spellPower"] = 47,
 ["spirit"] = 35,
 ["stamina"] = 33,
 ["strength"] = 31,
@@ -3543,7 +3554,7 @@ true, -- [1]
 ["available"] = true,
 ["canPurchase"] = true,
 ["column"] = 2,
-["description"] = "Increases your critical strike chance with ranged weapons by 1%.",
+["description"] = "Passive\nIncreases your critical strike chance with ranged weapons by 1%.",
 ["descriptionSource"] = "tooltip",
 ["maxRank"] = 5,
 ["name"] = "Lethal Shots",
@@ -3573,7 +3584,7 @@ true, -- [1]
 ["available"] = true,
 ["canPurchase"] = false,
 ["column"] = 2,
-["description"] = "Increases your Parry chance by 1%.",
+["description"] = "Passive\nIncreases your Parry chance by 1%.",
 ["descriptionSource"] = "tooltip",
 ["maxRank"] = 5,
 ["name"] = "Deflection",
@@ -4156,7 +4167,7 @@ true, -- [1]
 },
 },
 },
-["last"] = "Piekasz",
+["last"] = "SampleHero",
 ["schema"] = 2,
 ["settings"] = {
 ["minimapAngle"] = 90,

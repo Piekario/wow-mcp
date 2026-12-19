@@ -9,7 +9,7 @@
   "note": "This character has no saved goals. Add them with the wow_goal_set tool (e.g. type=level, target=25).",
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

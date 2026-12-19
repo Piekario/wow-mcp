@@ -43,8 +43,8 @@ end
 
 -- Description and where it came from ("api", "trait" or "tooltip"); nil when the client does not know it yet.
 -- Talents (no entryID) keep the old order api -> tooltip. Trait entries (Legacy perks) try the entry text before the
--- tooltip, and a tooltip with a single line under the name is not a description: before the spell data loads the
--- real client shows only the spell type there (seen in the first real Legacy dump, 2026-11-22).
+-- tooltip. A tooltip with a single line under the name is not a description, for either: before the spell data loads
+-- the real client shows only the spell type there ("Passive", "Pasivo"; Legacy dump 2026-11-22, talents in #63).
 local function describe(spellID, entryID, rank)
     if spellID then
         local text = apiDescription(spellID)
@@ -54,8 +54,7 @@ local function describe(spellID, entryID, rank)
     if text then return text, "trait" end
     if spellID then
         local lines = tooltipFor("GetSpellByID", spellID)
-        local minimum = entryID and 3 or 2
-        if lines and #lines >= minimum then return table.concat(lines, "\n", 2), "tooltip" end
+        if lines and #lines >= 3 then return table.concat(lines, "\n", 2), "tooltip" end
     end
     return nil
 end

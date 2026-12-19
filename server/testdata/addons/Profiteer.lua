@@ -61,7 +61,7 @@ ProfiteerDB = {
 },
 },
 ["chars"] = {
-["Piekasz-"] = {
+["SampleHero-"] = {
 ["seen"] = 1763399000,
 ["class"] = "WARLOCK",
 },
@@ -86,7 +86,7 @@ ProfiteerDB = {
 },
 ["worth"] = {
 ["2026-11-17"] = {
-["Piekasz-"] = {
+["SampleHero-"] = {
 ["s"] = 15200,
 ["e"] = 20100,
 },
@@ -96,14 +96,14 @@ ProfiteerDB = {
 },
 },
 ["2026-11-16"] = {
-["Piekasz-"] = {
+["SampleHero-"] = {
 ["s"] = 14000,
 ["e"] = 15200,
 },
 },
 },
 ["myAuctions"] = {
-["Piekasz-"] = {
+["SampleHero-"] = {
 ["t"] = 1763390000,
 ["items"] = {
 {
@@ -122,7 +122,7 @@ ProfiteerDB = {
 },
 },
 ["inventory"] = {
-["Piekasz-"] = {
+["SampleHero-"] = {
 ["time"] = 1763399500,
 ["bags"] = {
 [2589] = 60,
@@ -142,7 +142,7 @@ ProfiteerDB = {
 },
 },
 ["unlearned"] = {
-["Piekasz-"] = {
+["SampleHero-"] = {
 ["Tailoring"] = {
 {
 ["name"] = "Bolt of Linen Cloth",

@@ -59,7 +59,7 @@ func (s *service) registerResources(server *mcp.Server) {
 	}, s.readResourceIndex)
 	server.AddResourceTemplate(&mcp.ResourceTemplate{
 		URITemplate: resourceTemplate, Name: "wow-section", Title: "Character snapshot section",
-		Description: "One section of a character snapshot as JSON, e.g. wow://Piekasz-Realm/bags (the same data as wow_section). Read-only.",
+		Description: "One section of a character snapshot as JSON, e.g. wow://SampleHero-Realm/bags (the same data as wow_section). Read-only.",
 		MIMEType:    resourceMIME,
 	}, s.readResourceSection)
 }

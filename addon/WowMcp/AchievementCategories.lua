@@ -66,7 +66,9 @@ function AchievementCategories.achievement(categoryID, index)
     }
 end
 
--- The Legacy challenges: achievements that grant Legacy Points. Two rules, both on English client text:
+-- The Legacy challenges: achievements that grant Legacy Points. Three rules; the first does not depend on the client
+-- language, the other two read English client text and are the fallback:
+--   * the achievement ID is one of CHALLENGE_IDS (the same ID in every language; real client 1.60.1);
 --   * the achievement category title (or its parent's) contains "Legacy";
 --   * the reward text contains "Legacy Point" (real client 2026-11-24: "Earn 1 Legacy Point." on achievements in
 --     ordinary categories such as Classes > Warlock; no category is named Legacy there).
@@ -74,6 +76,16 @@ end
 -- so this reads from there; without it (section off or no achievement API) only the category rule can be applied.
 
 local MAX_CHALLENGES = 200
+local ID_RULE = "achievement ID is a known Legacy challenge"
+-- Keep in sync with challengeIDs in server/internal/game/legacy/challenge_ids.go.
+local CHALLENGE_IDS = {}
+for _, id in ipairs({
+    684, 61499, 61500, 61501, 61502, 61503, 61504, 61989, 61992, 61993, 61994, 61995, 61996, 61997, 61998, 61999,
+    62000, 62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013, 62014, 62015,
+    62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026, 62028, 62029, 62030, 62031, 62032,
+    62033, 62034, 62035, 62041, 62042, 62043, 62044, 62045, 62046, 62047, 62048, 62049, 62054, 62382, 63340, 63341,
+    63342,
+}) do CHALLENGE_IDS[id] = true end
 local TITLE_RULE = "achievement category title contains Legacy"
 local REWARD_RULE = "reward text contains Legacy Point"
 
@@ -98,8 +110,9 @@ local function entryOf(a, title)
     }
 end
 
-local function matchedBy(byTitle, byReward)
+local function matchedBy(byTitle, byReward, byID)
     local rules = {}
+    if byID then rules[#rules + 1] = ID_RULE end
     if byTitle then rules[#rules + 1] = TITLE_RULE end
     if byReward then rules[#rules + 1] = REWARD_RULE end
     if #rules == 0 then return "none matched (rules: " .. TITLE_RULE .. "; " .. REWARD_RULE .. ")" end
@@ -120,15 +133,16 @@ end
 
 local function fromAchievements(result)
     local titles, legacyCategory = categoryTable(result.categories or {})
-    local list, byTitle, byReward = {}, false, false
+    local list, byTitle, byReward, byID = {}, false, false, false
     for _, a in ipairs(result.list or {}) do
         local inCategory, hasReward = legacyCategory[a.category], mentions(a.reward, "legacy point")
-        if (inCategory or hasReward) and #list < MAX_CHALLENGES then
-            byTitle, byReward = byTitle or inCategory, byReward or hasReward
+        local knownID = CHALLENGE_IDS[tonumber(a.id)] == true
+        if (inCategory or hasReward or knownID) and #list < MAX_CHALLENGES then
+            byTitle, byReward, byID = byTitle or inCategory, byReward or hasReward, byID or knownID
             list[#list + 1] = entryOf(a, titles[a.category])
         end
     end
-    return { matchedBy = matchedBy(byTitle, byReward), list = list }
+    return { matchedBy = matchedBy(byTitle, byReward, byID), list = list }
 end
 
 -- Without the achievements section: the category rule only, reading the achievements of the matching categories.

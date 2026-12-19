@@ -75,7 +75,7 @@ func Analyse(s snapshot.Snapshot) Route {
 		return r
 	}
 	green, _ := log.EffectiveGreen()
-	r.Zones = groupZones(log.Quests, log.Level, green, current, currentID)
+	r.Zones = groupZones(log.Quests, log.Level, green, current, currentID, readClass(s))
 	nodes, haveFlights := flights.ReadNodes(s)
 	r.HasFlights = haveFlights
 	questZones := flights.QuestZones{}
@@ -92,14 +92,20 @@ func Analyse(s snapshot.Snapshot) Route {
 	return r
 }
 
-// groupZones groups quests by zone; quests without a zone go to "(no zone)".
-func groupZones(list []quests.Quest, level, green int64, current string, currentID int64) []*Zone {
+// classQuests is the group of quests the log lists under the character's class name: their location is unknown.
+const classQuests = "(class quests)"
+
+// groupZones groups quests by zone; quests without a zone go to "(no zone)", and so do quests the log groups under the
+// class name (class is the localized class name from the character section) and that have no map ID.
+func groupZones(list []quests.Quest, level, green int64, current string, currentID int64, class string) []*Zone {
 	byName := map[string]*Zone{}
 	var zones []*Zone
 	for _, q := range list {
 		name := q.Zone
 		if name == "" {
 			name = "(no zone)"
+		} else if class != "" && q.ZoneMapID == 0 && strings.EqualFold(name, class) {
+			name = classQuests
 		}
 		z := byName[name]
 		if z == nil {

@@ -27,8 +27,8 @@ func load(t *testing.T, file, global string) map[string]any {
 
 func TestReadTomTom(t *testing.T) {
 	config := load(t, TomTomFile, TomTomGlobal)
-	pins, profile, profiles, found := ReadTomTom(config, charkey.Identity{Name: "Piekasz"})
-	if !found || profile != "Piekasz" || len(profiles) != 2 || len(pins) != 2 {
+	pins, profile, profiles, found := ReadTomTom(config, charkey.Identity{Name: "SampleHero"})
+	if !found || profile != "SampleHero" || len(profiles) != 2 || len(pins) != 2 {
 		t.Fatalf("pins %+v profile %q profiles %v found %v", pins, profile, profiles, found)
 	}
 	titles := map[string]MapPin{}
@@ -61,7 +61,7 @@ func TestReadTomTomProfileKeyRenames(t *testing.T) {
 
 func TestCollectAndRender(t *testing.T) {
 	config := load(t, TomTomFile, TomTomGlobal)
-	tomtom, profile, _, _ := ReadTomTom(config, charkey.Identity{Name: "Piekasz"})
+	tomtom, profile, _, _ := ReadTomTom(config, charkey.Identity{Name: "SampleHero"})
 	data := Data{
 		TomTom:        tomtom,
 		TomTomProfile: profile,
@@ -78,7 +78,7 @@ func TestCollectAndRender(t *testing.T) {
 		t.Fatalf("matching %d first %+v", res.Matching, res.Pins[0])
 	}
 	out := Render(res)
-	if out["note"] == nil || out["tomtomProfile"] != "Piekasz" {
+	if out["note"] == nil || out["tomtomProfile"] != "SampleHero" {
 		t.Errorf("render: %v", out)
 	}
 	var bank map[string]any

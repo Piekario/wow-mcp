@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     defaults:
       run:
         working-directory: server
@@ -39,6 +39,59 @@ jobs:
         run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
       - name: 'go test (with the race detector: tool calls may run concurrently)'
         run: go test -race ./...
+
+  mac-result:
+    name: Check Mac mini availability
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      statuses: read
+    outputs:
+      state: ${{ steps.poll.outputs.state }}
+    steps:
+      - id: poll
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only accept a result for this exact commit from the Mac operator.
+          for attempt in {1..48}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/statuses" \
+              --jq '[.[] | select(.context == "Mac mini / Go" and .creator.login == "Piekario")][0].state // "missing"') || break
+            case "$state" in
+              success|failure) echo "state=$state" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              error) break ;;
+              missing) if ((attempt >= 8)); then break; fi ;;
+            esac
+            sleep 15
+          done
+          echo "state=hosted" >> "$GITHUB_OUTPUT"
+
+  mac:
+    name: Server (Go, macos-latest)
+    needs: mac-result
+    if: ${{ !cancelled() }}
+    runs-on: ${{ contains(fromJSON('["success","failure"]'), needs.mac-result.outputs.state) && 'ubuntu-latest' || 'macos-latest' }}
+    steps:
+      - name: Report Mac mini result
+        if: runner.os == 'Linux'
+        env:
+          STATE: ${{ needs.mac-result.outputs.state }}
+        run: |
+          echo "Mac mini / Go on $GITHUB_SHA returned $STATE"
+          test "$STATE" = success
+      - uses: actions/checkout@v4
+        if: runner.os == 'macOS'
+      - uses: actions/setup-go@v5
+        if: runner.os == 'macOS'
+        with:
+          go-version-file: server/go.mod
+      - name: Verify on GitHub macOS
+        if: runner.os == 'macOS'
+        working-directory: server
+        run: |
+          go vet ./...
+          go test -race ./...
 
   worker:
     name: Upload endpoint (Worker)

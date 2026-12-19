@@ -17,7 +17,7 @@ func TestExportView(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := out["text"].(string)
-	fixtures.WantAll(t, "discord", text, "### Piekasz, 20 Night Elf Hunter", "**Talents:** 7/4/0 (Beast Mastery)", "Curvewood Dagger (ilvl 18)", "Lethal Shots 4/5", "**Professions:**")
+	fixtures.WantAll(t, "discord", text, "### SampleHero, 20 Night Elf Hunter", "**Talents:** 7/4/0 (Beast Mastery)", "Curvewood Dagger (ilvl 18)", "Lethal Shots 4/5", "**Professions:**")
 	if strings.Contains(text, "Gold") {
 		t.Error("gold without gold=true")
 	}
@@ -40,7 +40,7 @@ func TestDiscordOnlyTitleIsRewritten(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := out["text"].(string)
-	if !strings.HasPrefix(text, "### Piekasz") {
+	if !strings.HasPrefix(text, "### SampleHero") {
 		t.Errorf("the title should have three #: %q", text[:20])
 	}
 	if strings.Contains(text, "Fido ### Boss") || !strings.Contains(text, "Fido ## Boss") {

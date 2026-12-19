@@ -1,12 +1,12 @@
 # prompt account_overview variant=named
-# args: {"character":"Piekasz"}
+# args: {"character":"SampleHero"}
 # description: An overview of all characters on the account: gold, levels, professions, ready cooldowns, mail about to expire, and stale snapshots. Combines wow_account and wow_cooldowns.
 --- message[0] role=user ---
 Review all characters: total gold, each one's level and professions, which profession cooldowns are ready and on which character, whose mail is about to expire and whose data is stale. Suggest which character is worth logging into now and why.
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
@@ -29,7 +29,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
         },
         "money": "52s 12c",
         "moneyCopper": 5212,
-        "name": "Piekasz",
+        "name": "SampleHero",
         "played": "4 d 4 h",
         "professions": [
           "Skinning 96/150",
@@ -43,7 +43,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
       }
     ],
     "count": 1,
-    "lastCharacter": "Piekasz",
+    "lastCharacter": "SampleHero",
     "note": "Each character's data comes from its latest dump (ageMinutes). A character appears here after logging in with it with the addon enabled and running /mcp reload (or after logging out, because the addon dumps then by itself).",
     "totalMoney": "52s 12c",
     "totalMoneyCopper": 5212
@@ -51,14 +51,14 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
   "cooldowns": {
     "cooldowns": [
       {
-        "character": "Piekasz",
+        "character": "SampleHero",
         "kind": "spell",
         "name": "Aspect of the Hawk",
         "ready": true,
         "readyAt": "2026-11-15 16:31"
       },
       {
-        "character": "Piekasz",
+        "character": "SampleHero",
         "kind": "item",
         "name": "Hearthstone",
         "ready": false,
@@ -66,7 +66,7 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
         "remaining": "20 min"
       },
       {
-        "character": "Piekasz",
+        "character": "SampleHero",
         "kind": "profession",
         "name": "Cured Light Hide",
         "profession": "Leatherworking",
@@ -78,12 +78,12 @@ Data of character Piekasz from World of Warcraft: Forever (WowMcp addon snapshot
     "count": 3,
     "note": "The list contains cooldowns longer than 90 s that were running at dump time (abilities, items like Hearthstone, recipes from the profession window). Entries with ready = true have already passed. Recipe cooldowns refresh when the profession window is opened.",
     "readyNow": [
-      "Piekasz: Aspect of the Hawk"
+      "SampleHero: Aspect of the Hawk"
     ]
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00"
   }
 }

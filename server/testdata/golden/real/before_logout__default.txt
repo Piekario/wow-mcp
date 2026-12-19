@@ -6,75 +6,83 @@ The player is about to log out. Make a short checklist before leaving, in order 
 
 Answer in the language the user writes in; keep the names of spells, items, quests and places in English, as they appear in the game. Rely on the data below; if something is missing from it, say which window the player should open in game and then type /mcp reload. You only advise: do not propose macros or addons that play for the player.
 
-Data of character Piekasz-CAMWOW EU4 Realm 7 PvE from World of Warcraft: Forever (WowMcp addon snapshot):
+Data of character SampleHero from World of Warcraft: Forever (WowMcp addon snapshot):
 
 ```json
 {
   "alerts": [],
+  "auctionsEndingSoon": null,
   "bagSpace": {
-    "freeSlots": 14,
-    "totalSlots": 60
+    "freeSlots": 27,
+    "totalSlots": 32
   },
   "durability": {
-    "lowest": "Canvas Shoulderpads 100%",
-    "overallPercent": 100
+    "lowest": "Curvewood Dagger 85.7%",
+    "overallPercent": 85.7
   },
-  "mail": {
-    "capturedAgeMinutes": 187,
-    "capturedAt": "2026-11-15 20:05",
-    "capturedNote": "This is the state from a visit 3 h 7 min ago; it may have changed. For fresh data: open the window in game and type /mcp reload.",
-    "count": 0,
-    "messages": []
+  "myAuctions": {
+    "auctions": [
+      {
+        "bid": "2s 0c",
+        "buyout": "4s 0c",
+        "count": 10,
+        "name": "Copper Ore",
+        "sold": true
+      }
+    ],
+    "checkedAgo": "30 min",
+    "count": 1,
+    "sold": 1
   },
   "rested": {
     "bindLocation": "Auberdine",
-    "bubbles": 0,
+    "bubbles": 3.8,
     "bubblesPerLevel": 20,
     "coversRestOfLevel": false,
-    "level": 22,
-    "levelsWorth": 0,
-    "percentOfLevel": 0,
+    "level": 20,
+    "levelsWorth": 0.19,
+    "percentOfLevel": 18.8,
     "pool": {
-      "cap": 40950,
+      "cap": 31950,
       "full": false,
       "inn": {
         "assumption": "from now, with the pool from the dump, without playing (classic rule, approximate)",
-        "fullAfter": "9 d 23 h",
-        "fullAt": "2026-11-25 23:12",
-        "hoursToFull": 240,
-        "xpPer8h": 1365
+        "fullAfter": "8 d 17 h",
+        "fullAt": "2026-11-24 10:53",
+        "hoursToFull": 210,
+        "xpPer8h": 1065
       },
-      "missing": 40948,
+      "missing": 27950,
       "outsideInn": {
         "assumption": "from now, with the pool from the dump, without playing (classic rule, approximate)",
-        "fullAfter": "39 d 23 h",
-        "fullAt": "2026-12-25 23:10",
-        "hoursToFull": 960,
-        "xpPer8h": 341
+        "fullAfter": "34 d 23 h",
+        "fullAt": "2026-12-20 16:45",
+        "hoursToFull": 839.8,
+        "xpPer8h": 266
       },
-      "percentOfCap": 0
+      "percentOfCap": 12.5
     },
-    "restedXp": 2,
-    "resting": false,
-    "restingNote": "According to the dump the character is not resting, so by the classic rules the pool grows four times slower.",
+    "restedXp": 4000,
+    "resting": true,
+    "restingNote": "According to the dump the character is resting (inn or city), so by the classic rules the pool is growing now.",
     "rule": "The rested pool grows by 5% of the level's XP per 8 h in an inn or city, up to 150% of the level's XP; outside an inn it grows four times slower. While the pool lasts, monsters give double XP and the pool shrinks by the bonus XP. This is how it works in classic WoW; Forever may count differently.",
     "source": "classic rule, approximate",
-    "xp": 18676,
-    "xpLeftAfterPool": 8620,
-    "xpMax": 27300,
-    "xpToNextLevel": 8624
+    "xp": 1200,
+    "xpLeftAfterPool": 12100,
+    "xpMax": 21300,
+    "xpToNextLevel": 20100
   },
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   },
   "where": {
     "bindLocation": "Auberdine",
-    "level": 22,
-    "resting": false,
-    "subZone": "Stendel's Pond",
-    "zone": "Westfall"
+    "level": 20,
+    "resting": true,
+    "subZone": "Old Town",
+    "zone": "Stormwind City"
   }
 }
 ```

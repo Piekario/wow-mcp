@@ -45,9 +45,9 @@ func TestPaceCountsHonorOnlyWithPvPSection(t *testing.T) {
 	// The second step is an honor level-up: honor restarts, which adds nothing for that step.
 	snaps := []snapshot.Snapshot{withPvP(t, t0, 100, 10), withPvP(t, t0+3600, 400, 14), withPvP(t, t0+7200, 50, 20)}
 	for _, s := range snaps[:2] {
-		history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+		history.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 	}
-	out, err := tracker.Pace("Piekasz", snaps[2], progress.PaceQuery{})
+	out, err := tracker.Pace("SampleHero", snaps[2], progress.PaceQuery{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -59,11 +59,11 @@ func TestPaceCountsHonorOnlyWithPvPSection(t *testing.T) {
 	plain := &storage.History{Dir: filepath.Join(t.TempDir(), "history"), Keep: 50}
 	for _, s := range snaps[:2] {
 		delete(s, "pvp")
-		plain.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"Piekasz": s}})
+		plain.Record(&snapshot.Database{Characters: map[string]snapshot.Snapshot{"SampleHero": s}})
 	}
 	cur := snaps[2]
 	delete(cur, "pvp")
-	out, _ = (progress.Tracker{History: plain}).Pace("Piekasz", cur, progress.PaceQuery{})
+	out, _ = (progress.Tracker{History: plain}).Pace("SampleHero", cur, progress.PaceQuery{})
 	if s := snapshot.AsMap(out["session"]); s["honorGained"] != nil || s["honorableKills"] != nil {
 		t.Errorf("no pvp section, no pvp numbers: %v", s)
 	}

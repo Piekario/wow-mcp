@@ -1,5 +1,5 @@
 # tool wow_export_csv variant=all_args
-# args: {"character":"Piekasz","days":7,"limit":5,"view":"curve"}
+# args: {"character":"SampleHero","days":7,"limit":5,"view":"curve"}
 # isError: false
 --- content[0] ---
 {

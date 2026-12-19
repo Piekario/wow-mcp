@@ -58,7 +58,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
           "available": true,
           "canPurchase": true,
           "column": 2,
-          "description": "Increases your critical strike chance with ranged weapons by 1%.",
+          "description": "Passive\nIncreases your critical strike chance with ranged weapons by 1%.",
           "descriptionSource": "tooltip",
           "maxRank": 5,
           "name": "Lethal Shots",
@@ -78,7 +78,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
           "available": true,
           "canPurchase": false,
           "column": 2,
-          "description": "Increases your Parry chance by 1%.",
+          "description": "Passive\nIncreases your Parry chance by 1%.",
           "descriptionSource": "tooltip",
           "maxRank": 5,
           "name": "Deflection",
@@ -121,7 +121,7 @@ WARNING: The data is 3 h 20 min old. Before basing advice on it, ask the player 
   "note": "No free talent points (unspent = 0), so canBuyNow is empty. The canPurchase flag from the game only reflects the tree requirements, not free points. 3 of 6 talents have no description. Assumption: the game provides descriptions only after the talent window is opened, so open it in game, type /mcp reload and ask again. Do not judge a talent by its name alone without a description.",
   "snapshot": {
     "ageMinutes": 200,
-    "character": "Piekasz",
+    "character": "SampleHero",
     "dumpedAt": "2026-11-15 16:50:00",
     "stale": true,
     "warning": "The data is 3 h 20 min old. Before basing advice on it, ask the player to type /mcp reload in game."

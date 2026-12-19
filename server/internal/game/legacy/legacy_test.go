@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"wowmcp/internal/fixtures"
 	"wowmcp/internal/snapshot"
 )
 
@@ -260,5 +261,81 @@ func TestChallengesFromAddonWinOverRewardText(t *testing.T) {
 	c := Analyse(s, Query{}).Challenges
 	if c.Total != 1 || c.Source != ChallengesFromAddon || c.MatchedBy != "reward text contains Legacy Point" {
 		t.Fatalf("challenges = %+v", c)
+	}
+}
+
+// The challenges are found by achievement ID, so a client in another language lists the same ones as English.
+func TestChallengesByIDInEveryLanguage(t *testing.T) {
+	for _, file := range []string{"synthetic-paladin-enUS-addon0231.json", "synthetic-mage-esES-addon0231.json", "synthetic-rogue-frFR-addon0231.json"} {
+		s := fixtures.Shared(t, "shared/"+file)
+		s["legacy"] = map[string]any{"configs": []any{}, "challenges": map[string]any{"matchedBy": "none matched", "list": []any{}}}
+		c := Analyse(s, Query{}).Challenges
+		if c == nil || c.Total != 65 || c.Source != ChallengesFromRewards || !strings.Contains(c.MatchedBy, "IDs") {
+			t.Fatalf("%s: challenges = %+v", file, c)
+		}
+	}
+}
+
+func withLocale(s snapshot.Snapshot, locale string) snapshot.Snapshot {
+	s["character"] = map[string]any{"locale": locale}
+	return s
+}
+
+// A config found by its trait tree IDs needs no English-only note; one found only by English tab names keeps it.
+func TestLocaleNoteOnlyForTabNames(t *testing.T) {
+	if note := Analyse(withLocale(snap(realShape()), "ruRU"), Query{}).LocaleNote; note != "" {
+		t.Fatalf("tree IDs on ruRU: localeNote = %q, want none", note)
+	}
+	if note := Analyse(withLocale(snap(legacyConfig(3)), "ruRU"), Query{}).LocaleNote; !strings.Contains(note, "tab names") {
+		t.Fatalf("tab names on ruRU: localeNote = %q, want the tab-name note", note)
+	}
+	if note := Analyse(withLocale(snap(legacyConfig(3)), "enUS"), Query{}).LocaleNote; note != "" {
+		t.Fatalf("enUS: localeNote = %q, want none", note)
+	}
+}
+
+// Challenges whose every entry has a known achievement ID (addon or server) need no English-only note; a single entry
+// kept by text only keeps it, whatever the addon's matchedBy says for the whole list.
+func TestLocaleNoteOnlyForChallengeText(t *testing.T) {
+	const byID, byIDAndReward = "achievement ID is a known Legacy challenge",
+		"achievement ID is a known Legacy challenge + reward text contains Legacy Point"
+	entry := func(id any) map[string]any {
+		e := map[string]any{"name": "Novice Paladin", "completed": true, "reward": "Earn 1 Legacy Point."}
+		if id != nil {
+			e["id"] = id
+		}
+		return e
+	}
+	fromAddon := func(matchedBy string, entries ...map[string]any) snapshot.Snapshot {
+		list := []any{}
+		for _, e := range entries {
+			list = append(list, e)
+		}
+		return withLocale(snapshot.Snapshot{"legacy": map[string]any{"configs": []any{realShape()}, "challenges": map[string]any{
+			"matchedBy": matchedBy, "list": list}}}, "ruRU")
+	}
+	for _, c := range []struct {
+		name     string
+		dump     snapshot.Snapshot
+		wantNote bool
+	}{
+		{"one known ID", fromAddon(byID, entry(684)), false},
+		{"known IDs as JSON numbers", fromAddon(byIDAndReward, entry(684.0), entry(float64(61499))), false},
+		{"known ID beside an unknown ID kept by reward text", fromAddon(byIDAndReward, entry(684), entry(99999)), true},
+		{"known ID beside an entry without ID", fromAddon(byIDAndReward, entry(684), entry(nil)), true},
+		{"reward text only", fromAddon("reward text contains Legacy Point", entry(99999)), true},
+	} {
+		note := Analyse(c.dump, Query{}).LocaleNote
+		if got := strings.Contains(note, "reward text"); got != c.wantNote {
+			t.Fatalf("%s: localeNote = %q, want note %v", c.name, note, c.wantNote)
+		}
+	}
+	derived := withLocale(snapshot.Snapshot{
+		"legacy":       map[string]any{"configs": []any{realShape()}, "challenges": map[string]any{"matchedBy": "none matched", "list": []any{}}},
+		"achievements": achievementsSection(),
+	}, "ruRU")
+	r := Analyse(derived, Query{})
+	if r.Challenges == nil || r.Challenges.MatchedBy != matchedByIDs || r.LocaleNote != "" {
+		t.Fatalf("derived by ID: challenges = %+v, localeNote = %q", r.Challenges, r.LocaleNote)
 	}
 }

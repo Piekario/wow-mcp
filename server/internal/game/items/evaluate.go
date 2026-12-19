@@ -21,11 +21,15 @@ type Evaluation struct {
 	Weighted      bool               // Score was computed from stat weights
 	WeightsSilent bool               // weights exist but name none of the changed stats, so Score is item level + DPS
 	Ignored       []string           // stats without a weight, skipped in Score
+	Losses        []string           // without weights: core stats (armor, primary stats, power) the item has less of than the equipped one
 	SellValue     int64              // vendor value for the whole stack (sellPrice x units)
 }
 
-// Upgrade says whether the assessment indicates an upgrade: it can be equipped, the character can use it and the score is positive.
-func (e Evaluation) Upgrade() bool { return e.Equippable && e.Usable && e.Score > 0 }
+// Upgrade says whether the assessment indicates an upgrade: it can be equipped, the character can use it, the score
+// is positive and, without weights, it loses none of the core stats.
+func (e Evaluation) Upgrade() bool {
+	return e.Equippable && e.Usable && e.Score > 0 && len(e.Losses) == 0
+}
 
 // slotRating is the score of one slot comparison. A gain beats no gain, then a score from stat weights beats one
 // from item level and DPS, then the higher score wins.
@@ -89,9 +93,27 @@ func (b Buyer) Evaluate(it Item, w Weights) Evaluation {
 			e.Replaced = append(e.Replaced, worn.nameLabel())
 		}
 	}
+	if len(w) == 0 {
+		e.Losses = coreLosses(e.Delta)
+	}
 	for stat := range unweighted {
 		e.Ignored = append(e.Ignored, stat)
 	}
 	sort.Strings(e.Ignored)
 	return e
+}
+
+// coreStats are the stats an item level and DPS score cannot weigh against: without stat weights, less of one of
+// them means the item level gain probably does not fit the character (cloth for a plate wearer, Strength for a
+// Spirit item).
+var coreStats = []string{StatArmor, "Strength", "Agility", "Stamina", "Intellect", "Spirit", "Spell Power", "Attack Power"}
+
+func coreLosses(delta map[string]float64) []string {
+	var out []string
+	for _, stat := range coreStats {
+		if delta[stat] < 0 {
+			out = append(out, stat)
+		}
+	}
+	return out
 }

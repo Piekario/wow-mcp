@@ -8,9 +8,10 @@ these steps can be done by the code itself. Tick the boxes as you go.
 - [ ] Read `LICENSE` and `NOTICE` once more (GPL-3.0-or-later plus the author attribution term). If the project matters
       commercially, ask a lawyer to read `NOTICE`.
 - [ ] Decide the public names: repository (suggested: `wow-mcp`), addon name on addon sites (`WowMcp`).
-- [ ] Check that no private data is in the repository: `server/testdata/real/` contains a real dump of the owner's
-      character (character name, realm, account number in no file, but check) and `git log` carries the commit author.
-      Either accept that or anonymize the fixture and regenerate the golden files (`go test -run Golden -update .`).
+- [ ] Check that no private player data is in the current tree. Historical-format and shared-format regression
+      fixtures are now synthetic; see `docs/TEST_FIXTURES.md` and regenerate/check them before release.
+      Existing Git history and previously published artifacts require a separate inventory and authorized remediation;
+      replacing current fixtures does not erase earlier distribution. Commit author attribution remains public.
 - [ ] Run `make test` and `make dist` on a clean checkout.
 
 ## 2. GitHub

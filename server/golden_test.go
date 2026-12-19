@@ -44,7 +44,7 @@ const goldenRoot = "testdata/golden"
 
 // Character names used in the cases: an existing and a nonexistent one.
 const (
-	charKnown   = "Piekasz"
+	charKnown   = "SampleHero"
 	charUnknown = "Unknown"
 )
 
@@ -624,7 +624,7 @@ type goldenScenario struct {
 	age     time.Duration         // server clock = dumpedAt + age
 	history bool                  // whether the server has a history directory (with pre-seeded snapshots)
 	missing bool                  // true = the Store points to a nonexistent file
-	real    bool                  // true = the real dump from the game (fixtures.RealLua) instead of a testdata file
+	real    bool                  // true = the synthetic old-addon diagnostics scenario
 	ledger  bool                  // true = a long history (Series) with points older than the history files
 	filter  func(goldenCase) bool // nil = all cases
 }
@@ -678,7 +678,7 @@ func goldenScenarios() []goldenScenario {
 	}
 	// a German client (deDE mock, addon 0.9.0): the tools whose logic used to read English client text
 	out = append(out, goldenScenario{dir: "WowMcp_dede", fixture: "WowMcp_dede", age: 30 * time.Minute, history: true, filter: forLocalized})
-	// the real dump from the game (addon 0.5.0, Forever 1.60.1) with a history built from itself
+	// Historical addon diagnostics use an explicitly synthetic API-stub snapshot.
 	out = append(out, goldenScenario{dir: "real", real: true, age: 30 * time.Minute, history: true, filter: forRealSnapshot})
 	// a long history database with sessions from weeks before the oldest history file
 	out = append(out, goldenScenario{dir: "WowMcp_forever_ledger", fixture: "WowMcp_forever", age: 30 * time.Minute, history: true, ledger: true, filter: forLedger})
@@ -782,7 +782,7 @@ func newGoldenEnv(t *testing.T, sc goldenScenario) *goldenEnv {
 	tmp := t.TempDir()
 	base := int64(fixtures.ForeverDumpedAt)
 	if sc.real {
-		base = fixtures.RealDumpedAt
+		base = fixtures.ForeverDumpedAt
 	}
 
 	// A copy of the fixture with a pinned modification time.
@@ -792,7 +792,7 @@ func newGoldenEnv(t *testing.T, sc goldenScenario) *goldenEnv {
 	} else {
 		var src []byte
 		if sc.real {
-			src = fixtures.RealLua(t)
+			src = fixtures.SyntheticHistoricalLua(t)
 		} else {
 			var err error
 			if src, err = os.ReadFile(filepath.Join("testdata", sc.fixture+".lua")); err != nil {
@@ -826,7 +826,7 @@ func newGoldenEnv(t *testing.T, sc goldenScenario) *goldenEnv {
 	}
 
 	goalsPath := filepath.Join(tmp, "goals.json")
-	if sc.real { // a weights file for the Hunter class: wow_compare_item in the real scenario gets weightedDelta without an argument
+	if sc.real { // A weights file for the synthetic Hunter diagnostic scenario.
 		weights := `{"classes": {"HUNTER": {"agility": 1, "attackPower": 0.5, "stamina": 0.2, "dps": 3}}}`
 		if err := os.WriteFile(filepath.Join(tmp, "weights.json"), []byte(weights), 0o644); err != nil {
 			t.Fatal(err)

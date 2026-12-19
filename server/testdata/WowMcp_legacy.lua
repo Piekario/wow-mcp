@@ -3,10 +3,10 @@ WowMcpDB = {
 ["beasts"] = {
 },
 ["characters"] = {
-["Piekasz"] = {
+["SampleHero"] = {
 ["actionBars"] = {
 },
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["auras"] = {
 },
 ["bags"] = {
@@ -30,7 +30,7 @@ WowMcpDB = {
 ["beasts"] = {
 },
 ["character"] = {
-["addonVersion"] = "0.23.1",
+["addonVersion"] = "0.23.2",
 ["bindLocation"] = "Auberdine",
 ["class"] = "Hunter",
 ["classToken"] = "HUNTER",
@@ -41,7 +41,7 @@ WowMcpDB = {
 ["level"] = 20,
 ["locale"] = "enUS",
 ["moneyCopper"] = 5212,
-["name"] = "Piekasz",
+["name"] = "SampleHero",
 ["race"] = "Night Elf",
 ["raceToken"] = "NightElf",
 ["restedXp"] = 4000,
@@ -384,7 +384,7 @@ WowMcpDB = {
 },
 },
 },
-["last"] = "Piekasz",
+["last"] = "SampleHero",
 ["schema"] = 2,
 ["settings"] = {
 },

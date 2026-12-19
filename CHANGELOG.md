@@ -3,9 +3,48 @@
 The format is modeled on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The WowMcp addon and the wow-mcp server have
 separate version numbers. In a real Forever 1.60.1 client the following were run: addon 0.5.0 with server 0.6.0 (2026-11-15, no section
 errors, dump 18 ms), addon 0.7.0 with server 0.9.0 (2026-11-15, no section errors, dump 29 ms) and addon 0.11.0 with server 0.12.2
-(2026-11-16, no section errors, dump 26.1 ms; `testdata/real/snapshot_2026-11-16_addon0110.json`). The changes of the versions in
+(2026-11-16, no section errors, dump 26.1 ms; the original recording is no longer retained in current testdata). The changes of the versions in
 between are part of 0.11.0 / 0.12.2 and were run with them. Addon 0.14.0 was run on 2026-11-22 (client build 71037, no section errors, dump 25.7 ms: `questDb` for 22 log quests, `guide` reading TUGs, `/mcp quest The Glowing Shard`). **Server 0.15.0 and the 0.12.0 / 0.13.0 addon changes (carried periods, flight zones, auction gear details) have not yet been checked in a real client**: their fixes are
-based on the real dumps (`testdata/real/`), API mocks matching the `/mcp probe` result and golden response tests.
+originally based on recorded dumps, API mocks matching `/mcp probe`, and golden tests. Current historical-format and
+shared-format test fixtures are synthetic replacements; see `docs/TEST_FIXTURES.md`.
+
+## Unreleased
+
+## 0.23.2
+
+Addon 0.23.2 and server 0.23.2. No broad in-game validation of this release has been
+performed; synthetic regression fixtures and API mocks cover individual fixes.
+
+- Player-derived historical and shared test recordings have been replaced with minimal synthetic scenarios.
+  This removes those sources from the current tree; it does not erase older Git history or published artifacts.
+
+- **Recipe lists on Forever.** Opening several professions before one `/mcp reload` keeps their recipes separate,
+  even when the client returns a blank child profession name or the previous window's recipes during a switch.
+- **`wow_legacy` drops the English-only note when nothing was matched by text.** A Legacy config found by its trait
+  tree IDs (1187, 1188, 1189) and challenges that all have a known achievement ID (checked for each entry the addon
+  listed, or found by ID in the server's fallback) no longer carry the `localeNote` that asks to treat the result as
+  incomplete; the note stays when the tab names were used or any challenge was kept only by the reward text or
+  category title. Checked on a real ruRU dump (Paladin 44, addon 0.23.1): 65 challenges, 2 completed, no `localeNote`.
+- **Off-hand items are compared with the two-handed weapon (#64).** With a two-hander equipped, an off-hand item
+  replaces it instead of an empty slot, so `wow_compare_item`, `wow_quest_rewards` and `wow_bag_plan` count the loss.
+- **`wow_bag_plan` keeps the Blacksmith Hammer (#66)** (item 5956) for a character with Blacksmithing.
+- **Rewards and loot without stat weights (#65).** An item with less armor, a primary stat, spell power or attack power
+  than the equipped one is no longer called an upgrade on item level alone; the answer lists the stats (`lessOf`) and the
+  method says this is an assumption. Weights given by the player take priority.
+- **Paladin auras (#69).** `classBuffGroups` gets an "Aura" group, and `wow_buffs` reports a missing aura.
+- **More `stats` (#68).** `spellPower`, `healingPower`, `spellCritChance`, `manaRegen`, `manaRegenCasting`,
+  `blockChance` and `defense`, where the client has the function; see `docs/DUMP_FORMAT.md`.
+- **Talents with only the spell type as a description (#63).** A tooltip with a single line under the name ("Passive",
+  "Pasivo") is no longer saved as a talent's description: the spell data is requested and `talents.missingDescriptions`
+  counts the gap, so `wow_talents` warns, as for Legacy perks.
+- **`wow_lookup` and `wow_quest_route` answers (#70).** `wow_lookup` blames the addon version only for an addon older
+  than 0.21.0; otherwise it says nothing has been saved yet. A quest log header equal to the character's class name is
+  listed as "(class quests)", not as a zone. New shared dumps: Warlock enUS, Rogue enUS, Hunter enUS (addon 0.22.0).
+- **`wow_dungeons` and `wow_legacy` work on non-English clients.** Dungeons and raids are recognised by the LFG
+  `categoryID` (2 and 114), not by the English category name, so an esES or frFR client gets `source: "game"` instead of
+  the built-in classic table. The Legacy challenges are recognised by achievement ID in the addon and in the server's
+  fallback for existing dumps; the English text stays as the fallback. New shared dumps: Paladin enUS, Mage esES, Rogue
+  frFR.
 
 ## Unreleased
 
@@ -47,7 +86,7 @@ taming, and the Profiteer and OpenMap files (known only from the fork they come 
 - A real Spanish client was checked (#12; esES, Forever 1.60.1 build 71139, 2026-11-29): `character.locale`, item
   `classID` / `subclassID` and `statTokens`, profession `skillID`, and loot and XP parsed with the client's own format
   strings (3 of 3 loot messages, 2 of 2 XP messages). The anonymized dump is now a test fixture
-  (`testdata/shared/wow-mcp-dump-rogue-11-esES-...json`), so every tool is run on Spanish data. Still English-only on
+  (now represented by a synthetic shared-format fixture), so every tool is run on Spanish data. Still English-only on
   such a client: the dungeon table of `wow_dungeons` when the client gives no dungeon list (`localeNote` says so).
 - **RestedXP guide progress** (#38): new dump section `rxp` and tool `wow_rxp`. The addon reads RXPGuides in game: the
   guide and group, the current step, up to 15 steps from the current one as text with their elements, the quest
@@ -1124,7 +1163,7 @@ Addon 0.7.0 and server 0.9.0 were run in a real Forever 1.60.1 client on 2026-11
 all talents, trainer, vendor and flight master windows, quests, currencies, play time. Broken or missing: the dump of an
 "empty" client at game exit overwrote a good dump; no `vendors` / `trainers` maps and no buyback list; no `loot`
 and `xpGains` sections; no `zone` in flight points; recipes, the auction house, the stable and the loot method went through functions and events
-that Forever does not have (the `/mcp probe` result in `testdata/real/probe_2026-11-15_addon070.json`). The missing `guild` section was
+that Forever does not have (the `/mcp probe` result in `testdata/historical/synthetic-probe-addon070.json`). The missing `guild` section was
 correct: the character is not in a guild. The principle is unchanged: the addon only reads, does nothing on its own and asks the game server for nothing.
 
 ### Addon 0.7.1
@@ -1183,8 +1222,7 @@ correct: the character is not in a guild. The principle is unchanged: the addon 
   - `wow_social`: "the character is not in a guild" instead of a hint about the guild window; it distinguishes "the friends window has not been
     read yet" from "the friends list is empty"; for a guild without a member list it suggests opening the guild window.
   - The `real` golden scenario and `fixtures.Real` use the dump from addon 0.7.0
-    (`testdata/real/snapshot_2026-11-15_addon070.json`); the old 0.5.0 dump was removed. `fixtures.RealUnloaded` is the real
-    "empty" dump from exiting the game, and `fixtures.RealAt` is a clock relative to the real dump.
+    (now modeled by `testdata/historical/synthetic-addon070.json`); the original recordings are no longer retained. `fixtures.RealUnloaded` now models that "empty" dump synthetically, and `fixtures.RealAt` uses an invented clock.
 - **Added**
   - `snapshot.UnloadedSignals`, `storage.History.SkippedUnloaded`, `progress.Tracker.NoteSkipped`.
 

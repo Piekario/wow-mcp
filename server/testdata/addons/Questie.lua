@@ -1,7 +1,7 @@
 
 QuestieConfig = {
 ["char"] = {
-["Piekasz"] = {
+["SampleHero"] = {
 ["journey"] = {
 {
 ["Timestamp"] = 1763200000,

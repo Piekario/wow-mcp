@@ -25,6 +25,7 @@
     {
       "kind": "waypoint",
       "mapID": 1453,
+      "mapName": "Stormwind City",
       "source": "tomtom",
       "title": "Bank",
       "x": 62,
@@ -34,6 +35,7 @@
       "at": "2025-11-16 13:33",
       "kind": "pin",
       "mapID": 1453,
+      "mapName": "Stormwind City",
       "source": "openmap",
       "title": "Auction house",
       "x": 62.1,
@@ -42,22 +44,22 @@
   ],
   "snapshot": {
     "ageMinutes": 30,
-    "character": "Piekasz-CAMWOW EU4 Realm 7 PvE",
-    "dumpedAt": "2026-11-15 23:43:01"
+    "character": "SampleHero",
+    "dumpedAt": "2026-11-15 16:50:00"
   },
   "sources": [
     {
       "ageMinutes": 29,
       "file": "TomTom.lua",
       "found": true,
-      "modified": "2026-11-15 22:43"
+      "modified": "2026-11-15 16:26"
     },
     {
       "ageMinutes": 29,
       "file": "OpenMap.lua",
       "found": true,
-      "modified": "2026-11-15 22:43"
+      "modified": "2026-11-15 16:26"
     }
   ],
-  "tomtomProfile": "Piekasz"
+  "tomtomProfile": "SampleHero"
 }

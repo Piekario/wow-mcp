@@ -122,7 +122,7 @@ func TestArgNamesFlattenEmbeddedStructs(t *testing.T) {
 }
 
 func TestRealProbeIsCappedAndPageable(t *testing.T) {
-	raw, err := os.ReadFile(fixtures.Testdata("real/probe_2026-11-15_addon070.json"))
+	raw, err := os.ReadFile(fixtures.Testdata("historical/synthetic-probe-addon070.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

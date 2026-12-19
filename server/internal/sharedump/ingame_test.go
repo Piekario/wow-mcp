@@ -25,7 +25,7 @@ func TestInGameCopyMatchesTheServer(t *testing.T) {
 	} {
 		t.Run(file, func(t *testing.T) {
 			inGame := readInGame(t, file)
-			shared, err := Anonymize("Piekasz", withoutInGameLeftOut(load(t)))
+			shared, err := Anonymize("SampleHero", withoutInGameLeftOut(load(t)))
 			if err != nil {
 				t.Fatal(err)
 			}
