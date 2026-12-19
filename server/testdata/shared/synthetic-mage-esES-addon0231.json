@@ -1,0 +1,440 @@
+{
+  "format": "wow-mcp-shared-dump",
+  "formatVersion": 1,
+  "character": {
+    "class": "Mage",
+    "race": "Human",
+    "faction": "Alliance",
+    "level": 20,
+    "clientVersion": "1.60.1",
+    "clientBuild": "70938",
+    "addonVersion": "0.23.1",
+    "locale": "esES"
+  },
+  "report": {
+    "sections": [
+      "achievements",
+      "character",
+      "dungeons",
+      "equipment",
+      "legacy",
+      "professions",
+      "talents"
+    ]
+  },
+  "snapshot": {
+    "addonVersion": "0.23.1",
+    "character": {
+      "class": "Mage",
+      "classToken": "MAGE",
+      "race": "Human",
+      "raceToken": "Human",
+      "faction": "Alliance",
+      "level": 20,
+      "clientVersion": "1.60.1",
+      "clientBuild": "70938",
+      "addonVersion": "0.23.1",
+      "locale": "esES"
+    },
+    "dumpedAt": 1700000000,
+    "equipment": [
+      {
+        "slot": "shoulder",
+        "name": "Patched Leather Shoulderpads",
+        "quality": 0,
+        "itemLevel": 20
+      }
+    ],
+    "professions": [
+      {
+        "name": "Mining",
+        "rank": 60,
+        "maxRank": 150
+      },
+      {
+        "name": "Skinning",
+        "rank": 75,
+        "maxRank": 75
+      },
+      {
+        "name": "Fishing",
+        "rank": 1,
+        "maxRank": 75
+      },
+      {
+        "name": "Cooking",
+        "rank": 10,
+        "maxRank": 75
+      },
+      {
+        "name": "First Aid",
+        "rank": 50,
+        "maxRank": 75
+      }
+    ],
+    "talents": {
+      "trees": [
+        {
+          "name": "Beast Mastery",
+          "points": 14
+        },
+        {
+          "name": "Marksmanship",
+          "points": 0
+        },
+        {
+          "name": "Survival",
+          "points": 0
+        }
+      ]
+    },
+    "dungeons": {
+      "activities": [
+        {
+          "id": 1,
+          "name": "Synthetic Dungeon",
+          "category": "Synthetic Localized Category",
+          "categoryID": 2,
+          "minLevel": 10,
+          "maxLevel": 60,
+          "maxPlayers": 5
+        }
+      ],
+      "lfg": [],
+      "lockouts": []
+    },
+    "achievements": {
+      "list": [
+        {
+          "id": 684,
+          "name": "Synthetic Challenge 0",
+          "completed": false
+        },
+        {
+          "id": 61499,
+          "name": "Synthetic Challenge 1",
+          "completed": false
+        },
+        {
+          "id": 61500,
+          "name": "Synthetic Challenge 2",
+          "completed": false
+        },
+        {
+          "id": 61501,
+          "name": "Synthetic Challenge 3",
+          "completed": false
+        },
+        {
+          "id": 61502,
+          "name": "Synthetic Challenge 4",
+          "completed": false
+        },
+        {
+          "id": 61503,
+          "name": "Synthetic Challenge 5",
+          "completed": false
+        },
+        {
+          "id": 61504,
+          "name": "Synthetic Challenge 6",
+          "completed": false
+        },
+        {
+          "id": 61989,
+          "name": "Synthetic Challenge 7",
+          "completed": false
+        },
+        {
+          "id": 61992,
+          "name": "Synthetic Challenge 8",
+          "completed": false
+        },
+        {
+          "id": 61993,
+          "name": "Synthetic Challenge 9",
+          "completed": false
+        },
+        {
+          "id": 61994,
+          "name": "Synthetic Challenge 10",
+          "completed": false
+        },
+        {
+          "id": 61995,
+          "name": "Synthetic Challenge 11",
+          "completed": false
+        },
+        {
+          "id": 61996,
+          "name": "Synthetic Challenge 12",
+          "completed": false
+        },
+        {
+          "id": 61997,
+          "name": "Synthetic Challenge 13",
+          "completed": false
+        },
+        {
+          "id": 61998,
+          "name": "Synthetic Challenge 14",
+          "completed": false
+        },
+        {
+          "id": 61999,
+          "name": "Synthetic Challenge 15",
+          "completed": false
+        },
+        {
+          "id": 62000,
+          "name": "Synthetic Challenge 16",
+          "completed": false
+        },
+        {
+          "id": 62001,
+          "name": "Synthetic Challenge 17",
+          "completed": false
+        },
+        {
+          "id": 62002,
+          "name": "Synthetic Challenge 18",
+          "completed": false
+        },
+        {
+          "id": 62003,
+          "name": "Synthetic Challenge 19",
+          "completed": false
+        },
+        {
+          "id": 62004,
+          "name": "Synthetic Challenge 20",
+          "completed": false
+        },
+        {
+          "id": 62005,
+          "name": "Synthetic Challenge 21",
+          "completed": false
+        },
+        {
+          "id": 62006,
+          "name": "Synthetic Challenge 22",
+          "completed": false
+        },
+        {
+          "id": 62007,
+          "name": "Synthetic Challenge 23",
+          "completed": false
+        },
+        {
+          "id": 62008,
+          "name": "Synthetic Challenge 24",
+          "completed": false
+        },
+        {
+          "id": 62009,
+          "name": "Synthetic Challenge 25",
+          "completed": false
+        },
+        {
+          "id": 62010,
+          "name": "Synthetic Challenge 26",
+          "completed": false
+        },
+        {
+          "id": 62011,
+          "name": "Synthetic Challenge 27",
+          "completed": false
+        },
+        {
+          "id": 62012,
+          "name": "Synthetic Challenge 28",
+          "completed": false
+        },
+        {
+          "id": 62013,
+          "name": "Synthetic Challenge 29",
+          "completed": false
+        },
+        {
+          "id": 62014,
+          "name": "Synthetic Challenge 30",
+          "completed": false
+        },
+        {
+          "id": 62015,
+          "name": "Synthetic Challenge 31",
+          "completed": false
+        },
+        {
+          "id": 62016,
+          "name": "Synthetic Challenge 32",
+          "completed": false
+        },
+        {
+          "id": 62017,
+          "name": "Synthetic Challenge 33",
+          "completed": false
+        },
+        {
+          "id": 62018,
+          "name": "Synthetic Challenge 34",
+          "completed": false
+        },
+        {
+          "id": 62019,
+          "name": "Synthetic Challenge 35",
+          "completed": false
+        },
+        {
+          "id": 62020,
+          "name": "Synthetic Challenge 36",
+          "completed": false
+        },
+        {
+          "id": 62021,
+          "name": "Synthetic Challenge 37",
+          "completed": false
+        },
+        {
+          "id": 62022,
+          "name": "Synthetic Challenge 38",
+          "completed": false
+        },
+        {
+          "id": 62023,
+          "name": "Synthetic Challenge 39",
+          "completed": false
+        },
+        {
+          "id": 62024,
+          "name": "Synthetic Challenge 40",
+          "completed": false
+        },
+        {
+          "id": 62025,
+          "name": "Synthetic Challenge 41",
+          "completed": false
+        },
+        {
+          "id": 62026,
+          "name": "Synthetic Challenge 42",
+          "completed": false
+        },
+        {
+          "id": 62028,
+          "name": "Synthetic Challenge 43",
+          "completed": false
+        },
+        {
+          "id": 62029,
+          "name": "Synthetic Challenge 44",
+          "completed": false
+        },
+        {
+          "id": 62030,
+          "name": "Synthetic Challenge 45",
+          "completed": false
+        },
+        {
+          "id": 62031,
+          "name": "Synthetic Challenge 46",
+          "completed": false
+        },
+        {
+          "id": 62032,
+          "name": "Synthetic Challenge 47",
+          "completed": false
+        },
+        {
+          "id": 62033,
+          "name": "Synthetic Challenge 48",
+          "completed": false
+        },
+        {
+          "id": 62034,
+          "name": "Synthetic Challenge 49",
+          "completed": false
+        },
+        {
+          "id": 62035,
+          "name": "Synthetic Challenge 50",
+          "completed": false
+        },
+        {
+          "id": 62041,
+          "name": "Synthetic Challenge 51",
+          "completed": false
+        },
+        {
+          "id": 62042,
+          "name": "Synthetic Challenge 52",
+          "completed": false
+        },
+        {
+          "id": 62043,
+          "name": "Synthetic Challenge 53",
+          "completed": false
+        },
+        {
+          "id": 62044,
+          "name": "Synthetic Challenge 54",
+          "completed": false
+        },
+        {
+          "id": 62045,
+          "name": "Synthetic Challenge 55",
+          "completed": false
+        },
+        {
+          "id": 62046,
+          "name": "Synthetic Challenge 56",
+          "completed": false
+        },
+        {
+          "id": 62047,
+          "name": "Synthetic Challenge 57",
+          "completed": false
+        },
+        {
+          "id": 62048,
+          "name": "Synthetic Challenge 58",
+          "completed": false
+        },
+        {
+          "id": 62049,
+          "name": "Synthetic Challenge 59",
+          "completed": false
+        },
+        {
+          "id": 62054,
+          "name": "Synthetic Challenge 60",
+          "completed": false
+        },
+        {
+          "id": 62382,
+          "name": "Synthetic Challenge 61",
+          "completed": false
+        },
+        {
+          "id": 63340,
+          "name": "Synthetic Challenge 62",
+          "completed": false
+        },
+        {
+          "id": 63341,
+          "name": "Synthetic Challenge 63",
+          "completed": false
+        },
+        {
+          "id": 63342,
+          "name": "Synthetic Challenge 64",
+          "completed": false
+        }
+      ]
+    },
+    "legacy": {
+      "configs": []
+    }
+  },
+  "source": "addon 0.23.1"
+}

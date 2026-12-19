@@ -2062,13 +2062,13 @@ def relog(saved_text: str, options_api: str = "", clock: int | None = None):
     return runtime, g, addon_ns, on_event
 
 
-REAL_PROBE = Path(__file__).resolve().parents[2] / "server" / "testdata" / "real" / "probe_2026-11-15_addon070.json"
+HISTORICAL_PROBE = Path(__file__).resolve().parents[2] / "server" / "testdata" / "historical" / "synthetic-probe-addon070.json"
 
 
 def check_rejected_events_match_probe() -> None:
-    """The stub rejects exactly the events the real client did not accept in /mcp probe (2026-11-15)."""
+    """The stub and synthetic probe preserve the historical event-rejection regression contract."""
     import json
-    events = json.loads(REAL_PROBE.read_text(encoding="utf-8"))["probe"]["events"]
+    events = json.loads(HISTORICAL_PROBE.read_text(encoding="utf-8"))["probe"]["events"]
     rejected = {name for name, accepted in events.items() if accepted is False}
     assert rejected == set(FOREVER_REJECTED_EVENTS), (sorted(rejected), sorted(FOREVER_REJECTED_EVENTS))
 

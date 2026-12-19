@@ -149,22 +149,24 @@ The account name is never part of a dump: it exists only in the path of the Save
 
 ## What happens to an accepted dump
 
-A maintainer reads the file again and adds it to `server/testdata/shared/`. From then on `go test` (`TestSharedDumps`)
-runs on every change:
+A maintainer investigates the report, then builds a minimal synthetic regression case instead of committing the
+player's submitted snapshot. `server/testdata/shared/` contains manufactured shared-format examples, not retained
+player submissions. `TestSharedDumps` still checks every tool and verifies that anonymizing each file again changes
+nothing. `docs/TEST_FIXTURES.md` describes their constructors and checks.
 
-- the file must be exactly what the current rules would write (anonymizing it again changes nothing), so a rule added
-  later is applied to old files as well;
-- every tool is called on it and must answer without an error.
+To withdraw a previously shared dump, open an issue. Removing a current-tree fixture does not remove older Git
+history or previously distributed releases; those require a separate inventory and authorized remediation.
 
-Problems the dump reveals (a section the server reads wrongly for that class or language) are fixed with a unit test or a
-golden case built from it. To withdraw a dump you shared, open an issue; it is removed from the test data in the next
-change (it stays in the repository history, like anything published).
+## For maintainers: reproducing an issue
 
-## For maintainers: adding a dump
+Construct only the fields needed to reproduce the bug using invented identity, telemetry and free text. Preserve
+public game IDs and the relevant old schema/version where needed. Never copy a submitted dump into testdata.
+Extend the synthetic constructors and their expected behavior, then run:
 
 ```sh
-cp wow-mcp-dump-<...>.json server/testdata/shared/
-cd server && go test -run 'TestSharedDumps' .
+python3 addon/tests/build_historical_fixtures.py
+python3 addon/tests/build_shared_fixtures.py
+cd server && go test ./...
 ```
 
 A new addon section must be added to `knownSections` in `server/internal/sharedump/rules.go` together with a rule for

@@ -1,0 +1,19 @@
+{
+  "addonVersion": "0.5.0",
+  "dumpedAt": 1699996400,
+  "character": {
+    "name": "HistoricalHero",
+    "realm": "Synthetic Realm"
+  },
+  "bags": [
+    {
+      "size": 0,
+      "items": []
+    }
+  ],
+  "equipment": [],
+  "spells": [],
+  "stats": {
+    "healthMax": 0
+  }
+}

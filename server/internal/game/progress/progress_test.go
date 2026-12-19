@@ -210,7 +210,7 @@ func TestHistoryIgnoresUnloadedDump(t *testing.T) {
 		t.Fatal(err)
 	}
 	js := fixtures.JSON(t, gold)
-	fixtures.WantAll(t, "gold", js, `"snapshots":2`, `"totalChangeCopper":6897`, `"skippedUnloadedSnapshots":1`)
+	fixtures.WantAll(t, "gold", js, `"snapshots":2`, `"totalChangeCopper":10000`, `"skippedUnloadedSnapshots":1`)
 	if strings.Contains(js, `"last":"0c"`) || strings.Contains(js, `"first":"0c"`) {
 		t.Errorf("empty dump in the gold history: %s", js)
 	}
@@ -218,7 +218,7 @@ func TestHistoryIgnoresUnloadedDump(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	fixtures.WantAll(t, "changes", fixtures.JSON(t, changes), `"change":"+68s 97c"`, `"skippedUnloadedSnapshots":1`)
+	fixtures.WantAll(t, "changes", fixtures.JSON(t, changes), `"change":"+1g 0s 0c"`, `"skippedUnloadedSnapshots":1`)
 
 	// The current dump from an empty client: a note instead of a comparison, and the rate is computed without it.
 	changes, err = tracker.Changes(fixtures.RealCharacter, garbage, progress.ChangesQuery{})

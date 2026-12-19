@@ -102,7 +102,7 @@ func TestAnalyseFromTableSplitsByLevel(t *testing.T) {
 
 // A non-English client words the LFG category in its own language; the categoryID is the same everywhere.
 func TestSharedDumpsGiveGameDungeonsInEveryLanguage(t *testing.T) {
-	for _, file := range []string{"wow-mcp-dump-paladin-36-enUS.json", "wow-mcp-dump-mage-36-esES.json", "wow-mcp-dump-rogue-10-frFR.json"} {
+	for _, file := range []string{"synthetic-paladin-enUS-addon0231.json", "synthetic-mage-esES-addon0231.json", "synthetic-rogue-frFR-addon0231.json"} {
 		t.Run(file, func(t *testing.T) {
 			r := Analyse(fixtures.Shared(t, "shared/"+file), Query{All: true}, fixtures.At(0))
 			if r.Source != FromGame {
@@ -110,7 +110,7 @@ func TestSharedDumpsGiveGameDungeonsInEveryLanguage(t *testing.T) {
 			}
 		})
 	}
-	es := fixtures.JSON(t, View(fixtures.Shared(t, "shared/wow-mcp-dump-mage-36-esES.json"), Query{All: true}, fixtures.At(0)))
+	es := fixtures.JSON(t, View(fixtures.Shared(t, "shared/synthetic-mage-esES-addon0231.json"), Query{All: true}, fixtures.At(0)))
 	fixtures.WantAll(t, "esES dungeons", es, `"source":"game"`)
 }
 

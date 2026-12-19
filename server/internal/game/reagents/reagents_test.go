@@ -69,7 +69,7 @@ func TestCategoriesOnRealBags(t *testing.T) {
 		}
 	}
 	got := entries(out)
-	if got["Sharp Arrow"]["total"] != int64(2124) || got["Refreshing Spring Water"]["total"] != int64(10) {
+	if got["Sharp Arrow"]["total"] != int64(2100) || got["Refreshing Spring Water"]["total"] != int64(10) {
 		t.Errorf("stocks: %v %v", got["Sharp Arrow"], got["Refreshing Spring Water"])
 	}
 	if _, ok := got["Hearthstone"]; ok {

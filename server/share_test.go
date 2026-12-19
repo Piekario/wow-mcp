@@ -20,7 +20,7 @@ import (
 	"wowmcp/internal/storage"
 )
 
-// TestSharedDumps runs the whole server over every dump players have shared (testdata/shared/): the file must be
+// TestSharedDumps runs the whole server over every synthetic shared-format fixture (testdata/shared/): the file must be
 // one the current rules would write unchanged, and every tool must answer it.
 func TestSharedDumps(t *testing.T) {
 	files := fixtures.SharedFiles(t)

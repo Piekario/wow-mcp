@@ -20,8 +20,8 @@ func TestBuildFromSharedDumps(t *testing.T) {
 		loc        string
 		addon      string
 	}{
-		{"shared/wow-mcp-dump-hunter-22-20261115-224301.json", 22, "shoulder", "Canvas Shoulderpads", 0, 20, "", "0.7.0"},
-		{"shared/wow-mcp-dump-hunter-23-enUS-20261116-144942.json", 23, "shoulder", "Patched Leather Shoulderpads", 0, 20, "enUS", "0.11.0"},
+		{"shared/synthetic-hunter-addon070.json", 22, "shoulder", "Canvas Shoulderpads", 0, 20, "", "0.7.0"},
+		{"shared/synthetic-hunter-enUS-addon0110.json", 23, "shoulder", "Patched Leather Shoulderpads", 0, 20, "enUS", "0.11.0"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.file, func(t *testing.T) {
@@ -35,7 +35,7 @@ func TestBuildFromSharedDumps(t *testing.T) {
 			if !c.HasItemLevel || c.ItemLevel <= 0 {
 				t.Errorf("item level = %v, %v", c.ItemLevel, c.HasItemLevel)
 			}
-			if len(c.Professions) != 5 || c.Professions[0] != (Profession{Name: "Mining", Rank: 62, Max: 150}) {
+			if len(c.Professions) != 5 || c.Professions[0] != (Profession{Name: "Mining", Rank: 60, Max: 150}) {
 				t.Errorf("professions = %+v", c.Professions)
 			}
 			if c.Client.Version != "1.60.1" || c.Client.Build != "70938" || c.Client.Locale != tc.loc || c.Client.AddonVersion != tc.addon {
@@ -52,7 +52,7 @@ func TestBuildFromSharedDumps(t *testing.T) {
 }
 
 func TestBuildTalentSplit(t *testing.T) {
-	c := Build(fixtures.Shared(t, "shared/wow-mcp-dump-hunter-23-enUS-20261116-144942.json"))
+	c := Build(fixtures.Shared(t, "shared/synthetic-hunter-enUS-addon0110.json"))
 	want := Talents{Trees: []TalentTree{{"Beast Mastery", 14}, {"Marksmanship", 0}, {"Survival", 0}}, MainTree: "Beast Mastery"}
 	if len(c.Talents.Trees) != 3 || c.Talents.Trees[0] != want.Trees[0] || c.Talents.MainTree != want.MainTree {
 		t.Errorf("talents = %+v, want %+v", c.Talents, want)

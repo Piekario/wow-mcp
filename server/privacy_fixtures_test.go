@@ -1,9 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Piekasz (GitHub: Piekario). Author attribution must be kept: see NOTICE.
+
 package main
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
-	"strings"
 	"testing"
 
 	"wowmcp/internal/fixtures"
@@ -26,30 +29,27 @@ func TestHistoricalGoldenSourceIsSynthetic(t *testing.T) {
 	}
 }
 
-func TestGeneratedFixturesExcludeRecordedIdentity(t *testing.T) {
-	identity := fixtures.RealCharacter
-	name, _, _ := strings.Cut(identity, "-")
-	roots := []string{"testdata/golden", "testdata/ingame"}
-	for _, root := range roots {
-		err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
-			if err != nil {
-				return err
-			}
-			if d.IsDir() {
-				return nil
-			}
-			data, err := os.ReadFile(path)
-			if err != nil {
-				return err
-			}
-			text := string(data)
-			if strings.Contains(text, identity) || strings.Contains(text, `"`+name+`"`) {
-				t.Errorf("recorded identity remains in generated fixture: %s", path)
-			}
-			return nil
-		})
-		if err != nil {
-			t.Fatal(err)
+// Regeneration is checked against standalone synthetic constructors, not a
+// denylist of private values that would itself publish those values.
+func TestHistoricalAndSharedFixturesHaveSyntheticSources(t *testing.T) {
+	py, err := exec.LookPath("python3")
+	if err != nil {
+		py, err = exec.LookPath("python")
+	}
+	if err != nil {
+		t.Fatal("Python 3 is required to verify synthetic fixture provenance")
+	}
+	for _, script := range []string{"build_historical_fixtures.py", "build_shared_fixtures.py"} {
+		cmd := exec.Command(py, filepath.Join("..", "addon", "tests", script), "--check")
+		if err := cmd.Run(); err != nil {
+			t.Errorf("synthetic fixture regeneration check failed for %s: %v", script, err)
 		}
+	}
+	entries, err := os.ReadDir("testdata/real")
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Error("recorded fixture directory must not contain files")
 	}
 }

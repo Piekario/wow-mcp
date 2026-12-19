@@ -26,8 +26,8 @@ func TestRealSnapshotLoads(t *testing.T) {
 	if level, _ := s.LevelAndMoney(); level != 22 {
 		t.Errorf("level = %d, want 22", level)
 	}
-	if len(s.List("bags")) == 0 || len(s.Map("talents")["nodes"].([]any)) != 52 {
-		t.Error("the real snapshot lost its bags or talent nodes")
+	if len(s.List("bags")) == 0 || len(s.Map("talents")["nodes"].([]any)) != 84 {
+		t.Error("the synthetic historical snapshot lost its bags or talent grid")
 	}
 	if got, _ := Real0110(t).DumpedAt(); got != Real0110DumpedAt {
 		t.Errorf("dumpedAt of the addon 0.11.0 dump = %d, want %d", got, Real0110DumpedAt)

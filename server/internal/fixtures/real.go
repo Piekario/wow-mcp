@@ -17,50 +17,51 @@ import (
 	"wowmcp/internal/snapshot"
 )
 
-// Real dumps from the game (Forever client 1.60.1) in the JSON history format in testdata/real/.
+// Synthetic historical-format regression samples in the JSON history format in testdata/historical/.
 // The helpers turn them into a SavedVariables-style file so tests take exactly the same path
 // as the real game file (Lua parser, Store, tools).
 const (
-	// RealCharacter is the character key in the real file: name-realm with spaces.
-	RealCharacter = "Piekasz-CAMWOW EU4 Realm 7 PvE"
-	// RealDumpedAt is the time of the real addon 0.7.0 dump (2026-11-15 23:43:01 in the player's local time).
-	RealDumpedAt = 1794782581
-	// RealUnloadedDumpedAt is the time of the dump taken at game exit (addon 0.5.0, 22:12:09): the client already had empty data.
-	RealUnloadedDumpedAt = 1794777129
+	// Historical names are compatibility APIs; all contents are synthetic.
+	// RealCharacter is the character key in the synthetic fixture: name-realm with spaces.
+	RealCharacter = "HistoricalHero-Synthetic Realm"
+	// RealDumpedAt is the time of the synthetic addon 0.7.0 sample (invented fixed clock).
+	RealDumpedAt = 1700000000
+	// RealUnloadedDumpedAt is the time of the synthetic game-exit sample (addon 0.5.0): the client already had empty data.
+	RealUnloadedDumpedAt = 1699996400
 
-	// Real0110DumpedAt is the time of the real addon 0.11.0 dump (2026-11-16, a logout 10 s after /mcp reload).
-	Real0110DumpedAt = 1794840582
+	// Real0110DumpedAt is the time of the synthetic addon 0.11.0 sample (synthetic logout 10 s after /mcp reload).
+	Real0110DumpedAt = 1700086400
 	// Real0110ReloadAt is the time of the /mcp reload save just before it: the dump the server never saw, whose loot
 	// and XP the logout dump started from zero again (the reason for the carried periods of addon 0.12.0).
-	Real0110ReloadAt = 1794840572
+	Real0110ReloadAt = 1700086390
 
 	// realSnapshotFile: /mcp probe (a manual dump and a PLAYER_LOGOUT dump at /reload), addon 0.7.0.
-	realSnapshotFile = "real/snapshot_2026-11-15_addon070.json"
-	// real0110File: a history snapshot of addon 0.11.0 (without probe); its flight map was captured by addon 0.7.0.
-	real0110File = "real/snapshot_2026-11-16_addon0110.json"
-	// realUnloadedFile: a PLAYER_LOGOUT dump at a real game exit (empty bags, 0 gold).
-	realUnloadedFile = "real/logout_at_exit_2026-11-15_addon050.json"
+	realSnapshotFile = "historical/synthetic-addon070.json"
+	// real0110File: a history snapshot of addon 0.11.0 (without probe); its flight map uses the older schema.
+	real0110File = "historical/synthetic-addon0110.json"
+	// realUnloadedFile: a PLAYER_LOGOUT dump at the synthetic unloaded-client scenario (empty bags, 0 gold).
+	realUnloadedFile = "historical/synthetic-unloaded-addon050.json"
 )
 
-// RealLua returns the contents of a WowMcp.lua file with one character: the real addon 0.7.0 dump.
+// RealLua returns the contents of a WowMcp.lua file with one character: the synthetic addon 0.7.0 sample.
 func RealLua(t testing.TB) []byte {
 	t.Helper()
 	return realLua(t, realSnapshotFile)
 }
 
-// Real returns the real addon 0.7.0 dump as the domain sees it (after the Lua parser).
+// Real returns the synthetic addon 0.7.0 sample as the domain sees it (after the Lua parser).
 func Real(t testing.TB) snapshot.Snapshot {
 	t.Helper()
 	return parseReal(t, RealLua(t))
 }
 
-// Real0110 returns the real addon 0.11.0 dump of 2026-11-16 as the domain sees it (after the Lua parser).
+// Real0110 returns the synthetic addon 0.11.0 historical-format sample as the domain sees it (after the Lua parser).
 func Real0110(t testing.TB) snapshot.Snapshot {
 	t.Helper()
 	return parseReal(t, realLua(t, real0110File))
 }
 
-// RealUnloaded returns the real dump from game exit, when the client no longer had character data.
+// RealUnloaded returns the synthetic regression sample from game exit, when the client no longer had character data.
 func RealUnloaded(t testing.TB) snapshot.Snapshot {
 	t.Helper()
 	return parseReal(t, realLua(t, realUnloadedFile))
