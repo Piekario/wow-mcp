@@ -36,9 +36,9 @@ merge_commits() {
   if [ "$kind" = PullRequest ]; then
     gh api "repos/$repo/pulls/$n" --jq 'select(.merged) | .merge_commit_sha // empty'
   elif [ "$kind" = Issue ]; then
-    result=$(gh api graphql -f query='query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){issue(number:$number){closedByPullRequestsReferences(first:100){nodes{repository{nameWithOwner} mergeCommit{oid}} pageInfo{hasNextPage}}}}}' -f owner="${repo%/*}" -f name="${repo#*/}" -F number="$n")
+    result=$(gh api graphql -f query='query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){issue(number:$number){closedByPullRequestsReferences(first:100){nodes{repository{nameWithOwner} mergeCommit{oid}} pageInfo{hasNextPage}}}}}' -f owner="${repo%/*}" -f name="${repo#*/}" -F number="$n") || return 1
     # Never silently truncate closing PRs or consider another repository's commit.
-    jq -e '.data.repository.issue.closedByPullRequestsReferences.pageInfo.hasNextPage == false' <<< "$result" >/dev/null
+    jq -e '.data.repository.issue.closedByPullRequestsReferences.pageInfo.hasNextPage == false' <<< "$result" >/dev/null || return 1
     jq -r --arg repo "$repo" '.data.repository.issue.closedByPullRequestsReferences.nodes[] | select(.repository.nameWithOwner==$repo) | .mergeCommit.oid // empty' <<< "$result"
   fi
 }
@@ -48,6 +48,7 @@ while :; do
   args=(-f id="$project_id")
   if [ -n "$cursor" ]; then args+=(-f cursor="$cursor"); fi
   page=$(gh api graphql -f query='query($id:ID!,$cursor:String){node(id:$id){... on ProjectV2{items(first:100,after:$cursor){nodes{id fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}} content{__typename ... on Issue{number repository{nameWithOwner}} ... on PullRequest{number repository{nameWithOwner}}}} pageInfo{hasNextPage endCursor}}}}}' "${args[@]}")
+  jq -e '.data.node.items | (.nodes|type)=="array" and (.pageInfo.hasNextPage|type)=="boolean"' <<< "$page" >/dev/null
   rows=$(jq -cr '.data.node.items.nodes[]' <<< "$page")
   while IFS= read -r row; do
     [ -n "$row" ] || continue

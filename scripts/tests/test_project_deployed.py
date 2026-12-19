@@ -15,8 +15,12 @@ elif 'projectV2(number:' in s: print(json.dumps({'data':{'user' if os.environ['O
 elif 'viewer' in s: print(os.environ['VIEWER'])
 elif 'items(first:' in s:
     rows=json.loads(Path(os.environ['ITEMS']).read_text())['items']
+    more=False
+    if os.environ.get('PAGINATE')=='true':
+        more='cursor=next' not in args
+        rows=rows[:1] if more else rows[1:]
     nodes=[{'id':i['id'],'fieldValueByName':{'name':i['status']},'content':{'__typename':i['content']['type'],'number':i['content']['number'],'repository':{'nameWithOwner':i['content']['repository']}}} for i in rows]
-    print(json.dumps({'data':{'node':{'items':{'nodes':nodes,'pageInfo':{'hasNextPage':False,'endCursor':None}}}}}))
+    print(json.dumps({'data':{'node':{'items':{'nodes':nodes,'pageInfo':{'hasNextPage':more,'endCursor':'next'}}}}}))
 elif any('/pulls/' in a for a in args):
     number=next(a for a in args if '/pulls/' in a).rsplit('/',1)[1]
     value={'1':'included','2':'excluded','3':''}[number]
@@ -45,7 +49,7 @@ def item(id, number=1, status='Done', repo='Piekario/wow-mcp', kind='PullRequest
 
 
 class ProjectTests(unittest.TestCase):
-    def run_case(self, kind='User', viewer='owner', tag='v1.0.0', items=None, login='owner'):
+    def run_case(self, kind='User', viewer='owner', tag='v1.0.0', items=None, login='owner', paginate=False):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d)
             (p/'gh').write_text(FAKE_GH)
@@ -56,7 +60,7 @@ class ProjectTests(unittest.TestCase):
             env = {k: v for k, v in os.environ.items() if not k.startswith('BASH_FUNC_') and k != 'BASH_ENV'}
             env.update(PATH=d+':'+os.environ['PATH'], PROJECT_OWNER='owner', PROJECT_NUMBER='5',
                        GITHUB_REPOSITORY='Piekario/wow-mcp', OWNER_TYPE=kind, VIEWER=viewer,
-                       ITEMS=str(p/'items.json'), EDITS=str(p/'edits'), PROJECT_LOGIN=login)
+                       ITEMS=str(p/'items.json'), EDITS=str(p/'edits'), PROJECT_LOGIN=login, PAGINATE='true' if paginate else 'false')
             result = subprocess.run(['bash', str(SCRIPT), tag], env=env, capture_output=True, text=True)
             edits = (p/'edits').read_text().splitlines() if (p/'edits').exists() else []
             return result, edits
@@ -96,6 +100,9 @@ class ProjectTests(unittest.TestCase):
             item('included-issue', 10, kind='Issue'), item('excluded-issue', 11, kind='Issue'),
             item('unmerged-issue', 12, kind='Issue'), item('mixed-issue', 13, kind='Issue'),
             item('no-closing-pr', 14, kind='Issue')])
+
+    def test_pagination(self):
+        self.assert_case(['first','second'], items=[item('first'),item('second')], paginate=True)
 
     def test_exclusions_do_not_edit(self):
         self.assert_case([], items=[item('foreign', repo='other/repo'), item('todo', status='Todo'),
