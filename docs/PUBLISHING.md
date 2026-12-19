@@ -44,3 +44,19 @@ these steps can be done by the code itself. Tick the boxes as you go.
 
 - [ ] Ask the first users of non-English clients to run `/mcp probe` and send the result (roadmap item 104).
 - [ ] Turn on GitHub issues and add an issue template that asks for `wow_doctor` output and `/mcp status`.
+
+### Recover GitHub assets without publishing npm
+
+Use **Retry GitHub release assets** on the reviewed default branch with the existing
+stable tag and the original Release run ID. For v0.23.2 these are `v0.23.2` and
+`50486057308`. It checks the original workflow, repository and tag commit, downloads
+`dist`, verifies checksums, and uploads only missing files. Identical existing files
+are skipped; conflicts and API failures stop publication. It never builds or runs npm.
+Before recovery, inspect the artifact manifest and archive contents for unexpected
+paths or private data. Never use `--clobber` or rerun the entire Release workflow.
+
+Project deployed accepts only stable version tags. PROJECT_OWNER defaults to the
+repository owner; PROJECT_NUMBER defaults to 5. The script resolves user versus
+organization explicitly and checks the project owner and number. A user project must
+belong to the authenticated token viewer. No additional token scopes are requested.
+Only Done items from this repository whose merge commit is in the tag are moved.
