@@ -82,6 +82,9 @@ the status line and the board. This import only reads: it never comments on, clo
 - **Only the owner's own issues are read.** Anyone can open an issue with that label, so the bot imports an issue
   only when its author and the gist's owner are both the owner of `GITHUB_REPO` (`Piekario` for `Piekario/wow-mcp`).
   It never fetches a link chosen by anyone else.
+- **Keep the bot as new as the addon.** A dump from a newer addon can hold a section the running bot has no privacy
+  rules for; the bot refuses such a dump and logs `import shared issues` with the issue number and the reason, once.
+  Upgrading the bot and restarting it imports the issue.
 - **Each issue is looked at once.** A stored issue is skipped from then on. An issue whose gist was not accepted, or
   was not the owner's, is remembered until the bot restarts; a gist that cannot be fetched is tried three times.
 - **Request budget.** Each poll costs one list request plus one gist request per new issue. With the default
