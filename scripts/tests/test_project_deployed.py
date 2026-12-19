@@ -11,21 +11,24 @@ import json,os,subprocess,sys
 from pathlib import Path
 args=sys.argv[1:]; s=' '.join(args)
 if 'users/' in s: print(os.environ['OWNER_TYPE'])
-elif 'projectV2' in s: print(json.dumps({'data':{'user' if os.environ['OWNER_TYPE']=='User' else 'organization':{'projectV2':{'id':'P','number':5,'owner':{'login':os.environ.get('PROJECT_LOGIN','owner')},'fields':{'nodes':[{'id':'F','name':'Status','options':[{'id':'D','name':'Deployed'}]}]}}}}}))
+elif 'projectV2(number:' in s: print(json.dumps({'data':{'user' if os.environ['OWNER_TYPE']=='User' else 'organization':{'projectV2':{'id':'P','number':5,'owner':{'login':os.environ.get('PROJECT_LOGIN','owner')},'fields':{'nodes':[{'id':'F','name':'Status','options':[{'id':'D','name':'Deployed'}]}]}}}}}))
 elif 'viewer' in s: print(os.environ['VIEWER'])
-elif 'item-list' in s:
-    subprocess.run(['jq','-r',args[args.index('--jq')+1]],input=Path(os.environ['ITEMS']).read_text(),text=True,check=True)
-elif args[:2]==['pr','view']:
-    value={'1':'included','2':'excluded','3':''}[args[2]]
+elif 'items(first:' in s:
+    rows=json.loads(Path(os.environ['ITEMS']).read_text())['items']
+    nodes=[{'id':i['id'],'fieldValueByName':{'name':i['status']},'content':{'__typename':i['content']['type'],'number':i['content']['number'],'repository':{'nameWithOwner':i['content']['repository']}}} for i in rows]
+    print(json.dumps({'data':{'node':{'items':{'nodes':nodes,'pageInfo':{'hasNextPage':False,'endCursor':None}}}}}))
+elif any('/pulls/' in a for a in args):
+    number=next(a for a in args if '/pulls/' in a).rsplit('/',1)[1]
+    value={'1':'included','2':'excluded','3':''}[number]
     if value: print(value)
-elif args[:2]==['issue','view']:
-    refs={'10':[1],'11':[2],'12':[3],'13':[2,1],'14':[]}[args[2]]
-    for number in refs: print(number)
-elif 'item-edit' in s:
-    assert args[args.index('--project-id')+1]=='P'
-    assert args[args.index('--field-id')+1]=='F'
-    assert args[args.index('--single-select-option-id')+1]=='D'
-    with open(os.environ['EDITS'],'a') as f: f.write(args[args.index('--id')+1]+'\\n')
+elif 'closedByPullRequestsReferences' in s:
+    number=next(a for a in args if a.startswith('number=')).split('=')[1]
+    refs={'10':[1],'11':[2],'12':[3],'13':[2,1],'14':[]}[number]
+    nodes=[{'repository':{'nameWithOwner':'Piekario/wow-mcp'},'mergeCommit':{'oid':{1:'included',2:'excluded',3:None}[n]}} for n in refs]
+    print(json.dumps({'data':{'repository':{'issue':{'closedByPullRequestsReferences':{'nodes':nodes,'pageInfo':{'hasNextPage':False}}}}}}))
+elif 'updateProjectV2ItemFieldValue' in s:
+    assert 'project=P' in args and 'field=F' in args and 'option=D' in args
+    with open(os.environ['EDITS'],'a') as f: f.write(next(a for a in args if a.startswith('item=')).split('=',1)[1]+'\\n')
 else: sys.exit('unexpected gh invocation: '+s)
 '''
 FAKE_GIT = '''#!/usr/bin/env python3

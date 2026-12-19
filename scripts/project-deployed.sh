@@ -23,34 +23,55 @@ project=$(gh api graphql -f query="query(\$login:String!,\$number:Int!){$owner_f
 project_id=$(jq -er --arg field "$owner_field" --arg owner "$owner" --argjson number "$number" '.data[$field].projectV2 | select((.owner.login|ascii_downcase)==($owner|ascii_downcase) and .number==$number) | .id' <<< "$project")
 field_id=$(jq -er --arg field "$owner_field" '.data[$field].projectV2.fields.nodes[] | select(.name=="Status") | .id' <<< "$project")
 deployed=$(jq -er --arg field "$owner_field" '.data[$field].projectV2.fields.nodes[] | select(.name=="Status") | .options[] | select(.name=="Deployed") | .id' <<< "$project")
-# gh's user lookup probes organizations; @me is safe only after matching the explicit owner to the viewer.
+
 if [ "$owner_type" = User ]; then
   viewer=$(gh api graphql -f query='{viewer{login}}' --jq .data.viewer.login)
   [ "${viewer,,}" = "${owner,,}" ] || { echo "User project owner differs from token viewer" >&2; exit 1; }
-  owner=@me
 fi
 
 in_tag() { [ -n "$1" ] && git merge-base --is-ancestor "$1" "$tag" 2>/dev/null; }
 
 merge_commits() {
-  local kind=$1 n=$2
+  local kind=$1 n=$2 result
   if [ "$kind" = PullRequest ]; then
-    gh pr view "$n" -R "$repo" --json mergeCommit --jq '.mergeCommit.oid // empty'
-  else
-    for pr in $(gh issue view "$n" -R "$repo" --json closedByPullRequestsReferences --jq '.closedByPullRequestsReferences[].number'); do
-      merge_commits PullRequest "$pr"
-    done
+    gh api "repos/$repo/pulls/$n" --jq 'select(.merged) | .merge_commit_sha // empty'
+  elif [ "$kind" = Issue ]; then
+    result=$(gh api graphql -f query='query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){issue(number:$number){closedByPullRequestsReferences(first:100){nodes{repository{nameWithOwner} mergeCommit{oid}} pageInfo{hasNextPage}}}}}' -f owner="${repo%/*}" -f name="${repo#*/}" -F number="$n")
+    # Never silently truncate closing PRs or consider another repository's commit.
+    jq -e '.data.repository.issue.closedByPullRequestsReferences.pageInfo.hasNextPage == false' <<< "$result" >/dev/null
+    jq -r --arg repo "$repo" '.data.repository.issue.closedByPullRequestsReferences.nodes[] | select(.repository.nameWithOwner==$repo) | .mergeCommit.oid // empty' <<< "$result"
   fi
 }
 
-gh project item-list "$number" --owner "$owner" --limit 1000 --format json \
-  --jq ".items[] | select(.status == \"Done\" and .content.repository == \"$repo\") | \"\(.id) \(.content.type) \(.content.number)\"" |
-while read -r item kind n; do
-  for commit in $(merge_commits "$kind" "$n"); do
-    if in_tag "$commit"; then
-      gh project item-edit --project-id "$project_id" --id "$item" --field-id "$field_id" --single-select-option-id "$deployed" >/dev/null
-      echo "Deployed: $kind #$n"
-      break
+cursor=""
+while :; do
+  args=(-f id="$project_id")
+  if [ -n "$cursor" ]; then args+=(-f cursor="$cursor"); fi
+  page=$(gh api graphql -f query='query($id:ID!,$cursor:String){node(id:$id){... on ProjectV2{items(first:100,after:$cursor){nodes{id fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}} content{__typename ... on Issue{number repository{nameWithOwner}} ... on PullRequest{number repository{nameWithOwner}}}} pageInfo{hasNextPage endCursor}}}}}' "${args[@]}")
+  rows=$(jq -cr '.data.node.items.nodes[]' <<< "$page")
+  while IFS= read -r row; do
+    [ -n "$row" ] || continue
+    item=$(jq -r '.id' <<< "$row")
+    if ! jq -e --arg repo "$repo" '.fieldValueByName.name=="Done" and .content.repository.nameWithOwner==$repo and (.content.__typename=="Issue" or .content.__typename=="PullRequest")' <<< "$row" >/dev/null; then
+      echo "Excluded: $item (status/repository/type)"
+      continue
     fi
-  done
+    kind=$(jq -r '.content.__typename' <<< "$row")
+    n=$(jq -r '.content.number' <<< "$row")
+    commits=$(merge_commits "$kind" "$n")
+    included=false
+    for commit in $commits; do
+      if in_tag "$commit"; then included=true; break; fi
+    done
+    if [ "$included" = true ]; then
+      gh api graphql -f query='mutation($project:ID!,$item:ID!,$field:ID!,$option:String!){updateProjectV2ItemFieldValue(input:{projectId:$project,itemId:$item,fieldId:$field,value:{singleSelectOptionId:$option}}){projectV2Item{id}}}' -f project="$project_id" -f item="$item" -f field="$field_id" -f option="$deployed" >/dev/null
+      echo "Deployed: $item $kind #$n"
+    else
+      echo "Excluded: $item $kind #$n (no merge commit in tag)"
+    fi
+  done <<< "$rows"
+  if [ "$(jq -r '.data.node.items.pageInfo.hasNextPage' <<< "$page")" = false ]; then break; fi
+  next=$(jq -er '.data.node.items.pageInfo.endCursor' <<< "$page")
+  [ "$next" != "$cursor" ] || exit 1
+  cursor=$next
 done

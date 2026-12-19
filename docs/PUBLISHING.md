@@ -57,6 +57,7 @@ paths or private data. Never use `--clobber` or rerun the entire Release workflo
 
 Project deployed accepts only stable version tags. PROJECT_OWNER defaults to the
 repository owner; PROJECT_NUMBER defaults to 5. The script resolves user versus
-organization explicitly and checks the project owner and number. A user project must
+organization explicitly and checks the project owner and number. Project reads and edits use direct GraphQL/REST API calls, avoiding the CLI project
+command scope preflight (no read:org/read:discussion expansion). A user project must
 belong to the authenticated token viewer. No additional token scopes are requested.
 Only Done items from this repository whose merge commit is in the tag are moved.
