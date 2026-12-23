@@ -399,7 +399,7 @@ func (s *service) questingTools() []tool {
 			}),
 
 		characterTool(s, "wow_quest_route", "Quest zone order",
-			"Suggests an order for visiting zones with quests from the log: first the character's current zone, then zones by the number of quests ready to turn in and of all quests, and last the red (too hard) quests. Each zone comes with its quests (status, difficulty) and known flight points. The server has no world map or distances between zones, so this is NOT the shortest route (see assumption). Flight points require opening the flight map earlier and /mcp reload."+freshness,
+			"Suggests an order for visiting zones with quests from the log: first the character's current zone, then zones by the number of quests ready to turn in and of all quests, then dungeons and raids, and last the red (too hard) quests. Each zone comes with its quests (status, difficulty) and known flight points. The server has no world map or distances between zones, so this is NOT the shortest route (see assumption). Flight points require opening the flight map earlier and /mcp reload."+freshness,
 			characterOf,
 			func(_ string, snap snapshot.Snapshot, _ characterArgs) (map[string]any, error) {
 				return questroute.View(snap, fresh), nil

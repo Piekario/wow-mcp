@@ -10,7 +10,7 @@ import (
 
 const assumption = "The server has no world map or distances between zones, so the order is NOT the shortest route: " +
 	"it is the current zone, then zones by the number of quests ready to turn in and of all quests (alphabetical on a tie), " +
-	"and at the end red quests (5+ levels above the character) and zones made up only of them. " +
+	"then dungeons and raids (instance = true, they need a group), and at the end red quests (5+ levels above the character) and zones made up only of them. " +
 	"Flight points are matched by the zone's map ID when the dump has it (addon 0.10.0), otherwise from the point name (the part after the last comma or its abbreviation, e.g. Redridge -> Redridge Mountains), and the flight window usually knows only one continent, so a missing match does not prove there is no flight point; " +
 	"the zone name in a quest may be a subzone or a city. Treat the order as a proposal and adjust it to the geography you know."
 
@@ -20,6 +20,7 @@ var phaseLabels = map[Phase]string{
 	CurrentZone: "current zone",
 	ToDo:        "to do",
 	Last:        "last (quests too hard)",
+	InInstance:  "instance (needs a group)",
 }
 
 var statusLabels = map[Status]string{
@@ -76,6 +77,9 @@ func (z *Zone) render(step int) map[string]any {
 		"step": step, "zone": z.Name, "phase": phaseLabels[z.Phase()], "current": z.Current,
 		"readyToTurnIn": z.Ready, "inProgress": z.Doable, "tooHard": z.TooHard, "total": z.Total,
 		"quests": list,
+	}
+	if z.Instance {
+		v["instance"] = true
 	}
 	if len(z.Flights) > 0 {
 		points := make([]any, len(z.Flights))

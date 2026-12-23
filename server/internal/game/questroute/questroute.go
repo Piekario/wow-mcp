@@ -3,7 +3,7 @@
 
 // Package questroute proposes an order for visiting zones with quests from the log (the quests section):
 // first the character's current zone (character.zone), then zones by the number of quests ready to turn in
-// and of all quests, and at the end quests that are too hard (red) and zones made up only of them.
+// and of all quests, then dungeons and raids, and at the end quests that are too hard (red) and zones made up only of them.
 // Each zone gets the known flight points attached (the flightPaths section).
 //
 // The server knows neither the world map nor the distances between zones, so the order is NOT the
@@ -26,6 +26,7 @@ const (
 	ToDo Phase = iota
 	CurrentZone
 	Last
+	InInstance
 )
 
 // Status is where a quest stands.
@@ -52,6 +53,7 @@ type Zone struct {
 	Quests                        []RouteQuest
 	Ready, Doable, TooHard, Total int
 	Current                       bool
+	Instance                      bool // a dungeon or raid, not an open-world zone
 	Flights                       []flights.Match
 }
 
@@ -75,7 +77,7 @@ func Analyse(s snapshot.Snapshot) Route {
 		return r
 	}
 	green, _ := log.EffectiveGreen()
-	r.Zones = groupZones(log.Quests, log.Level, green, current, currentID, readClass(s))
+	r.Zones = groupZones(log.Quests, log.Level, green, current, currentID, readHeaders(s))
 	nodes, haveFlights := flights.ReadNodes(s)
 	r.HasFlights = haveFlights
 	questZones := flights.QuestZones{}
@@ -92,24 +94,15 @@ func Analyse(s snapshot.Snapshot) Route {
 	return r
 }
 
-// classQuests is the group of quests the log lists under the character's class name: their location is unknown.
-const classQuests = "(class quests)"
-
-// groupZones groups quests by zone; quests without a zone go to "(no zone)", and so do quests the log groups under the
-// class name (class is the localized class name from the character section) and that have no map ID.
-func groupZones(list []quests.Quest, level, green int64, current string, currentID int64, class string) []*Zone {
+// groupZones groups quests by log header, see headers.classify.
+func groupZones(list []quests.Quest, level, green int64, current string, currentID int64, h headers) []*Zone {
 	byName := map[string]*Zone{}
 	var zones []*Zone
 	for _, q := range list {
-		name := q.Zone
-		if name == "" {
-			name = "(no zone)"
-		} else if class != "" && q.ZoneMapID == 0 && strings.EqualFold(name, class) {
-			name = classQuests
-		}
+		name, instance := h.classify(q.Zone, q.ZoneMapID)
 		z := byName[name]
 		if z == nil {
-			z = &Zone{Name: name, Current: current != "" && strings.EqualFold(name, current)}
+			z = &Zone{Name: name, Instance: instance, Current: current != "" && strings.EqualFold(name, current)}
 			byName[name] = z
 			zones = append(zones, z)
 		}
@@ -151,18 +144,22 @@ func (z *Zone) Phase() Phase {
 		return CurrentZone
 	case z.onlyTooHard():
 		return Last
+	case z.Instance:
+		return InInstance
 	}
 	return ToDo
 }
 
-// order sorts: current zone, zones with work, zones with only red quests.
+// order sorts: current zone, zones with work, dungeons and raids, zones with only red quests.
 func order(zones []*Zone) {
 	rank := func(z *Zone) int {
 		switch z.Phase() {
 		case CurrentZone:
 			return 0
-		case Last:
+		case InInstance:
 			return 2
+		case Last:
+			return 3
 		}
 		return 1
 	}
