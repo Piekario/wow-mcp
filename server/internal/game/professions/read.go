@@ -70,7 +70,7 @@ func readRecipeBooks(s snapshot.Snapshot) []RecipeBook {
 		}
 		books = append(books, book)
 	}
-	return books
+	return withoutUnnamedCopies(books)
 }
 
 // bookName names a window the client gave no profession name for: addons up to 0.20.0 saved it under the key "".
@@ -97,4 +97,13 @@ func readBankStock(s snapshot.Snapshot) map[string]int64 {
 func readPetTrainingPointsFree(s snapshot.Snapshot) (any, bool) {
 	v, ok := s.Map("pet")["trainingPointsFree"]
 	return v, ok
+}
+
+// Names are the character's profession and skill names, in the client's language.
+func Names(s snapshot.Snapshot) []string {
+	var out []string
+	for _, p := range readProfessions(s) {
+		out = append(out, p.Name)
+	}
+	return out
 }

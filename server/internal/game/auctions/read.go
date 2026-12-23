@@ -88,6 +88,10 @@ func present(m map[string]any, keys []string) []Detail {
 
 func readOwnAuction(m map[string]any) OwnAuction {
 	a := OwnAuction{Name: m["name"], Count: m["count"], Units: snapshot.ItemCount(m), Sold: m["sold"] == true}
+	// The client gives no name for an item it has not cached yet; fall back to the item ID.
+	if name, ok := m["name"].(string); ok && name == "" {
+		a.Name = snapshot.ReagentName(m)
+	}
 	if v, ok := snapshot.AsInt(m["buyout"]); ok && v > 0 {
 		a.Buyout = v
 	}

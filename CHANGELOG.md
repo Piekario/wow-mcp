@@ -10,6 +10,11 @@ shared-format test fixtures are synthetic replacements; see `docs/TEST_FIXTURES.
 
 ## Unreleased
 
+- `wow_quest_route`: profession headers are grouped as "(profession quests)" and dungeon or raid headers are marked
+  as instances and ordered after open-world zones (#79).
+- `wow_recipes`: an "Unnamed profession" list that repeats a named profession is no longer listed twice.
+- An auction of an item the client gave no name for is shown as "item <id>" instead of a blank name.
+
 ## 0.23.2
 
 Addon 0.23.2 and server 0.23.2. No broad in-game validation of this release has been
