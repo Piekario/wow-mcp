@@ -3,7 +3,11 @@
 
 package questroute
 
-import "wowmcp/internal/snapshot"
+import (
+	"wowmcp/internal/game/dungeons"
+	"wowmcp/internal/game/professions"
+	"wowmcp/internal/snapshot"
+)
 
 // readPosition is the zone the character stands in and its map ID (0 when the dump has none).
 func readPosition(s snapshot.Snapshot) (zone string, mapID int64) {
@@ -13,8 +17,8 @@ func readPosition(s snapshot.Snapshot) (zone string, mapID int64) {
 	return zone, mapID
 }
 
-// readClass is the localized class name the quest log uses as a header for class quests ("" when the dump has none).
-func readClass(s snapshot.Snapshot) string {
+// readHeaders collects the localized names a quest log header can stand for besides a zone.
+func readHeaders(s snapshot.Snapshot) headers {
 	class, _ := s.Character()["class"].(string)
-	return class
+	return headers{class: class, professions: professions.Names(s), instances: dungeons.ClientNames(s)}
 }

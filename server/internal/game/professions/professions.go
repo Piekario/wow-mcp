@@ -6,6 +6,7 @@
 package professions
 
 import (
+	"slices"
 	"strings"
 	"time"
 
@@ -148,6 +149,31 @@ type RecipeBook struct {
 	Rank, MaxRank any
 	Recipes       []Recipe
 	Captured      snapshot.Captured
+}
+
+// withoutUnnamedCopies drops an unnamed book that repeats a named one: the addon saved the same window twice,
+// once before the client gave the profession's name.
+func withoutUnnamedCopies(books []RecipeBook) []RecipeBook {
+	return slices.DeleteFunc(slices.Clone(books), func(b RecipeBook) bool {
+		return b.unnamed() && slices.ContainsFunc(books, func(other RecipeBook) bool {
+			return !other.unnamed() && other.sameRecipes(b)
+		})
+	})
+}
+
+func (b RecipeBook) unnamed() bool { return strings.HasPrefix(b.Name, UnnamedBook) }
+
+func (b RecipeBook) sameRecipes(other RecipeBook) bool {
+	return slices.Equal(b.recipeNames(), other.recipeNames())
+}
+
+func (b RecipeBook) recipeNames() []string {
+	names := make([]string, len(b.Recipes))
+	for i, r := range b.Recipes {
+		names[i] = r.Name
+	}
+	slices.Sort(names)
+	return names
 }
 
 type ReagentStatus struct {
