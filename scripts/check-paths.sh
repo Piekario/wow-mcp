@@ -16,6 +16,7 @@ judge() {
 	why=
 	case "$1" in
 	.github/* | .githooks/* | addon/* | assets/* | deploy/* | docs/* | npm/* | scripts/* | server/* | worker/*) ;;
+	.claude/settings.json) ;;
 	*/*)
 		why="outside the source directories"
 		return
@@ -49,6 +50,8 @@ server/main.go|ok
 addon/WowMcp/WowMcp.lua|ok
 server/testdata/shared/wow-mcp-dump-hunter-22-20261115-224301.json|ok
 README.md|ok
+.claude/settings.json|ok
+.claude/settings.local.json|refuse
 .gitignore|ok
 bin/history-backup-002134/Ana/1795902047.json|refuse
 bin/wow-mcp.exe|refuse
